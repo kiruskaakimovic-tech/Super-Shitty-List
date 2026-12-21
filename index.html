@@ -51,6 +51,7 @@ a{color:inherit}
 .hero{display:grid;gap:32px;padding-block:44px 36px}
 @media (min-width:900px){.hero{grid-template-columns:1.15fr 1fr;gap:48px;align-items:center}}
 .eyebrow{font:600 .72rem var(--font-mono);text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
+.ver-badge{display:inline-block;margin-top:10px;font:600 .72rem var(--font-mono);letter-spacing:.12em;padding:4px 10px;border-radius:6px;background:var(--surface-2);color:var(--accent);border:1px solid var(--line)}
 h1{font:800 clamp(2.3rem,7.2vw,4.3rem)/1.02 var(--font-display);letter-spacing:-.03em;margin:.35em 0 .3em;text-wrap:balance}
 h1 em{font-style:normal;color:var(--accent)}
 .lead{color:var(--muted);font-size:1.05rem;max-width:46ch;margin:0 0 24px}
@@ -130,6 +131,10 @@ h2.sec{font:800 1.05rem var(--font-display);letter-spacing:-.01em;margin:8px 0 1
 .vics li span:last-child{font:500 .78rem var(--font-mono);color:var(--muted)}
 .vics .ver span:first-child{color:var(--accent);font-weight:600}
 
+/* video player */
+.video-wrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#000}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+
 /* admin */
 .admin-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
@@ -145,7 +150,6 @@ h2.sec{font:800 1.05rem var(--font-display);letter-spacing:-.01em;margin:8px 0 1
 .admin-item b{display:block;font-weight:600}
 .admin-item small{color:var(--muted)}
 .admin-item .acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
-.code-area{width:100%;min-height:110px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--fg);font:500 .78rem var(--font-mono);resize:vertical}
 .admin-sec-title{font:800 1.05rem var(--font-display);margin:28px 0 10px}
 .note{font-size:.85rem;color:var(--muted);margin:0 0 12px}
 
@@ -163,6 +167,7 @@ h2.sec{font:800 1.05rem var(--font-display);letter-spacing:-.01em;margin:8px 0 1
 .warn{background:#2c1f12;border:1px solid #5c3a1f;border-radius:10px;padding:12px 14px;color:#ffcf9e;font-size:.85rem}
 .pass-on{color:#4ade80;border-color:#2c5c37;background:#14261a}
 .passed-mark{color:#4ade80;font-weight:700;margin-left:6px}
+.loading{padding:28px 16px;text-align:center;color:var(--muted);font:500 .9rem var(--font-mono)}
 footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
 @media (prefers-reduced-motion:no-preference){.btn,.row,.card,.prow{transition:background .15s,border-color .15s,filter .15s}}
 </style>
@@ -185,34 +190,37 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
   <footer>Super Shitty List — сделано с помощью нейросети.</footer>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
   /* ======================= КОНФИГ ======================= */
   var DISCORD_CLIENT_ID = "1584657285580587224";
   var DISCORD_REDIRECT_URI = (location.protocol==='https:')
-      ? (location.origin + location.pathname) : '';
+      ? (location.origin + location.pathname.replace(/index\.html$/,'')) : '';
   var ADMIN_IDS = ["1230077748240846901"];
   var ADMIN_NAMES = [];
+  var APP_VERSION = "BETA VERSION 0.1.0";
+
+  var SUPABASE_URL = "https://ynuifvcnywqlpamcnejx.supabase.co";
+  var SUPABASE_KEY = "sb_publishable__G77YyHx56IJG4QDw9-3lA_Rb0yKCnu";
   /* ====================================================== */
+
+  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   var app=document.getElementById('app');
   var navClassic=document.getElementById('n-classic');
   var navAdmin=document.getElementById('n-admin');
   var authBox=document.getElementById('auth-box');
   var mq=window.matchMedia('(min-width: 960px)');
-  var STORAGE_KEY='super_shitty_list_levels_v1';
   var PROFILE_KEY='ssl_discord_profile_v1';
 
-  var DEFAULT_LEVELS=[{
-    rank:287,name:"Shitty Laser Room",creator:"Bepisz",verifier:"Bepisz",diff:"Easy Demon",
-    points:"",id:"144704945",yt:"RK1zqidBExI",banner:"",
-    desc:"I forgot to submit all my classic levels. Первый виктор пока не подтверждён.",victors:0
-  }];
-
   var data=[];
+  var allPasses=[];
+  var loading=true;
+  var failed=false;
   var profile=null;
   var editingRank=null;
-  var state={q:'',tab:'all',desc:true,limit:50,sel:mq.matches?0:-1};
+  var state={q:'',tab:'all',desc:true,limit:50,sel:null};
   var TABS=[['all','Все',1,1000]];
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -227,7 +235,8 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
     return '';
   }
 
-  function loadProfile(){
+  /* ======================= ПРОФИЛЬ ======================= */
+  function loadProfileLocal(){
     try{
       var raw=localStorage.getItem(PROFILE_KEY);
       if(!raw)return null;
@@ -238,13 +247,13 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
       return p;
     }catch(e){return null}
   }
-  function saveProfile(){
+  function saveProfileLocal(){
     try{
       if(profile) localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));
       else localStorage.removeItem(PROFILE_KEY);
     }catch(e){}
   }
-  function logout(){ profile=null; saveProfile(); location.hash='#home'; render(); }
+  function logout(){ profile=null; saveProfileLocal(); location.hash='#home'; render(); }
   function isAdmin(){
     if(!profile)return false;
     if(ADMIN_IDS.indexOf(String(profile.id))>-1)return true;
@@ -266,6 +275,42 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
     });
     location.href='https://discord.com/api/oauth2/authorize?'+params.toString();
   }
+
+  async function syncPlayerFromDiscord(me){
+    var dId=String(me.id);
+    var username=me.username||'';
+    var globalName=me.global_name||me.username||'';
+    var avatar=me.avatar?('https://cdn.discordapp.com/avatars/'+me.id+'/'+me.avatar+'.png'):'';
+
+    var plRes=await sb.from('players').select('*').eq('discord_id', dId).maybeSingle();
+    if(plRes.error) throw plRes.error;
+    var pl=plRes.data;
+    if(!pl){
+      var ins=await sb.from('players').insert({
+        discord_id:dId, username:username, global_name:globalName, avatar:avatar, points:0
+      }).select().single();
+      if(ins.error) throw ins.error;
+      pl=ins.data;
+    }else{
+      await sb.from('players').update({username:username, global_name:globalName, avatar:avatar}).eq('discord_id', dId);
+      pl.username=username; pl.global_name=globalName; pl.avatar=avatar;
+    }
+
+    var passesRes=await sb.from('passes').select('rank').eq('discord_id', dId);
+    var myPassed=(passesRes.data||[]).map(function(x){return x.rank;});
+
+    profile={
+      id:dId,
+      playerId:pl.player_id,
+      username:pl.username||username,
+      globalName:pl.global_name||globalName,
+      avatar:pl.avatar||avatar,
+      points:Number(pl.points)||0,
+      passed:myPassed
+    };
+    saveProfileLocal();
+  }
+
   async function handleOAuthCallback(){
     if(!location.hash||location.hash.indexOf('access_token=')===-1)return false;
     var hashStr=location.hash.slice(1);
@@ -276,17 +321,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
       var meRes=await fetch('https://discord.com/api/users/@me',{headers:{Authorization:'Bearer '+token}});
       if(!meRes.ok)throw new Error('user fetch failed '+meRes.status);
       var me=await meRes.json();
-      var old=profile;
-      var keep=(old&&String(old.id)===String(me.id));
-      profile={
-        id:String(me.id),
-        username:me.username,
-        globalName:me.global_name||me.username,
-        avatar:me.avatar?('https://cdn.discordapp.com/avatars/'+me.id+'/'+me.avatar+'.png'):'',
-        points:keep?Number(old.points)||0:0,
-        passed:keep&&Array.isArray(old.passed)?old.passed:[]
-      };
-      saveProfile();
+      await syncPlayerFromDiscord(me);
       try{history.replaceState(null,'',location.pathname+'#profile')}catch(e){}
       return true;
     }catch(e){
@@ -296,52 +331,41 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
       return false;
     }
   }
-  function localLogin(id,username){
-    id=String(id||'').trim(); username=String(username||'').trim();
-    if(!id)return false;
-    var old=profile;
-    var keep=(old&&String(old.id)===id);
-    profile={
-      id:id,
-      username:username||('user'+id.slice(-4)),
-      globalName:username||('user'+id.slice(-4)),
-      avatar:'',
-      points:keep?Number(old.points)||0:0,
-      passed:keep&&Array.isArray(old.passed)?old.passed:[]
+
+  /* ======================= ЗАГРУЗКА ИЗ БД ======================= */
+  function mapLevelRow(r,i){
+    return{
+      rank:Number(r.rank),
+      name:String(r.name||'—'),
+      creator:String(r.creator||'—'),
+      verifier:String(r.verifier||'—'),
+      diff:String(r.diff||'Extreme Demon'),
+      points:(r.points==null)?'':Number(r.points),
+      id:String(r.gd_id||'—'),
+      yt:extractYT(r.yt||''),
+      banner:String(r.banner||''),
+      desc:String(r.description||''),
+      victors:Number(r.victors||0)||0,
+      hue:((Number(r.rank)||i)*47+20)%360
     };
-    saveProfile();
-    return true;
   }
 
-  function loadFromStorage(){
-    try{
-      var raw=localStorage.getItem(STORAGE_KEY);
-      if(!raw)return null;
-      var arr=JSON.parse(raw);
-      if(!Array.isArray(arr))return null;
-      return arr;
-    }catch(e){return null}
-  }
-  function saveToStorage(arr){
-    try{localStorage.setItem(STORAGE_KEY,JSON.stringify(arr))}catch(e){}
-  }
-  function normalizeLevel(x,i){
-    var rk=Number(x.rank);
-    if(!isFinite(rk)||rk<=0)rk=999;
-    return{
-      rank:rk,name:String(x.name||'—'),creator:String(x.creator||'—'),verifier:String(x.verifier||'—'),
-      diff:String(x.diff||'Extreme Demon'),
-      points:(x.points===''||x.points==null)?'':Number(x.points),
-      id:String(x.id||'—'),yt:extractYT(x.yt||''),banner:String(x.banner||''),
-      desc:String(x.desc||''),victors:Number(x.victors||0)||0,hue:(i*47+20)%360
-    };
-  }
-  function applyLoaded(arr){
-    data=arr.map(normalizeLevel);
-    data.sort(function(a,b){return b.rank-a.rank;});
+  async function loadLevels(){
+    var res=await sb.from('levels').select('*').order('rank',{ascending:false});
+    if(res.error) throw res.error;
+    data=(res.data||[]).map(mapLevelRow);
     buildTabs();
-    if(state.sel<0&&data.length)state.sel=0;
+    if(state.sel==null && data.length){
+      state.sel = mq.matches ? data[0].rank : null;
+    }
   }
+
+  async function loadPasses(){
+    var res=await sb.from('passes').select('*');
+    if(res.error) throw res.error;
+    allPasses=res.data||[];
+  }
+
   function buildTabs(){
     var ranks=data.map(function(d){return d.rank;});
     var min=ranks.length?Math.min.apply(null,ranks):1;
@@ -359,6 +383,14 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
     }
     if(!TABS.some(function(t){return t[0]===state.tab}))state.tab='all';
   }
+
+  function passersOf(rank){
+    return allPasses.filter(function(p){return p.rank===rank;});
+  }
+  function totalVictors(d){
+    return (d.victors||0)+passersOf(d.rank).length;
+  }
+
   function thumbInner(d){
     var grad='background:linear-gradient(135deg,hsl('+d.hue+' 55% 36%),hsl('+((d.hue+50)%360)+' 60% 26%))';
     var src='',onerr='';
@@ -374,33 +406,67 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
   function isPassed(rank){return profile&&profile.passed&&profile.passed.indexOf(rank)>-1;}
 
   function detailHTML(d){
-    var extra='';
-    if(d.yt)extra+='<a class="btn ghost small" href="https://youtu.be/'+esc(d.yt)+'" target="_blank" rel="noopener">Смотреть на YouTube</a>';
+    var videoBlock='';
+    if(d.yt){
+      videoBlock='<div class="video-wrap"><iframe src="https://www.youtube.com/embed/'+esc(d.yt)+'?rel=0" title="Verification video" allowfullscreen loading="lazy"></iframe></div>';
+    }
     var desc=d.desc?'<p class="d-by" style="margin-top:6px">'+esc(d.desc)+'</p>':'';
     var passed=isPassed(d.rank);
     var passBtn=profile
       ? '<button class="btn ghost small pass'+(passed?' pass-on':'')+'" type="button" data-rank="'+d.rank+'">'+(passed?'Пройдено ✓':'Отметить пройденным')+'</button>'
       : '<a class="btn ghost small" href="#login">Войти, чтобы зачесть очки</a>';
-    return'<div class="thumb big">'+thumbInner(d)+'</div>'+
+
+    var ps=passersOf(d.rank);
+    var passersHtml='';
+    if(ps.length){
+      passersHtml=ps.map(function(p){
+        return '<li><span>'+esc(p.username||('Player '+p.player_id))+'</span><span>Player '+esc(p.player_id)+'</span></li>';
+      }).join('');
+    }
+    if(d.verifier&&d.verifier!=='—'){
+      passersHtml='<li class="ver"><span>'+esc(d.verifier)+' · верификация</span><span>—</span></li>'+passersHtml;
+    }
+    if(!passersHtml)passersHtml='<li><span>Пока никто не прошёл</span><span>—</span></li>';
+
+    return videoBlock+
       '<div><h2 class="d-name">'+esc(d.name)+'</h2><p class="d-by">Автор: <b>'+esc(d.creator)+'</b></p>'+desc+'</div>'+
       '<dl class="stats"><div><dt>Место</dt><dd>#'+d.rank+'</dd></div><div><dt>Очки</dt><dd>'+pointsLabel(d.points)+'</dd></div>'+
-      '<div><dt>Прошли</dt><dd>'+d.victors+'</dd></div><div><dt>Верифер</dt><dd style="font-size:.95rem">'+esc(d.verifier)+'</dd></div></dl>'+
+      '<div><dt>Прошли</dt><dd>'+totalVictors(d)+'</dd></div><div><dt>Верифер</dt><dd style="font-size:.95rem">'+esc(d.verifier)+'</dd></div></dl>'+
       '<div class="meta"><span class="chip">'+esc(d.diff)+'</span><span class="idv">ID '+esc(d.id)+'</span>'+
-      '<button class="btn ghost small copy" type="button" data-id="'+esc(d.id)+'">Копировать ID</button>'+extra+'</div>'+
+      '<button class="btn ghost small copy" type="button" data-id="'+esc(d.id)+'">Копировать ID</button></div>'+
       '<div class="meta">'+passBtn+'</div>'+
-      '<h3>Верификация</h3><ol class="vics"><li class="ver"><span>'+esc(d.verifier)+' · верификация</span><span>—</span></li></ol>';
+      '<h3>Прошли уровень</h3><ol class="vics">'+passersHtml+'</ol>';
   }
 
-  function togglePassed(rank){
+  async function togglePassed(rank){
     if(!profile){location.hash='#login';render();return;}
     var d=data.filter(function(x){return x.rank===rank})[0];
     if(!d)return;
-    var idx=profile.passed.indexOf(rank);
+    var passed=isPassed(rank);
     var pts=Number(d.points)||0;
-    if(idx>-1){profile.passed.splice(idx,1);profile.points=Math.max(0,(profile.points||0)-pts);}
-    else{profile.passed.push(rank);profile.points=(profile.points||0)+pts;}
-    saveProfile();
-    render();
+    try{
+      if(passed){
+        await sb.from('passes').delete().eq('discord_id',profile.id).eq('rank',rank);
+        profile.passed=profile.passed.filter(function(r){return r!==rank;});
+        profile.points=Math.max(0,(profile.points||0)-pts);
+      }else{
+        await sb.from('passes').insert({
+          discord_id:profile.id,
+          rank:rank,
+          player_id:profile.playerId,
+          username:profile.globalName||profile.username||('Player '+profile.playerId)
+        });
+        profile.passed.push(rank);
+        profile.points=(profile.points||0)+pts;
+      }
+      await sb.from('players').update({points:profile.points}).eq('discord_id',profile.id);
+      saveProfileLocal();
+      await loadPasses();
+      render();
+    }catch(e){
+      console.error(e);
+      alert('Ошибка сохранения прохождения: '+e.message);
+    }
   }
 
   function renderAuthBox(){
@@ -416,6 +482,10 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
   }
 
   function home(){
+    if(loading&&!data.length){
+      return'<section class="hero"><div><div class="eyebrow">Рейтинг самых неудобных уровней</div>'+
+        '<h1>Super <em>Shitty</em> List</h1><p class="lead">Загружаем данные из базы…</p></div></section>';
+    }
     var topData=data.slice().sort(function(a,b){return a.rank-b.rank;}).slice(0,3);
     var top=topData.map(function(d){
       return'<a class="prow" href="#classic"><span class="rk">#'+d.rank+'</span><span><b>'+esc(d.name)+'</b><small>'+esc(d.creator)+'</small></span>'+
@@ -425,11 +495,12 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
     if(!profile){
       loginBanner='<div class="warn" style="margin:0 0 24px">Чтобы очки засчитывались по аккаунту, привяжите Discord. <a href="#login" style="color:var(--accent)">Войти →</a></div>';
     }else{
-      loginBanner='<div class="chips" style="margin:0 0 24px"><span class="chip">Вы вошли как <b>'+esc(profile.globalName||profile.username)+'</b></span><span class="chip">Очки: <b>'+profile.points+'</b></span><span class="chip">Пройдено: <b>'+(profile.passed?profile.passed.length:0)+'</b></span></div>';
+      loginBanner='<div class="chips" style="margin:0 0 24px"><span class="chip">Игрок: <b>'+esc(profile.globalName||profile.username)+'</b></span><span class="chip">Player ID: <b>'+profile.playerId+'</b></span><span class="chip">Очки: <b>'+profile.points+'</b></span></div>';
     }
     return'<section class="hero"><div>'+
       '<div class="eyebrow">Рейтинг самых неудобных уровней</div>'+
       '<h1>Super <em>Shitty</em> List</h1>'+
+      '<div class="ver-badge">'+esc(APP_VERSION)+'</div>'+
       '<p class="lead">Уровни, которые невозможно любить, но очень хочется пройти. Привяжите Discord — очки пойдут в профиль.</p>'+
       '<div class="actions"><a class="btn" href="#classic">Открыть Classic List</a><a class="btn ghost" href="#login">'+(profile?'Профиль':'Привязать Discord')+'</a></div>'+
       loginBanner+
@@ -449,7 +520,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
     return'<section class="page-head"><a class="back" href="#home">← Главная</a>'+
       '<h1>Classic List</h1><p class="lead" style="margin:0">Основной рейтинг Super Shitty List. Нажмите на уровень, чтобы увидеть подробности.</p>'+
       '<div class="chips"><span class="chip">'+data.length+' уровней</span><span class="chip">сделано с помощью нейросети</span>'+
-      (profile?'<span class="chip">Ваши очки: <b>'+profile.points+'</b></span>':'<span class="chip">Войдите, чтобы зачесть очки</span>')+'</div></section>'+
+      (profile?'<span class="chip">Player ID: <b>'+profile.playerId+'</b></span><span class="chip">Ваши очки: <b>'+profile.points+'</b></span>':'<span class="chip">Войдите, чтобы зачесть очки</span>')+'</div></section>'+
       '<div class="controls"><label class="sr" for="q">Поиск</label>'+
       '<input id="q" type="search" placeholder="Название, автор или место, например 287" value="'+esc(state.q)+'" autocomplete="off">'+
       '<div class="tabs" role="group" aria-label="Диапазон мест">'+tabs+'</div>'+
@@ -465,7 +536,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
     }
     if(!isAdmin()){
       return'<section class="page-head"><a class="back" href="#home">← Главная</a><h1>Админ-панель</h1>'+
-        '<div class="admin-box"><p class="note">Доступ только для администраторов. Ваш Discord ID: <b>'+esc(profile.id)+'</b>, ник: <b>'+esc(profile.username)+'</b>.</p></div></section>';
+        '<div class="admin-box"><p class="note">Доступ только для администраторов. Ваш Player ID: <b>'+profile.playerId+'</b>.</p></div></section>';
     }
     var listHtml=data.slice().sort(function(a,b){return b.rank-a.rank;}).map(function(d){
       return'<li class="admin-item">'+
@@ -481,10 +552,10 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
     var ytVal=ed&&ed.yt?('https://youtu.be/'+ed.yt):'';
     return'<section class="page-head"><a class="back" href="#home">← Главная</a>'+
       '<h1>Админ-панель</h1>'+
-      '<p class="lead" style="margin:0">Добавляйте и редактируйте уровни Classic List. Всё сохраняется в памяти устройства.</p></section>'+
+      '<p class="lead" style="margin:0">Добавляйте и редактируйте уровни Classic List. Всё сохраняется в базе данных.</p></section>'+
       '<div class="admin-box">'+
         '<h2 class="sec" style="margin-top:0">'+(ed?'Редактировать уровень #'+ed.rank:'Добавить уровень')+'</h2>'+
-        '<p class="note">Ссылку на YouTube можно вставить целиком — превью подтянется как баннер.</p>'+
+        '<p class="note">Ссылку на YouTube можно вставить целиком — в карточке уровня появится встроенный плеер и превью.</p>'+
         '<form id="lvl-form">'+
           '<div class="form-grid">'+
             '<div class="field"><label for="f-rank">Место (#)</label><input id="f-rank" name="rank" type="number" min="1" required value="'+esc(v('rank',''))+'"></div>'+
@@ -510,42 +581,25 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
         '</form>'+
       '</div>'+
       '<h2 class="admin-sec-title">Уровни в списке ('+data.length+')</h2>'+
-      '<ul class="admin-list" id="admin-list">'+listHtml+'</ul>'+
-      '<h2 class="admin-sec-title">Резервная копия (Экспорт / Импорт)</h2>'+
-      '<div class="admin-box">'+
-        '<p class="note">Скопируйте JSON для бэкапа или вставьте ранее сохранённый и нажмите «Импортировать».</p>'+
-        '<textarea class="code-area" id="json-area">'+esc(JSON.stringify(data.map(function(d){
-          return{rank:d.rank,name:d.name,creator:d.creator,verifier:d.verifier,diff:d.diff,points:d.points,id:d.id,yt:d.yt,banner:d.banner,desc:d.desc,victors:d.victors};
-        }),null,2))+'</textarea>'+
-        '<div class="form-actions">'+
-          '<button class="btn ghost small" type="button" id="copy-json">Скопировать JSON</button>'+
-          '<button class="btn ghost small" type="button" id="import-json">Импортировать JSON</button>'+
-          '<button class="btn danger small" type="button" id="reset-data">Сбросить к 1 уровню</button>'+
-          '<span class="form-msg" id="json-msg"></span>'+
-        '</div>'+
-      '</div>';
+      '<ul class="admin-list" id="admin-list">'+listHtml+'</ul>';
   }
 
   function viewLogin(){
     var err=sessionStorage.getItem('ssl_oauth_error')||'';
     sessionStorage.removeItem('ssl_oauth_error');
-    var oauthBlock=canOAuth()
-      ? '<button class="btn" type="button" id="discord-login">Войти через Discord</button>'
-      : '<div class="warn">OAuth Discord недоступен (сайт не на HTTPS). Локальный ввод ниже — это имитация. Для настоящего входа опубликуй сайт на HTTPS и добавь ссылку в Discord → OAuth2 → Redirects.</div>';
+    if(canOAuth()){
+      return'<section class="page-head"><a class="back" href="#home">← Главная</a><h1>Привязка Discord</h1>'+
+        '<p class="lead" style="margin:0">Войдите через Discord, чтобы очки засчитывались по вашему аккаунту. Админ-панель доступна только избранным.</p></section>'+
+        '<div class="login-box">'+
+          (err?'<div class="warn">'+esc(err)+'</div>':'')+
+          '<button class="btn" type="button" id="discord-login">Войти через Discord</button>'+
+        '</div>';
+    }
     return'<section class="page-head"><a class="back" href="#home">← Главная</a><h1>Привязка Discord</h1>'+
-      '<p class="lead" style="margin:0">Войдите, чтобы очки засчитывались по вашему аккаунту. Админ-панель доступна только избранным Discord ID.</p></section>'+
       '<div class="login-box">'+
         (err?'<div class="warn">'+esc(err)+'</div>':'')+
-        oauthBlock+
-        '<h2 class="sec" style="margin:6px 0 0">Локальный ввод (если OAuth недоступен)</h2>'+
-        '<form id="local-login-form">'+
-          '<div class="form-grid">'+
-            '<div class="field"><label for="lg-id">Discord ID</label><input id="lg-id" name="id" type="text" inputmode="numeric" placeholder="например 123456789012345678" required value="1230077748240846901"></div>'+
-            '<div class="field"><label for="lg-name">Ник в Discord</label><input id="lg-name" name="username" type="text" placeholder="username"></div>'+
-          '</div>'+
-          '<div class="form-actions"><button class="btn ghost" type="submit">Привязать локально</button><span class="form-msg" id="lg-msg"></span></div>'+
-        '</form>'+
-      '</div>';
+        '<div class="warn">Вход через Discord работает только по HTTPS. Откройте сайт по адресу GitHub Pages: <b>https://kiruskaakimovic-tech.github.io/Super-Shitty-List/</b></div>'+
+      '</div></section>';
   }
 
   function viewProfile(){
@@ -564,7 +618,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
         '<div class="profile-head">'+
           (profile.avatar?'<img src="'+esc(profile.avatar)+'" alt="">':'')+
           '<div><div class="ph-name">'+esc(profile.globalName||profile.username)+'</div>'+
-          '<div class="ph-id">ID: '+esc(profile.id)+(isAdmin()?' · администратор':'')+'</div></div>'+
+          '<div class="ph-id">Player ID: '+profile.playerId+(isAdmin()?' · администратор':'')+'</div></div>'+
         '</div>'+
         '<dl class="profile-stats">'+
           '<div><dt>Очки</dt><dd>'+profile.points+'</dd></div>'+
@@ -595,9 +649,22 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
     var list=document.getElementById('list');if(!list)return;
     var countEl=document.getElementById('count');
     var asideEl=document.getElementById('aside');
+    if(loading&&!data.length){
+      list.innerHTML='<li class="loading">Загружаем уровни из базы…</li>';
+      if(countEl)countEl.textContent='';
+      if(asideEl)asideEl.innerHTML='';
+      return;
+    }
+    if(failed&&!data.length){
+      list.innerHTML='<li class="empty">Не удалось загрузить список. <button class="btn ghost small" type="button" data-retry="1">Повторить</button></li>';
+      if(countEl)countEl.textContent='';
+      if(asideEl)asideEl.innerHTML='';
+      return;
+    }
     var all=filtered(),items=all.slice(0,state.limit),wide=mq.matches,cur=null;
-    items.forEach(function(d){if(d.rank-1===state.sel)cur=d});
+    items.forEach(function(d){if(d.rank===state.sel)cur=d});
     if(wide&&!cur)cur=items[0]||null;
+    if(cur)state.sel=cur.rank;
     if(countEl)countEl.textContent='Показано '+items.length+' из '+all.length;
     if(!items.length){
       list.innerHTML='<li class="empty">Ничего не найдено.</li>';
@@ -605,7 +672,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
       list.innerHTML=items.map(function(d){
         var on=cur&&cur.rank===d.rank;
         var passed=isPassed(d.rank);
-        return'<li><button class="row'+(d.rank<=3?' top3':'')+(on?' on':'')+'" type="button" data-i="'+(d.rank-1)+'" aria-pressed="'+!!on+'">'+
+        return'<li><button class="row'+(d.rank<=3?' top3':'')+(on?' on':'')+'" type="button" data-rank="'+d.rank+'" aria-pressed="'+!!on+'">'+
           '<span class="rk">#'+d.rank+'</span>'+
           '<span class="thumb">'+thumbInner(d)+'</span>'+
           '<span class="nm"><b>'+esc(d.name)+(passed?'<span class="passed-mark">✓</span>':'')+'</b><small>'+esc(d.creator)+'</small></span>'+
@@ -621,94 +688,94 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
     function done(ok){btn.textContent=ok?'ID скопирован':'Выделите ID';setTimeout(function(){btn.textContent='Копировать ID'},1500)}
     try{navigator.clipboard.writeText(id).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
   }
-  function commit(arr,msg){
-    applyLoaded(arr);
-    saveToStorage(data.map(function(d){
-      return{rank:d.rank,name:d.name,creator:d.creator,verifier:d.verifier,diff:d.diff,points:d.points,id:d.id,yt:d.yt,banner:d.banner,desc:d.desc,victors:d.victors};
-    }));
-    render();
-    if(msg){var el=document.getElementById('form-msg');if(el){el.textContent=msg;setTimeout(function(){if(el)el.textContent=''},2000);}}
-  }
 
-  app.addEventListener('click',function(e){
+  app.addEventListener('click',async function(e){
     var tab=e.target.closest('.tab');
     if(tab){state.tab=tab.dataset.tab;renderList();return}
     var sortBtn=e.target.closest('#sort');
-    if(sortBtn){state.desc=!state.desc;render();return}
+    if(sortBtn){state.desc=!state.desc;sortBtn.textContent=(state.desc?'Порядок: от лёгкого к сложному':'Порядок: от сложного к лёгкому');renderList();return}
+    if(e.target.closest('[data-retry]')){failed=false;loading=true;render();initData();return}
     var row=e.target.closest('.row');
     if(row){
-      var i=+row.dataset.i;
-      state.sel=(!mq.matches&&state.sel===i)?-1:i;
+      var rk=Number(row.dataset.rank);
+      state.sel=(!mq.matches&&state.sel===rk)?null:rk;
       renderList();
-      var again=document.querySelector('.row[data-i="'+i+'"]');if(again)again.focus();
+      var again=document.querySelector('.row[data-rank="'+rk+'"]');if(again)again.focus();
       return;
     }
     var cp=e.target.closest('.copy');if(cp)copy(cp);
     var passBtn=e.target.closest('.pass');
     if(passBtn){togglePassed(Number(passBtn.dataset.rank));return}
     var del=e.target.closest('[data-del]');
-    if(del){ if(!isAdmin())return; var rk=Number(del.dataset.del);
-      if(confirm('Удалить уровень #'+rk+'?')) commit(data.filter(function(d){return d.rank!==rk;}),'Уровень удалён');
-      return; }
+    if(del){
+      if(!isAdmin())return;
+      var rk2=Number(del.dataset.del);
+      if(confirm('Удалить уровень #'+rk2+'?')){
+        try{
+          await sb.from('levels').delete().eq('rank',rk2);
+          await loadLevels(); await loadPasses(); render();
+        }catch(err){alert('Ошибка удаления: '+err.message)}
+      }
+      return;
+    }
     var edBtn=e.target.closest('[data-edit]');
-    if(edBtn){ if(!isAdmin())return; editingRank=Number(edBtn.dataset.edit); render(); window.scrollTo(0,0); return; }
+    if(edBtn){
+      if(!isAdmin())return;
+      editingRank=Number(edBtn.dataset.edit);
+      render();window.scrollTo(0,0);return;
+    }
     if(e.target.closest('#cancel-edit')){editingRank=null;render();return}
-    if(e.target.closest('#copy-json')){
-      var ta=document.getElementById('json-area');
-      try{navigator.clipboard.writeText(ta.value).then(function(){
-        var m=document.getElementById('json-msg');if(m){m.textContent='JSON скопирован';setTimeout(function(){m.textContent=''},1800)}
-      })}catch(err){}
-      return;
-    }
-    if(e.target.closest('#import-json')){
-      if(!isAdmin())return;
-      var ta2=document.getElementById('json-area');
-      try{ var arr=JSON.parse(ta2.value); if(!Array.isArray(arr))throw new Error('bad'); editingRank=null; commit(arr,'Импортировано ('+arr.length+')'); }
-      catch(err){ var m2=document.getElementById('json-msg');if(m2){m2.style.color='#ff7a7a';m2.textContent='Ошибка JSON';setTimeout(function(){m2.style.color='';m2.textContent=''},2000)} }
-      return;
-    }
-    if(e.target.closest('#reset-data')){
-      if(!isAdmin())return;
-      if(confirm('Сбросить список к одному стартовому уровню #287?')){ editingRank=null; commit(JSON.parse(JSON.stringify(DEFAULT_LEVELS)),'Сброшено'); }
-      return;
-    }
     if(e.target.closest('#discord-login')){startDiscordLogin();return}
     if(e.target.closest('#logout-btn')){logout();return}
   });
 
   app.addEventListener('input',function(e){ if(e.target.id==='q'){state.q=e.target.value;renderList();} });
 
-  app.addEventListener('submit',function(e){
-    if(e.target.id==='local-login-form'){
-      e.preventDefault();
-      var fd=new FormData(e.target);
-      var ok=localLogin(fd.get('id'),fd.get('username'));
-      if(ok){location.hash='#profile';render();}
-      else{var m=document.getElementById('lg-msg');if(m){m.style.color='#ff7a7a';m.textContent='Введите Discord ID';}}
-      return;
-    }
+  app.addEventListener('submit',async function(e){
     if(e.target.id!=='lvl-form')return;
     if(!isAdmin())return;
     e.preventDefault();
     var fd=new FormData(e.target);
     var rank=Number(fd.get('rank'));
-    if(!isFinite(rank)||rank<=0){ var m=document.getElementById('form-msg');if(m){m.style.color='#ff7a7a';m.textContent='Укажите корректное место';} return; }
+    if(!isFinite(rank)||rank<=0){
+      var m=document.getElementById('form-msg');if(m){m.style.color='#ff7a7a';m.textContent='Укажите корректное место';}
+      return;
+    }
     var obj={
-      rank:rank,name:String(fd.get('name')||'').trim(),creator:String(fd.get('creator')||'').trim(),
-      verifier:String(fd.get('verifier')||'').trim(),diff:String(fd.get('diff')||'Extreme Demon'),
+      rank:rank,
+      name:String(fd.get('name')||'').trim(),
+      creator:String(fd.get('creator')||'').trim(),
+      verifier:String(fd.get('verifier')||'').trim(),
+      diff:String(fd.get('diff')||'Extreme Demon'),
       points:fd.get('points')===''?'':Number(fd.get('points')),
-      id:String(fd.get('id')||'').trim()||'—',yt:extractYT(fd.get('yt')||''),
-      banner:String(fd.get('banner')||'').trim(),desc:String(fd.get('desc')||'').trim(),victors:0
+      id:String(fd.get('id')||'').trim()||'—',
+      yt:extractYT(fd.get('yt')||''),
+      banner:String(fd.get('banner')||'').trim(),
+      desc:String(fd.get('desc')||'').trim()
     };
-    if(!obj.name){var m2=document.getElementById('form-msg');if(m2){m2.style.color='#ff7a7a';m2.textContent='Введите название';}return}
-    var arr=data.map(function(d){
-      return{rank:d.rank,name:d.name,creator:d.creator,verifier:d.verifier,diff:d.diff,points:d.points,id:d.id,yt:d.yt,banner:d.banner,desc:d.desc,victors:d.victors};
-    });
-    if(editingRank!==null)arr=arr.filter(function(d){return d.rank!==editingRank});
-    else arr=arr.filter(function(d){return d.rank!==obj.rank});
-    arr.push(obj);
-    editingRank=null;
-    commit(arr,'Сохранено: #'+obj.rank+' '+obj.name);
+    if(!obj.name){
+      var m2=document.getElementById('form-msg');if(m2){m2.style.color='#ff7a7a';m2.textContent='Введите название';}
+      return;
+    }
+    try{
+      await sb.from('levels').upsert({
+        rank:obj.rank,
+        name:obj.name,
+        creator:obj.creator,
+        verifier:obj.verifier,
+        diff:obj.diff,
+        points:obj.points===''?null:obj.points,
+        gd_id:obj.id,
+        yt:obj.yt,
+        banner:obj.banner,
+        description:obj.desc
+      },{onConflict:'rank'});
+      editingRank=null;
+      await loadLevels(); await loadPasses(); render();
+      var el=document.getElementById('form-msg');if(el){el.textContent='Сохранено: #'+obj.rank+' '+obj.name;setTimeout(function(){if(el)el.textContent=''},2000);}
+    }catch(err){
+      var m3=document.getElementById('form-msg');if(m3){m3.style.color='#ff7a7a';m3.textContent='Ошибка БД: '+err.message;}
+    }
   });
 
   function render(){
@@ -729,15 +796,26 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
 
   window.addEventListener('hashchange',render);
 
-  async function boot(){
-    profile=loadProfile();
-    var stored=loadFromStorage();
-    if(stored&&stored.length)applyLoaded(stored);
-    else applyLoaded(JSON.parse(JSON.stringify(DEFAULT_LEVELS)));
-    if(location.hash&&location.hash.indexOf('access_token=')>-1){
-      await handleOAuthCallback();
+  async function initData(){
+    loading=true;failed=false;
+    try{
+      await Promise.all([loadLevels(),loadPasses()]);
+      loading=false;
+    }catch(e){
+      console.error('DB init error',e);
+      loading=false;failed=true;
     }
     render();
+  }
+
+  async function boot(){
+    profile=loadProfileLocal();
+    if(location.hash&&location.hash.indexOf('access_token=')>-1){
+      var ok=await handleOAuthCallback();
+      if(ok){ loading=true; render(); await initData(); return; }
+    }
+    render();
+    await initData();
   }
 
   boot();
