@@ -37,6 +37,7 @@ a{color:inherit}
 #auth-box .pts-mini{font:600 .78rem var(--font-mono);color:var(--accent)}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;border:1px solid transparent;font:600 .95rem var(--font-body);text-decoration:none;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
 .btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.6;cursor:wait}
 .btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
 .btn.ghost:hover{background:var(--surface);filter:none}
 .btn.small{padding:8px 13px;font-size:.83rem}
@@ -154,6 +155,9 @@ h2.sec{font:800 1.05rem var(--font-display);letter-spacing:-.01em;margin:8px 0 1
 .pass-on{color:#4ade80;border-color:#2c5c37;background:#14261a}
 .passed-mark{color:#4ade80;font-weight:700;margin-left:6px}
 .loading{padding:28px 16px;text-align:center;color:var(--muted);font:500 .9rem var(--font-mono)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#211a16;border:1px solid var(--accent);color:var(--fg);padding:12px 16px;border-radius:12px;font:600 .85rem var(--font-body);z-index:999;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:92vw;text-align:center;word-break:break-word}
+.toast.err{border-color:#ff7a7a;color:#ffb3b3;background:#2c1515}
+.toast.ok{border-color:#4ade80;color:#b8f5c8;background:#14261a}
 footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
 @media (prefers-reduced-motion:no-preference){.btn,.row,.card,.prow{transition:background .15s,border-color .15s,filter .15s}}
 </style>
@@ -175,6 +179,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
   <main id="app"></main>
   <footer>Super Shitty List — сделано с помощью нейросети.</footer>
 </div>
+<div id="toast" class="toast" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -184,7 +189,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
       ? (location.origin + location.pathname.replace(/index\.html$/,'')) : '';
   var ADMIN_IDS = ["1230077748240846901"];
   var ADMIN_NAMES = [];
-  var APP_VERSION = "BETA VERSION 0.1.0";
+  var APP_VERSION = "BETA VERSION 0.1.1";
 
   var SUPABASE_URL = "https://ynuifvcnywqlpamcnejx.supabase.co";
   var SUPABASE_KEY = "sb_publishable__G77YyHx56IJG4QDw9-3lA_Rb0yKCnu";
@@ -195,6 +200,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
   var navClassic=document.getElementById('n-classic');
   var navAdmin=document.getElementById('n-admin');
   var authBox=document.getElementById('auth-box');
+  var toastEl=document.getElementById('toast');
   var mq=window.matchMedia('(min-width: 960px)');
   var PROFILE_KEY='ssl_discord_profile_v1';
 
@@ -206,10 +212,26 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
   var profile=null;
   var editingRank=null;
   var searchTimer=null;
+  var toastTimer=null;
   var state={q:'',tab:'all',desc:true,limit:50,sel:null};
   var TABS=[['all','Все',1,1000]];
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function showToast(msg,type){
+    if(!toastEl)return;
+    toastEl.textContent=msg;
+    toastEl.className='toast'+(type==='err'?' err':type==='ok'?' ok':'');
+    toastEl.hidden=false;
+    if(toastTimer)clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.hidden=true},4500);
+  }
+  function checkErr(res,ctx){
+    if(res&&res.error){
+      var e=res.error;
+      throw new Error((ctx?ctx+': ':'')+(e.message||JSON.stringify(e))+(e.code?' ['+e.code+']':''));
+    }
+    return res;
+  }
   function extractYT(input){
     if(!input)return '';
     var s=String(input).trim();
@@ -267,23 +289,19 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
     var globalName=me.global_name||me.username||'';
     var avatar=me.avatar?('https://cdn.discordapp.com/avatars/'+me.id+'/'+me.avatar+'.png'):'';
 
-    var plRes=await sb.from('players').select('*').eq('discord_id', dId).maybeSingle();
-    if(plRes.error) throw plRes.error;
+    var plRes=checkErr(await sb.from('players').select('*').eq('discord_id', dId).maybeSingle(),'select player');
     var pl=plRes.data;
     if(!pl){
-      var ins=await sb.from('players').insert({
+      var ins=checkErr(await sb.from('players').insert({
         discord_id:dId, username:username, global_name:globalName, avatar:avatar, points:0
-      }).select().single();
-      if(ins.error) throw ins.error;
+      }).select().single(),'insert player');
       pl=ins.data;
     }else{
-      var upd=await sb.from('players').update({username:username, global_name:globalName, avatar:avatar}).eq('discord_id', dId);
-      if(upd.error) throw upd.error;
+      checkErr(await sb.from('players').update({username:username, global_name:globalName, avatar:avatar}).eq('discord_id', dId),'update player');
       pl.username=username; pl.global_name=globalName; pl.avatar=avatar;
     }
 
-    var passesRes=await sb.from('passes').select('rank').eq('discord_id', dId);
-    if(passesRes.error) throw passesRes.error;
+    var passesRes=checkErr(await sb.from('passes').select('rank').eq('discord_id', dId),'select passes');
     var myPassed=(passesRes.data||[]).map(function(x){return x.rank;});
 
     profile={
@@ -339,8 +357,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
   }
 
   async function loadLevels(){
-    var res=await sb.from('levels').select('*').order('rank',{ascending:false});
-    if(res.error) throw res.error;
+    var res=checkErr(await sb.from('levels').select('*').order('rank',{ascending:false}),'select levels');
     data=(res.data||[]).map(mapLevelRow);
     buildTabs();
     if(state.sel!=null && !data.some(function(x){return x.rank===state.sel})) state.sel=null;
@@ -357,8 +374,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
   }
 
   async function loadPasses(){
-    var res=await sb.from('passes').select('rank,discord_id,player_id,username');
-    if(res.error) throw res.error;
+    var res=checkErr(await sb.from('passes').select('rank,discord_id,player_id,username'),'select passes all');
     allPasses=res.data||[];
     buildPassesMap();
   }
@@ -442,8 +458,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
     var pts=Number(d.points)||0;
     try{
       if(passed){
-        var r1=await sb.from('passes').delete().eq('discord_id',profile.id).eq('rank',rank);
-        if(r1.error) throw r1.error;
+        checkErr(await sb.from('passes').delete().eq('discord_id',profile.id).eq('rank',rank),'delete pass');
         profile.passed=profile.passed.filter(function(r){return r!==rank;});
         profile.points=Math.max(0,(profile.points||0)-pts);
         allPasses=allPasses.filter(function(p){return !(p.discord_id===profile.id&&p.rank===rank);});
@@ -455,21 +470,20 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
           player_id:profile.playerId,
           username:profile.globalName||profile.username||('Player '+profile.playerId)
         };
-        var r2=await sb.from('passes').insert(rowObj);
-        if(r2.error) throw r2.error;
+        checkErr(await sb.from('passes').insert(rowObj),'insert pass');
         profile.passed.push(rank);
         profile.points=(profile.points||0)+pts;
         allPasses.push(rowObj);
         if(!passesByRank[rank])passesByRank[rank]=[];
         passesByRank[rank].push(rowObj);
       }
-      var r3=await sb.from('players').update({points:profile.points}).eq('discord_id',profile.id);
-      if(r3.error) throw r3.error;
+      checkErr(await sb.from('players').update({points:profile.points}).eq('discord_id',profile.id),'update points');
       saveProfileLocal();
-      updatePassUI(rank,d,passed?!isPassed(rank):isPassed(rank));
+      updatePassUI(rank,d,!passed);
+      showToast(passed?'Снята отметка прохождения':'Засчитано +'+(Math.round(pts*100)/100)+' очк.','ok');
     }catch(e){
       console.error(e);
-      alert('Ошибка сохранения прохождения: '+e.message);
+      showToast('Ошибка прохождения: '+e.message,'err');
     }
   }
 
@@ -607,7 +621,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
             '<div class="field full"><label for="f-desc">Описание / примечание</label><textarea id="f-desc" name="desc" rows="2">'+esc(v('desc',''))+'</textarea></div>'+
           '</div>'+
           '<div class="form-actions">'+
-            '<button class="btn" type="submit">'+(ed?'Сохранить изменения':'Добавить уровень')+'</button>'+
+            '<button class="btn" id="lvl-submit" type="submit">'+(ed?'Сохранить изменения':'Добавить уровень')+'</button>'+
             (ed?'<button class="btn ghost" type="button" id="cancel-edit">Отмена</button>':'')+
             '<span class="form-msg" id="form-msg"></span>'+
           '</div>'+
@@ -696,7 +710,6 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
     }
     var asideEl=document.getElementById('aside');
     if(wide){
-      if(asideEl && asideEl.dataset.rank===String(state.sel) && asideEl.firstChild) return;
       var d=cur?data.filter(function(x){return x.rank===state.sel})[0]:null;
       if(!d){
         var listEl=document.getElementById('list');
@@ -808,12 +821,12 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
       var rk2=Number(del.dataset.del);
       if(confirm('Удалить уровень #'+rk2+'?')){
         try{
-          var rd=await sb.from('levels').delete().eq('rank',rk2);
-          if(rd.error) throw rd.error;
+          checkErr(await sb.from('levels').delete().eq('rank',rk2),'delete level');
           state.sel=null;
           await Promise.all([loadLevels(),loadPasses()]);
           render();
-        }catch(err){alert('Ошибка удаления: '+err.message)}
+          showToast('Удалено: #'+rk2,'ok');
+        }catch(err){showToast('Ошибка удаления: '+err.message,'err')}
       }
       return;
     }
@@ -842,10 +855,12 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
     if(e.target.id!=='lvl-form')return;
     e.preventDefault();
     if(!isAdmin())return;
+    var btn=document.getElementById('lvl-submit');
     var fd=new FormData(e.target);
     var rank=Number(fd.get('rank'));
     if(!isFinite(rank)||rank<=0){
       var m=document.getElementById('form-msg');if(m){m.style.color='#ff7a7a';m.textContent='Укажите корректное место';}
+      showToast('Укажите корректное место','err');
       return;
     }
     var obj={
@@ -862,12 +877,14 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
     };
     if(!obj.name){
       var m2=document.getElementById('form-msg');if(m2){m2.style.color='#ff7a7a';m2.textContent='Введите название';}
+      showToast('Введите название','err');
       return;
     }
+    if(btn){btn.disabled=true;btn.textContent='Сохранение…';}
+    showToast('Сохранение в базу…','');
     try{
       if(editingRank!==null&&editingRank!==obj.rank){
-        var rdel=await sb.from('levels').delete().eq('rank',editingRank);
-        if(rdel.error) throw rdel.error;
+        checkErr(await sb.from('levels').delete().eq('rank',editingRank),'delete old rank');
       }
       var res=await sb.from('levels').upsert({
         rank:obj.rank,
@@ -881,18 +898,22 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
         banner:obj.banner,
         description:obj.desc
       },{onConflict:'rank'});
-      if(res.error) throw res.error;
+      checkErr(res,'upsert level');
       editingRank=null;
       state.limit=50;
       await Promise.all([loadLevels(),loadPasses()]);
       render();
       var el=document.getElementById('form-msg');
-      if(el){el.style.color='#4ade80';el.textContent='Сохранено: #'+obj.rank+' '+obj.name;setTimeout(function(){if(el)el.textContent='';},2500);}
+      if(el){el.style.color='#4ade80';el.textContent='Сохранено: #'+obj.rank+' '+obj.name;}
+      showToast('Сохранено: #'+obj.rank+' '+obj.name,'ok');
     }catch(err){
-      console.error(err);
+      console.error('DB save error',err);
       var m3=document.getElementById('form-msg');
       if(m3){m3.style.color='#ff7a7a';m3.textContent='Ошибка БД: '+(err.message||err);}
-      alert('Не удалось сохранить: '+(err.message||err));
+      showToast('Ошибка БД: '+(err.message||err),'err');
+    }finally{
+      var b2=document.getElementById('lvl-submit');
+      if(b2){b2.disabled=false;b2.textContent=(editingRank!==null?'Сохранить изменения':'Добавить уровень');}
     }
   });
 
@@ -922,6 +943,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
     }catch(e){
       console.error('DB init error',e);
       loading=false;failed=true;
+      showToast('Ошибка загрузки БД: '+e.message,'err');
     }
     render();
   }
