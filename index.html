@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Super Shitty List</title>
-<meta name="claude:search" content="Super Shitty List — рейтинг уровней Geometry Dash. Привязка Discord, очки по аккаунту, админ-панель для избранных.">
+<meta name="claude:search" content="Super Shitty List — рейтинг уровней Geometry Dash.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Unbounded:wght@600;800&display=swap">
 <style>
@@ -19,8 +19,6 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size
 a{color:inherit}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* header */
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:800 .9rem var(--font-display);letter-spacing:-.01em}
 .brand svg{color:var(--accent);flex:none}
@@ -37,8 +35,6 @@ a{color:inherit}
 #auth-box a:hover{background:var(--surface)}
 #auth-box img{width:26px;height:26px;border-radius:50%;object-fit:cover}
 #auth-box .pts-mini{font:600 .78rem var(--font-mono);color:var(--accent)}
-
-/* buttons */
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;border:1px solid transparent;font:600 .95rem var(--font-body);text-decoration:none;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
 .btn:hover{filter:brightness(1.08)}
 .btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
@@ -46,8 +42,6 @@ a{color:inherit}
 .btn.small{padding:8px 13px;font-size:.83rem}
 .btn.danger{background:transparent;color:#ff7a7a;border-color:#5c2c2c}
 .btn.danger:hover{background:#2c1515;filter:none}
-
-/* home */
 .hero{display:grid;gap:32px;padding-block:44px 36px}
 @media (min-width:900px){.hero{grid-template-columns:1.15fr 1fr;gap:48px;align-items:center}}
 .eyebrow{font:600 .72rem var(--font-mono);text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
@@ -80,8 +74,6 @@ h2.sec{font:800 1.05rem var(--font-display);letter-spacing:-.01em;margin:8px 0 1
 .card.locked h3{color:var(--muted)}
 .tag{align-self:flex-start;font:600 .68rem var(--font-mono);text-transform:uppercase;letter-spacing:.1em;padding:3px 8px;border-radius:6px;background:var(--surface-2);color:var(--muted)}
 .card.live .tag{background:var(--accent);color:var(--accent-ink)}
-
-/* classic */
 .page-head{padding-block:32px 20px}
 .back{display:inline-block;color:var(--muted);text-decoration:none;font-weight:500;margin-bottom:12px}
 .back:hover{color:var(--fg)}
@@ -130,12 +122,8 @@ h2.sec{font:800 1.05rem var(--font-display);letter-spacing:-.01em;margin:8px 0 1
 .vics li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
 .vics li span:last-child{font:500 .78rem var(--font-mono);color:var(--muted)}
 .vics .ver span:first-child{color:var(--accent);font-weight:600}
-
-/* video player */
 .video-wrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#000}
 .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-
-/* admin */
 .admin-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
 .field{display:flex;flex-direction:column;gap:6px}
@@ -144,7 +132,7 @@ h2.sec{font:800 1.05rem var(--font-display);letter-spacing:-.01em;margin:8px 0 1
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
 .field.full{grid-column:1/-1}
 .form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
-.form-msg{font:500 .82rem var(--font-mono);color:#4ade80;min-height:1.2em}
+.form-msg{font:500 .82rem var(--font-mono);color:#4ade80;min-height:1.2em;word-break:break-word}
 .admin-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .admin-item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
 .admin-item b{display:block;font-weight:600}
@@ -152,8 +140,6 @@ h2.sec{font:800 1.05rem var(--font-display);letter-spacing:-.01em;margin:8px 0 1
 .admin-item .acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 .admin-sec-title{font:800 1.05rem var(--font-display);margin:28px 0 10px}
 .note{font-size:.85rem;color:var(--muted);margin:0 0 12px}
-
-/* profile / login */
 .profile-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;max-width:640px}
 .profile-head{display:flex;align-items:center;gap:14px}
 .profile-head img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
@@ -193,7 +179,6 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
-  /* ======================= КОНФИГ ======================= */
   var DISCORD_CLIENT_ID = "1584657285580587224";
   var DISCORD_REDIRECT_URI = (location.protocol==='https:')
       ? (location.origin + location.pathname.replace(/index\.html$/,'')) : '';
@@ -203,7 +188,6 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
 
   var SUPABASE_URL = "https://ynuifvcnywqlpamcnejx.supabase.co";
   var SUPABASE_KEY = "sb_publishable__G77YyHx56IJG4QDw9-3lA_Rb0yKCnu";
-  /* ====================================================== */
 
   var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -216,10 +200,12 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
 
   var data=[];
   var allPasses=[];
+  var passesByRank={};
   var loading=true;
   var failed=false;
   var profile=null;
   var editingRank=null;
+  var searchTimer=null;
   var state={q:'',tab:'all',desc:true,limit:50,sel:null};
   var TABS=[['all','Все',1,1000]];
 
@@ -235,13 +221,12 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
     return '';
   }
 
-  /* ======================= ПРОФИЛЬ ======================= */
   function loadProfileLocal(){
     try{
       var raw=localStorage.getItem(PROFILE_KEY);
       if(!raw)return null;
       var p=JSON.parse(raw);
-      if(!p||!p.id)return null;
+      if(!p||!p.id||!p.playerId)return null;
       if(!Array.isArray(p.passed))p.passed=[];
       p.points=Number(p.points)||0;
       return p;
@@ -292,11 +277,13 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
       if(ins.error) throw ins.error;
       pl=ins.data;
     }else{
-      await sb.from('players').update({username:username, global_name:globalName, avatar:avatar}).eq('discord_id', dId);
+      var upd=await sb.from('players').update({username:username, global_name:globalName, avatar:avatar}).eq('discord_id', dId);
+      if(upd.error) throw upd.error;
       pl.username=username; pl.global_name=globalName; pl.avatar=avatar;
     }
 
     var passesRes=await sb.from('passes').select('rank').eq('discord_id', dId);
+    if(passesRes.error) throw passesRes.error;
     var myPassed=(passesRes.data||[]).map(function(x){return x.rank;});
 
     profile={
@@ -326,19 +313,20 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
       return true;
     }catch(e){
       console.error('OAuth error',e);
-      sessionStorage.setItem('ssl_oauth_error','Не удалось войти через Discord. Проверьте Redirect URI в Discord Developer Portal.');
+      sessionStorage.setItem('ssl_oauth_error','Не удалось войти через Discord: '+e.message);
       try{history.replaceState(null,'',location.pathname+'#login')}catch(err){}
       return false;
     }
   }
 
-  /* ======================= ЗАГРУЗКА ИЗ БД ======================= */
   function mapLevelRow(r,i){
+    var nm=String(r.name||'—');
+    var cr=String(r.creator||'—');
+    var vr=String(r.verifier||'—');
     return{
       rank:Number(r.rank),
-      name:String(r.name||'—'),
-      creator:String(r.creator||'—'),
-      verifier:String(r.verifier||'—'),
+      name:nm, creator:cr, verifier:vr,
+      nameL:nm.toLowerCase(), creatorL:cr.toLowerCase(), verifierL:vr.toLowerCase(),
       diff:String(r.diff||'Extreme Demon'),
       points:(r.points==null)?'':Number(r.points),
       id:String(r.gd_id||'—'),
@@ -355,15 +343,24 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
     if(res.error) throw res.error;
     data=(res.data||[]).map(mapLevelRow);
     buildTabs();
-    if(state.sel==null && data.length){
-      state.sel = mq.matches ? data[0].rank : null;
+    if(state.sel!=null && !data.some(function(x){return x.rank===state.sel})) state.sel=null;
+    if(state.sel==null && data.length && mq.matches) state.sel=data[0].rank;
+  }
+
+  function buildPassesMap(){
+    passesByRank={};
+    for(var i=0;i<allPasses.length;i++){
+      var p=allPasses[i];
+      if(!passesByRank[p.rank])passesByRank[p.rank]=[];
+      passesByRank[p.rank].push(p);
     }
   }
 
   async function loadPasses(){
-    var res=await sb.from('passes').select('*');
+    var res=await sb.from('passes').select('rank,discord_id,player_id,username');
     if(res.error) throw res.error;
     allPasses=res.data||[];
+    buildPassesMap();
   }
 
   function buildTabs(){
@@ -384,12 +381,8 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
     if(!TABS.some(function(t){return t[0]===state.tab}))state.tab='all';
   }
 
-  function passersOf(rank){
-    return allPasses.filter(function(p){return p.rank===rank;});
-  }
-  function totalVictors(d){
-    return (d.victors||0)+passersOf(d.rank).length;
-  }
+  function passersOf(rank){return passesByRank[rank]||[];}
+  function totalVictors(d){return (d.victors||0)+passersOf(d.rank).length;}
 
   function thumbInner(d){
     var grad='background:linear-gradient(135deg,hsl('+d.hue+' 55% 36%),hsl('+((d.hue+50)%360)+' 60% 26%))';
@@ -398,17 +391,32 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
     else if(d.yt){src='https://img.youtube.com/vi/'+d.yt+'/maxresdefault.jpg';
       onerr="this.onerror=null;this.src='https://img.youtube.com/vi/"+d.yt+"/hqdefault.jpg'";}
     else if(d.id&&d.id!=='—'){src='https://levelthumbs.fly.dev/api/levels/thumbnail/'+encodeURIComponent(d.id);onerr='this.remove()';}
-    var img=src?'<img loading="lazy" src="'+src+'" onerror="'+onerr+'">':'';
+    var img=src?'<img loading="lazy" decoding="async" src="'+esc(src)+'" onerror="'+onerr+'">':'';
     return '<span style="position:absolute;inset:0;'+grad+';z-index:0"></span>'+img+
       '<span style="position:relative;z-index:2">'+esc(d.name.charAt(0))+'</span>';
   }
   function pointsLabel(p){if(p===''||p==null||isNaN(p))return '—';return (Math.round(p*100)/100).toString();}
   function isPassed(rank){return profile&&profile.passed&&profile.passed.indexOf(rank)>-1;}
 
+  function passersHtmlFor(d){
+    var ps=passersOf(d.rank);
+    var html='';
+    if(ps.length){
+      html=ps.map(function(p){
+        return '<li><span>'+esc(p.username||('Player '+p.player_id))+'</span><span>Player '+esc(p.player_id)+'</span></li>';
+      }).join('');
+    }
+    if(d.verifier&&d.verifier!=='—'){
+      html='<li class="ver"><span>'+esc(d.verifier)+' · верификация</span><span>—</span></li>'+html;
+    }
+    if(!html)html='<li><span>Пока никто не прошёл</span><span>—</span></li>';
+    return html;
+  }
+
   function detailHTML(d){
     var videoBlock='';
     if(d.yt){
-      videoBlock='<div class="video-wrap"><iframe src="https://www.youtube.com/embed/'+esc(d.yt)+'?rel=0" title="Verification video" allowfullscreen loading="lazy"></iframe></div>';
+      videoBlock='<div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(d.yt)+'?rel=0" title="Verification video" allowfullscreen loading="lazy"></iframe></div>';
     }
     var desc=d.desc?'<p class="d-by" style="margin-top:6px">'+esc(d.desc)+'</p>':'';
     var passed=isPassed(d.rank);
@@ -416,26 +424,14 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
       ? '<button class="btn ghost small pass'+(passed?' pass-on':'')+'" type="button" data-rank="'+d.rank+'">'+(passed?'Пройдено ✓':'Отметить пройденным')+'</button>'
       : '<a class="btn ghost small" href="#login">Войти, чтобы зачесть очки</a>';
 
-    var ps=passersOf(d.rank);
-    var passersHtml='';
-    if(ps.length){
-      passersHtml=ps.map(function(p){
-        return '<li><span>'+esc(p.username||('Player '+p.player_id))+'</span><span>Player '+esc(p.player_id)+'</span></li>';
-      }).join('');
-    }
-    if(d.verifier&&d.verifier!=='—'){
-      passersHtml='<li class="ver"><span>'+esc(d.verifier)+' · верификация</span><span>—</span></li>'+passersHtml;
-    }
-    if(!passersHtml)passersHtml='<li><span>Пока никто не прошёл</span><span>—</span></li>';
-
     return videoBlock+
       '<div><h2 class="d-name">'+esc(d.name)+'</h2><p class="d-by">Автор: <b>'+esc(d.creator)+'</b></p>'+desc+'</div>'+
       '<dl class="stats"><div><dt>Место</dt><dd>#'+d.rank+'</dd></div><div><dt>Очки</dt><dd>'+pointsLabel(d.points)+'</dd></div>'+
-      '<div><dt>Прошли</dt><dd>'+totalVictors(d)+'</dd></div><div><dt>Верифер</dt><dd style="font-size:.95rem">'+esc(d.verifier)+'</dd></div></dl>'+
+      '<div><dt>Прошли</dt><dd data-victors>'+totalVictors(d)+'</dd></div><div><dt>Верифер</dt><dd style="font-size:.95rem">'+esc(d.verifier)+'</dd></div></dl>'+
       '<div class="meta"><span class="chip">'+esc(d.diff)+'</span><span class="idv">ID '+esc(d.id)+'</span>'+
       '<button class="btn ghost small copy" type="button" data-id="'+esc(d.id)+'">Копировать ID</button></div>'+
       '<div class="meta">'+passBtn+'</div>'+
-      '<h3>Прошли уровень</h3><ol class="vics">'+passersHtml+'</ol>';
+      '<h3>Прошли уровень</h3><ol class="vics" data-vics>'+passersHtmlFor(d)+'</ol>';
   }
 
   async function togglePassed(rank){
@@ -446,26 +442,53 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
     var pts=Number(d.points)||0;
     try{
       if(passed){
-        await sb.from('passes').delete().eq('discord_id',profile.id).eq('rank',rank);
+        var r1=await sb.from('passes').delete().eq('discord_id',profile.id).eq('rank',rank);
+        if(r1.error) throw r1.error;
         profile.passed=profile.passed.filter(function(r){return r!==rank;});
         profile.points=Math.max(0,(profile.points||0)-pts);
+        allPasses=allPasses.filter(function(p){return !(p.discord_id===profile.id&&p.rank===rank);});
+        if(passesByRank[rank])passesByRank[rank]=passesByRank[rank].filter(function(p){return p.discord_id!==profile.id;});
       }else{
-        await sb.from('passes').insert({
+        var rowObj={
           discord_id:profile.id,
           rank:rank,
           player_id:profile.playerId,
           username:profile.globalName||profile.username||('Player '+profile.playerId)
-        });
+        };
+        var r2=await sb.from('passes').insert(rowObj);
+        if(r2.error) throw r2.error;
         profile.passed.push(rank);
         profile.points=(profile.points||0)+pts;
+        allPasses.push(rowObj);
+        if(!passesByRank[rank])passesByRank[rank]=[];
+        passesByRank[rank].push(rowObj);
       }
-      await sb.from('players').update({points:profile.points}).eq('discord_id',profile.id);
+      var r3=await sb.from('players').update({points:profile.points}).eq('discord_id',profile.id);
+      if(r3.error) throw r3.error;
       saveProfileLocal();
-      await loadPasses();
-      render();
+      updatePassUI(rank,d,passed?!isPassed(rank):isPassed(rank));
     }catch(e){
       console.error(e);
       alert('Ошибка сохранения прохождения: '+e.message);
+    }
+  }
+
+  function updatePassUI(rank,d,nowPassed){
+    renderAuthBox();
+    var chipsEl=document.getElementById('classic-chips');
+    if(chipsEl && profile) chipsEl.innerHTML=classicChipsHTML();
+    var nameEl=app.querySelector('.row[data-rank="'+rank+'"] .nm b');
+    if(nameEl) nameEl.innerHTML=esc(d.name)+(nowPassed?'<span class="passed-mark">✓</span>':'');
+    var details=app.querySelectorAll('.detail');
+    for(var i=0;i<details.length;i++){
+      var btn=details[i].querySelector('.pass[data-rank="'+rank+'"]');
+      if(!btn)continue;
+      btn.textContent=nowPassed?'Пройдено ✓':'Отметить пройденным';
+      btn.classList.toggle('pass-on',nowPassed);
+      var vEl=details[i].querySelector('dd[data-victors]');
+      if(vEl)vEl.textContent=totalVictors(d);
+      var vicsEl=details[i].querySelector('ol[data-vics]');
+      if(vicsEl)vicsEl.innerHTML=passersHtmlFor(d);
     }
   }
 
@@ -481,10 +504,21 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
     navAdmin.style.display=isAdmin()?'':'none';
   }
 
+  function classicChipsHTML(){
+    return '<span class="chip">'+data.length+' уровней</span><span class="chip">сделано с помощью нейросети</span>'+
+      (profile
+        ? '<span class="chip">Player ID: <b>'+profile.playerId+'</b></span><span class="chip">Ваши очки: <b>'+profile.points+'</b></span>'
+        : '<span class="chip">Войдите, чтобы зачесть очки</span>');
+  }
+
   function home(){
     if(loading&&!data.length){
       return'<section class="hero"><div><div class="eyebrow">Рейтинг самых неудобных уровней</div>'+
         '<h1>Super <em>Shitty</em> List</h1><p class="lead">Загружаем данные из базы…</p></div></section>';
+    }
+    if(failed&&!data.length){
+      return'<section class="hero"><div><div class="eyebrow">Рейтинг самых неудобных уровней</div>'+
+        '<h1>Super <em>Shitty</em> List</h1><p class="lead">Не удалось загрузить данные. <button class="btn ghost small" type="button" data-retry="1">Повторить</button></p></div></section>';
     }
     var topData=data.slice().sort(function(a,b){return a.rank-b.rank;}).slice(0,3);
     var top=topData.map(function(d){
@@ -519,8 +553,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
     }).join('');
     return'<section class="page-head"><a class="back" href="#home">← Главная</a>'+
       '<h1>Classic List</h1><p class="lead" style="margin:0">Основной рейтинг Super Shitty List. Нажмите на уровень, чтобы увидеть подробности.</p>'+
-      '<div class="chips"><span class="chip">'+data.length+' уровней</span><span class="chip">сделано с помощью нейросети</span>'+
-      (profile?'<span class="chip">Player ID: <b>'+profile.playerId+'</b></span><span class="chip">Ваши очки: <b>'+profile.points+'</b></span>':'<span class="chip">Войдите, чтобы зачесть очки</span>')+'</div></section>'+
+      '<div class="chips" id="classic-chips">'+classicChipsHTML()+'</div></section>'+
       '<div class="controls"><label class="sr" for="q">Поиск</label>'+
       '<input id="q" type="search" placeholder="Название, автор или место, например 287" value="'+esc(state.q)+'" autocomplete="off">'+
       '<div class="tabs" role="group" aria-label="Диапазон мест">'+tabs+'</div>'+
@@ -634,15 +667,65 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
   }
 
   function filtered(){
-    var q=state.q.trim().toLowerCase(),num=/^#?\d+$/.test(q)?+q.replace('#',''):null;
+    var q=state.q.trim().toLowerCase();
+    var num=/^#?\d+$/.test(q)?+q.replace('#',''):null;
     var t=TABS.filter(function(x){return x[0]===state.tab})[0]||TABS[0];
     var out=data.filter(function(d){
       if(d.rank<t[2]||d.rank>t[3])return false;
       if(!q)return true;
       if(num!==null)return d.rank===num;
-      return d.name.toLowerCase().indexOf(q)>-1||d.creator.toLowerCase().indexOf(q)>-1||(d.verifier||'').toLowerCase().indexOf(q)>-1;
+      return d.nameL.indexOf(q)>-1||d.creatorL.indexOf(q)>-1||d.verifierL.indexOf(q)>-1;
     });
     return state.desc?out.slice():out.slice().reverse();
+  }
+
+  function updateSelectionUI(){
+    var wide=mq.matches;
+    var rows=app.querySelectorAll('.row');
+    var cur=null;
+    for(var i=0;i<rows.length;i++){
+      var rnk=Number(rows[i].dataset.rank);
+      var isOn=(rnk===state.sel);
+      rows[i].classList.toggle('on',isOn);
+      rows[i].setAttribute('aria-pressed',isOn?'true':'false');
+      if(isOn)cur=rows[i];
+    }
+    var inls=app.querySelectorAll('.detail.inline');
+    for(var j=0;j<inls.length;j++){
+      if(inls[j].parentNode)inls[j].parentNode.removeChild(inls[j]);
+    }
+    var asideEl=document.getElementById('aside');
+    if(wide){
+      if(asideEl && asideEl.dataset.rank===String(state.sel) && asideEl.firstChild) return;
+      var d=cur?data.filter(function(x){return x.rank===state.sel})[0]:null;
+      if(!d){
+        var listEl=document.getElementById('list');
+        var firstBtn=listEl?listEl.querySelector('.row'):null;
+        if(firstBtn){
+          state.sel=Number(firstBtn.dataset.rank);
+          firstBtn.classList.add('on');
+          firstBtn.setAttribute('aria-pressed','true');
+          d=data.filter(function(x){return x.rank===state.sel})[0];
+          cur=firstBtn;
+        }
+      }
+      if(asideEl){
+        asideEl.dataset.rank=d?String(d.rank):'';
+        asideEl.innerHTML=d?('<div class="detail">'+detailHTML(d)+'</div>'):'';
+      }
+    }else{
+      if(asideEl){asideEl.innerHTML='';asideEl.dataset.rank='';}
+      if(cur){
+        var li=cur.closest('li');
+        var d2=data.filter(function(x){return x.rank===state.sel})[0];
+        if(li&&d2){
+          var div=document.createElement('div');
+          div.className='detail inline';
+          div.innerHTML=detailHTML(d2);
+          li.appendChild(div);
+        }
+      }
+    }
   }
 
   function renderList(){
@@ -652,24 +735,24 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
     if(loading&&!data.length){
       list.innerHTML='<li class="loading">Загружаем уровни из базы…</li>';
       if(countEl)countEl.textContent='';
-      if(asideEl)asideEl.innerHTML='';
+      if(asideEl){asideEl.innerHTML='';asideEl.dataset.rank='';}
       return;
     }
     if(failed&&!data.length){
       list.innerHTML='<li class="empty">Не удалось загрузить список. <button class="btn ghost small" type="button" data-retry="1">Повторить</button></li>';
       if(countEl)countEl.textContent='';
-      if(asideEl)asideEl.innerHTML='';
+      if(asideEl){asideEl.innerHTML='';asideEl.dataset.rank='';}
       return;
     }
     var all=filtered(),items=all.slice(0,state.limit),wide=mq.matches,cur=null;
     items.forEach(function(d){if(d.rank===state.sel)cur=d});
     if(wide&&!cur)cur=items[0]||null;
-    if(cur)state.sel=cur.rank;
+    if(cur)state.sel=cur.rank; else if(!wide)state.sel=null;
     if(countEl)countEl.textContent='Показано '+items.length+' из '+all.length;
     if(!items.length){
       list.innerHTML='<li class="empty">Ничего не найдено.</li>';
     }else{
-      list.innerHTML=items.map(function(d){
+      var html=items.map(function(d){
         var on=cur&&cur.rank===d.rank;
         var passed=isPassed(d.rank);
         return'<li><button class="row'+(d.rank<=3?' top3':'')+(on?' on':'')+'" type="button" data-rank="'+d.rank+'" aria-pressed="'+!!on+'">'+
@@ -679,8 +762,19 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
           '<span class="pts"><b>'+pointsLabel(d.points)+'</b><small>очков</small></span></button>'+
           (!wide&&on?'<div class="detail inline">'+detailHTML(d)+'</div>':'')+'</li>';
       }).join('');
+      if(all.length>items.length){
+        html+='<li class="more"><button class="btn ghost small" type="button" data-more="1">Показать ещё '+Math.min(50,all.length-items.length)+'</button></li>';
+      }
+      list.innerHTML=html;
     }
-    if(asideEl)asideEl.innerHTML=(wide&&cur)?'<div class="detail">'+detailHTML(cur)+'</div>':'';
+    if(asideEl){
+      asideEl.dataset.rank=(wide&&cur)?String(cur.rank):'';
+      asideEl.innerHTML=(wide&&cur)?('<div class="detail">'+detailHTML(cur)+'</div>'):'';
+    }
+  }
+
+  function syncTabs(){
+    app.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.tab===state.tab))});
   }
 
   function copy(btn){
@@ -691,16 +785,18 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
 
   app.addEventListener('click',async function(e){
     var tab=e.target.closest('.tab');
-    if(tab){state.tab=tab.dataset.tab;renderList();return}
+    if(tab){state.tab=tab.dataset.tab;state.limit=50;state.sel=null;syncTabs();renderList();return}
     var sortBtn=e.target.closest('#sort');
-    if(sortBtn){state.desc=!state.desc;sortBtn.textContent=(state.desc?'Порядок: от лёгкого к сложному':'Порядок: от сложного к лёгкому');renderList();return}
+    if(sortBtn){state.desc=!state.desc;state.limit=50;state.sel=null;sortBtn.textContent=(state.desc?'Порядок: от лёгкого к сложному':'Порядок: от сложного к лёгкому');renderList();return}
+    if(e.target.closest('[data-more]')){state.limit+=50;renderList();return}
     if(e.target.closest('[data-retry]')){failed=false;loading=true;render();initData();return}
     var row=e.target.closest('.row');
     if(row){
       var rk=Number(row.dataset.rank);
+      if(mq.matches&&state.sel===rk)return;
       state.sel=(!mq.matches&&state.sel===rk)?null:rk;
-      renderList();
-      var again=document.querySelector('.row[data-rank="'+rk+'"]');if(again)again.focus();
+      updateSelectionUI();
+      var again=app.querySelector('.row[data-rank="'+rk+'"]');if(again&&mq.matches)again.focus();
       return;
     }
     var cp=e.target.closest('.copy');if(cp)copy(cp);
@@ -712,8 +808,11 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
       var rk2=Number(del.dataset.del);
       if(confirm('Удалить уровень #'+rk2+'?')){
         try{
-          await sb.from('levels').delete().eq('rank',rk2);
-          await loadLevels(); await loadPasses(); render();
+          var rd=await sb.from('levels').delete().eq('rank',rk2);
+          if(rd.error) throw rd.error;
+          state.sel=null;
+          await Promise.all([loadLevels(),loadPasses()]);
+          render();
         }catch(err){alert('Ошибка удаления: '+err.message)}
       }
       return;
@@ -729,12 +828,20 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
     if(e.target.closest('#logout-btn')){logout();return}
   });
 
-  app.addEventListener('input',function(e){ if(e.target.id==='q'){state.q=e.target.value;renderList();} });
+  app.addEventListener('input',function(e){
+    if(e.target.id==='q'){
+      var val=e.target.value;
+      if(searchTimer)clearTimeout(searchTimer);
+      searchTimer=setTimeout(function(){
+        state.q=val;state.limit=50;state.sel=null;renderList();
+      },150);
+    }
+  });
 
   app.addEventListener('submit',async function(e){
     if(e.target.id!=='lvl-form')return;
-    if(!isAdmin())return;
     e.preventDefault();
+    if(!isAdmin())return;
     var fd=new FormData(e.target);
     var rank=Number(fd.get('rank'));
     if(!isFinite(rank)||rank<=0){
@@ -758,7 +865,11 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
       return;
     }
     try{
-      await sb.from('levels').upsert({
+      if(editingRank!==null&&editingRank!==obj.rank){
+        var rdel=await sb.from('levels').delete().eq('rank',editingRank);
+        if(rdel.error) throw rdel.error;
+      }
+      var res=await sb.from('levels').upsert({
         rank:obj.rank,
         name:obj.name,
         creator:obj.creator,
@@ -770,11 +881,18 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
         banner:obj.banner,
         description:obj.desc
       },{onConflict:'rank'});
+      if(res.error) throw res.error;
       editingRank=null;
-      await loadLevels(); await loadPasses(); render();
-      var el=document.getElementById('form-msg');if(el){el.textContent='Сохранено: #'+obj.rank+' '+obj.name;setTimeout(function(){if(el)el.textContent=''},2000);}
+      state.limit=50;
+      await Promise.all([loadLevels(),loadPasses()]);
+      render();
+      var el=document.getElementById('form-msg');
+      if(el){el.style.color='#4ade80';el.textContent='Сохранено: #'+obj.rank+' '+obj.name;setTimeout(function(){if(el)el.textContent='';},2500);}
     }catch(err){
-      var m3=document.getElementById('form-msg');if(m3){m3.style.color='#ff7a7a';m3.textContent='Ошибка БД: '+err.message;}
+      console.error(err);
+      var m3=document.getElementById('form-msg');
+      if(m3){m3.style.color='#ff7a7a';m3.textContent='Ошибка БД: '+(err.message||err);}
+      alert('Не удалось сохранить: '+(err.message||err));
     }
   });
 
