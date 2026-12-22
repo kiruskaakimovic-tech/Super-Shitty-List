@@ -2,13 +2,22 @@
 <title>Super Shitty List</title><meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Unbounded:wght@600;800&display=swap">
 <style>
-:root{--bg:#17120f;--surface:#211a16;--surface-2:#2b221c;--line:#3a2f27;--fg:#f2e9de;--muted:#a8978a;--accent:#ff8a3d;--accent-ink:#1b120b;--focus:#ffb37d;--font-display:"Unbounded",system-ui,sans-serif;--font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;color-scheme:dark}
+:root{--bg:#17120f;--surface:#211a16;--surface-2:#2b221c;--line:#3a2f27;--fg:#f2e9de;--muted:#a8978a;--accent:#ff8a3d;--accent-ink:#1b120b;--focus:#ffb37d;--font-display:"Unbounded",system-ui,sans-serif;--font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--ok:#4ade80;--ok-line:#2c5c37;--ok-bg:#14261a;--bad:#ff7a7a;--bad-line:#5c2c2c;--bad-bg:#2c1515;--warn-fg:#ffcf9e;--warn-line:#5c3a1f;--warn-bg:#2c1f12;color-scheme:dark}
+:root[data-theme="light"]{--bg:#efe9e1;--surface:#fbf8f4;--surface-2:#e8dfd4;--line:#d6cabb;--fg:#2a211a;--muted:#6f6054;--accent:#c4570f;--accent-ink:#ffffff;--focus:#c4570f;--ok:#15803d;--ok-line:#86c99a;--ok-bg:#e3f4e8;--bad:#b42318;--bad-line:#e5a29b;--bad-bg:#fbe9e7;--warn-fg:#7a4310;--warn-line:#e2b98a;--warn-bg:#fbefdf;color-scheme:light}
+:root[data-theme="night"]{--bg:#0f141c;--surface:#161d29;--surface-2:#1d2636;--line:#2a3547;--fg:#e6ecf5;--muted:#8d9bb0;--accent:#5aa9ff;--accent-ink:#07121f;--focus:#9cc9ff;color-scheme:dark}
+:root[data-theme="forest"]{--bg:#101510;--surface:#172017;--surface-2:#1e2a1e;--line:#2c3a2c;--fg:#e8f0e4;--muted:#9aad94;--accent:#7ddb6a;--accent-ink:#0b160a;--focus:#a6eb98;color-scheme:dark}
+:root[data-theme="violet"]{--bg:#15111c;--surface:#1e1829;--surface-2:#272035;--line:#362d48;--fg:#efe9f7;--muted:#a597b8;--accent:#b58cff;--accent-ink:#150d24;--focus:#d0b4ff;color-scheme:dark}
+.top-left{display:flex;align-items:center;gap:10px;min-width:0}.menu-wrap{position:relative;flex:none}
+.menu-btn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;padding:0}.menu-btn:hover,.menu-btn[aria-expanded="true"]{background:var(--surface)}
+.menu-pop{position:absolute;top:calc(100% + 8px);left:0;z-index:50;width:250px;max-width:calc(100vw - 32px);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.menu-pop h2{font:600 .7rem var(--font-mono);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 8px;padding:0 4px}
+.theme-list{display:flex;flex-direction:column;gap:2px}.theme-opt{display:flex;align-items:center;gap:12px;width:100%;padding:9px 8px;border:0;border-radius:10px;background:transparent;color:var(--fg);font:500 .92rem var(--font-body);text-align:left;cursor:pointer}.theme-opt:hover{background:var(--surface-2)}.theme-opt[aria-checked="true"]{background:var(--surface-2);font-weight:600}.theme-opt .sw{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:block}.theme-opt .tick{margin-left:auto;color:var(--accent);visibility:hidden}.theme-opt[aria-checked="true"] .tick{visibility:visible}
 *{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55}
 .wrap{max-width:1120px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}a{color:inherit}:focus-visible{outline:2px solid var(--focus);outline-offset:2px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-bottom:18px;border-bottom:1px solid var(--line)}.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:800 .9rem var(--font-display);letter-spacing:-.01em}.brand svg{color:var(--accent);flex:none}
 .top nav{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.top nav a,.top nav .dis{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;font-weight:600;font-size:.9rem;color:var(--muted);text-decoration:none}.top nav a:hover{color:var(--fg);background:var(--surface)}.top nav a.active{color:var(--fg);background:var(--surface-2)}.top nav .dis{opacity:.65;cursor:default}.top nav i{font:500 .65rem var(--font-mono);font-style:normal;text-transform:uppercase;letter-spacing:.08em;border:1px solid var(--line);border-radius:6px;padding:1px 5px}.top nav a.admin-link{border:1px solid var(--line)}.top nav a.admin-link.active{border-color:var(--accent);color:var(--accent)}
 #auth-box{display:flex;align-items:center;gap:8px}#auth-box a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:6px 10px;border-radius:10px;border:1px solid var(--line);color:var(--fg);font-size:.85rem}#auth-box a:hover{background:var(--surface)}#auth-box img{width:26px;height:26px;border-radius:50%;object-fit:cover}#auth-box .pts-mini{font:600 .78rem var(--font-mono);color:var(--accent)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;border:1px solid transparent;font:600 .95rem var(--font-body);text-decoration:none;cursor:pointer;background:var(--accent);color:var(--accent-ink)}.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.6;cursor:wait}.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}.btn.ghost:hover{background:var(--surface);filter:none}.btn.small{padding:8px 13px;font-size:.83rem}.btn.danger{background:transparent;color:#ff7a7a;border-color:#5c2c2c}.btn.danger:hover{background:#2c1515;filter:none}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;border:1px solid transparent;font:600 .95rem var(--font-body);text-decoration:none;cursor:pointer;background:var(--accent);color:var(--accent-ink)}.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.6;cursor:wait}.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}.btn.ghost:hover{background:var(--surface);filter:none}.btn.small{padding:8px 13px;font-size:.83rem}.btn.danger{background:transparent;color:var(--bad);border-color:var(--bad-line)}.btn.danger:hover{background:var(--bad-bg);filter:none}
 .hero{display:grid;gap:32px;padding-block:44px 36px}@media(min-width:900px){.hero{grid-template-columns:1.15fr 1fr;gap:48px;align-items:center}}
 .eyebrow{font:600 .72rem var(--font-mono);text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}.ver-badge{display:inline-block;margin-top:10px;font:600 .72rem var(--font-mono);letter-spacing:.12em;padding:4px 10px;border-radius:6px;background:var(--surface-2);color:var(--accent);border:1px solid var(--line)}
 h1{font:800 clamp(2.3rem,7.2vw,4.3rem)/1.02 var(--font-display);letter-spacing:-.03em;margin:.35em 0 .3em;text-wrap:balance}h1 em{font-style:normal;color:var(--accent)}.lead{color:var(--muted);font-size:1.05rem;max-width:46ch;margin:0 0 24px}.actions{display:flex;flex-wrap:wrap;gap:10px}
@@ -26,22 +35,34 @@ h2.sec{font:800 1.05rem var(--font-display);letter-spacing:-.01em;margin:8px 0 1
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.meta .chip{font-size:.74rem}.idv{user-select:all;font:500 .8rem var(--font-mono);color:var(--muted)}.detail h3{font:600 .72rem var(--font-mono);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0}
 .vics{list-style:none;margin:0;padding:0}.vics li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.vics li span:last-child{font:500 .78rem var(--font-mono);color:var(--muted)}.vics .ver span:first-child{color:var(--accent);font-weight:600}
 .video-wrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#000}.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-.admin-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}.field{display:flex;flex-direction:column;gap:6px}.field label{font:500 .72rem var(--font-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.field input,.field select,.field textarea{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--fg);font:inherit;outline:none;width:100%}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}.field.full{grid-column:1/-1}.form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}.form-msg{font:500 .82rem var(--font-mono);color:#4ade80;min-height:1.2em;word-break:break-word}
+.admin-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}.field{display:flex;flex-direction:column;gap:6px}.field label{font:500 .72rem var(--font-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.field input,.field select,.field textarea{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--fg);font:inherit;outline:none;width:100%}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}.field.full{grid-column:1/-1}.form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}.form-msg{font:500 .82rem var(--font-mono);color:var(--ok);min-height:1.2em;word-break:break-word}
 .admin-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}.admin-item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}.admin-item b{display:block;font-weight:600}.admin-item small{color:var(--muted)}.admin-item .acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.admin-sec-title{font:800 1.05rem var(--font-display);margin:28px 0 10px}.note{font-size:.85rem;color:var(--muted);margin:0 0 12px}
 .profile-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;max-width:640px}.profile-head{display:flex;align-items:center;gap:14px}.profile-head img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}.profile-head .ph-name{font:800 1.2rem var(--font-display)}.profile-head .ph-id{font:500 .8rem var(--font-mono);color:var(--muted)}
 .profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.profile-stats div{background:var(--surface-2);border-radius:10px;padding:10px 12px}.profile-stats dt{font:500 .68rem var(--font-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}.profile-stats dd{margin:2px 0 0;font:600 1.15rem var(--font-mono)}
-.login-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;max-width:640px;display:flex;flex-direction:column;gap:14px}.warn{background:#2c1f12;border:1px solid #5c3a1f;border-radius:10px;padding:12px 14px;color:#ffcf9e;font-size:.85rem}.pass-on{color:#4ade80;border-color:#2c5c37;background:#14261a}.passed-mark{color:#4ade80;font-weight:700;margin-left:6px}.loading{padding:28px 16px;text-align:center;color:var(--muted);font:500 .9rem var(--font-mono)}
-.st{display:inline-block;font:600 .68rem var(--font-mono);text-transform:uppercase;letter-spacing:.08em;padding:3px 8px;border-radius:6px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}.st-pending{color:var(--accent)}.st-approved{color:#4ade80;border-color:#2c5c37;background:#14261a}.st-rejected{color:#ff7a7a;border-color:#5c2c2c;background:#2c1515}.sg-item{display:flex;flex-direction:column;gap:6px}.sg-item .sg-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.sg-item p{margin:0;color:var(--muted);font-size:.85rem;overflow-wrap:anywhere}.sg-item a{color:var(--accent)}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#211a16;border:1px solid var(--accent);color:var(--fg);padding:12px 16px;border-radius:12px;font:600 .85rem var(--font-body);z-index:999;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:92vw;text-align:center;word-break:break-word}.toast.err{border-color:#ff7a7a;color:#ffb3b3;background:#2c1515}.toast.ok{border-color:#4ade80;color:#b8f5c8;background:#14261a}
+.login-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;max-width:640px;display:flex;flex-direction:column;gap:14px}.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;padding:12px 14px;color:var(--warn-fg);font-size:.85rem}.pass-on{color:var(--ok);border-color:var(--ok-line);background:var(--ok-bg)}.passed-mark{color:var(--ok);font-weight:700;margin-left:6px}.loading{padding:28px 16px;text-align:center;color:var(--muted);font:500 .9rem var(--font-mono)}
+.st{display:inline-block;font:600 .68rem var(--font-mono);text-transform:uppercase;letter-spacing:.08em;padding:3px 8px;border-radius:6px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}.st-pending{color:var(--accent)}.st-approved{color:var(--ok);border-color:var(--ok-line);background:var(--ok-bg)}.st-rejected{color:var(--bad);border-color:var(--bad-line);background:var(--bad-bg)}.sg-item{display:flex;flex-direction:column;gap:6px}.sg-item .sg-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.sg-item p{margin:0;color:var(--muted);font-size:.85rem;overflow-wrap:anywhere}.sg-item a{color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--surface);border:1px solid var(--accent);color:var(--fg);padding:12px 16px;border-radius:12px;font:600 .85rem var(--font-body);z-index:999;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:92vw;text-align:center;word-break:break-word}.toast.err{border-color:var(--bad);color:var(--bad);background:var(--bad-bg)}.toast.ok{border-color:var(--ok);color:var(--ok);background:var(--ok-bg)}
 footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}footer .ds-link{color:var(--accent);font-weight:600;text-decoration:none}footer .ds-link:hover{text-decoration:underline}
 @media(prefers-reduced-motion:no-preference){.btn,.row,.card,.prow{transition:background .15s,border-color .15s,filter .15s}}
 </style>
+<script>(function(){try{var t=localStorage.getItem('ssl_theme')||'dark';if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
 <div class="wrap">
   <header class="top">
+    <div class="top-left">
+    <div class="menu-wrap">
+      <button class="menu-btn" id="menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-pop" aria-label="Меню">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="3" r="1.8" fill="currentColor"/><circle cx="9" cy="9" r="1.8" fill="currentColor"/><circle cx="9" cy="15" r="1.8" fill="currentColor"/></svg>
+      </button>
+      <div class="menu-pop" id="menu-pop" role="menu" hidden>
+        <h2>Тема оформления</h2>
+        <div class="theme-list" id="theme-list" role="group" aria-label="Тема оформления"></div>
+      </div>
+    </div>
     <a class="brand" href="#home" aria-label="Super Shitty List, главная">
       <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="21" width="24" height="7" rx="3.5" fill="currentColor"/><rect x="8" y="12.5" width="16" height="7" rx="3.5" fill="currentColor" opacity=".8"/><path d="M16 3c3 2 3 5 0 7-3-2-3-5 0-7z" fill="currentColor" opacity=".6"/></svg>
       <span>Super Shitty List</span>
     </a>
+    </div>
     <nav aria-label="Навигация">
       <a id="n-classic" href="#classic">Classic</a>
       <a id="n-leaderboard" href="#leaderboard">Рейтинг</a>
@@ -69,7 +90,7 @@ var SUPABASE_KEY="sb_publishable__G77YyHx56IJG4QDw9-3lA_Rb0yKCnu";
 var sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 var app=document.getElementById('app'),navClassic=document.getElementById('n-classic'),navLeaderboard=document.getElementById('n-leaderboard'),navAdmin=document.getElementById('n-admin'),navSuggest=document.getElementById('n-suggest'),authBox=document.getElementById('auth-box'),toastEl=document.getElementById('toast');
 var mq=window.matchMedia('(min-width: 960px)'),PROFILE_KEY='ssl_discord_profile_v1';
-var data=[],allPasses=[],passesByRank={},allPlayers=[],suggestions=[],suggestionsOk=true,prefill=null,loading=true,failed=false,profile=null,toastTimer=null,searchTimer=null,editingRank=null;
+var data=[],allPasses=[],passesByRank={},allPlayers=[],suggestions=[],suggestionsOk=true,suggestionsErr='',prefill=null,loading=true,failed=false,profile=null,toastTimer=null,searchTimer=null,editingRank=null;
 var state={q:'',tab:'all',desc:true,limit:50,sel:null},TABS=[['all','Все',1,1000]];
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -109,7 +130,7 @@ function buildPassesMap(){passesByRank={};for(var i=0;i<allPasses.length;i++){va
 async function loadPasses(){var res=checkErr(await sb.from('passes').select('rank,discord_id,player_id,username'),'select passes');allPasses=res.data||[];buildPassesMap()}
 async function loadPlayers(){var res=await sb.from('players').select('discord_id,player_id,username,global_name,avatar,points').order('points',{ascending:false}).limit(200);if(!res.error)allPlayers=res.data||[]}
 
-async function loadSuggestions(){try{var res=await sb.from('suggestions').select('*').order('created_at',{ascending:false}).limit(300);if(res.error){suggestionsOk=false;suggestions=[];return}suggestionsOk=true;suggestions=res.data||[]}catch(e){suggestionsOk=false;suggestions=[]}}
+async function loadSuggestions(){try{var res=await sb.from('suggestions').select('*').order('created_at',{ascending:false}).limit(300);if(res.error){suggestionsOk=false;suggestionsErr=(res.error.message||'')+(res.error.code?' ['+res.error.code+']':'');suggestions=[];return}suggestionsOk=true;suggestionsErr='';suggestions=res.data||[]}catch(e){suggestionsOk=false;suggestionsErr=String(e&&e.message||e);suggestions=[]}}
 function buildTabs(){var ranks=data.map(function(d){return d.rank}),min=ranks.length?Math.min.apply(null,ranks):1,max=ranks.length?Math.max.apply(null,ranks):287;TABS=[['all','Все',min,max]];if(max-min>=20){var chunks=[],curMax=max;while(curMax>=min){var curMin=Math.max(min,curMax-24);chunks.push([String(curMax),'#'+curMin+'–#'+curMax,curMin,curMax]);curMax=curMin-1;if(chunks.length>=4)break}if(chunks.length)TABS=TABS.concat(chunks)}if(!TABS.some(function(t){return t[0]===state.tab}))state.tab='all'}
 function passersOf(r){return passesByRank[r]||[]}
 function totalVictors(d){return (d.victors||0)+passersOf(d.rank).length}
@@ -227,7 +248,7 @@ function statusPill(s){var m={pending:'На рассмотрении',approved:'
 function fmtDate(s){try{return new Date(s).toLocaleDateString('ru-RU')}catch(e){return ''}}
 function viewSuggest(){
   var head='<section class="page-head"><a class="back" href="#home">← Главная</a><h1>Предложить уровень</h1><p class="lead" style="margin:0">Знаете уровень, который достоин Classic List? Отправьте его, администратор рассмотрит заявку.</p></section>';
-  if(!suggestionsOk)return head+'<div class="warn">Предложения пока не подключены к базе. Администратору нужно создать таблицу suggestions в Supabase.</div>';
+  if(!suggestionsOk)return head+'<div class="warn">Предложения пока не подключены к базе. Администратору нужно создать таблицу suggestions в Supabase.'+(suggestionsErr?'<br><small>Ответ базы: '+esc(suggestionsErr)+'</small>':'')+'</div>';
   if(!profile)return head+'<div class="login-box"><p class="note" style="margin:0">Чтобы предложить уровень, войдите через Discord.</p><a class="btn" href="#login">Войти через Discord</a></div>';
   var form='<div class="admin-box"><h2 class="sec" style="margin-top:0">Новая заявка</h2><p class="note">Название обязательно. Чем больше данных (ID, видео, описание), тем быстрее решение. Одновременно на рассмотрении может быть не больше 5 заявок.</p>'+
     '<form id="sg-form"><div class="form-grid">'+
@@ -256,7 +277,7 @@ async function handleSuggest(form){
   }catch(err){console.error('[SSL Suggest] error:',err);showToast('Ошибка: '+(err.message||err),'err');var b2=document.getElementById('sg-submit');if(b2){b2.disabled=false;b2.textContent='Отправить заявку'}}
 }
 function adminSuggestionsHTML(){
-  if(!suggestionsOk)return '<div class="warn" style="margin-bottom:20px">Таблица suggestions не найдена в Supabase. Выполните SQL из файла suggestions.sql, чтобы включить предложения уровней.</div>';
+  if(!suggestionsOk)return '<div class="warn" style="margin-bottom:20px">Таблица suggestions не найдена в Supabase. Выполните SQL из файла suggestions.sql, чтобы включить предложения уровней.'+(suggestionsErr?'<br><small>Ответ базы: '+esc(suggestionsErr)+'</small>':'')+'</div>';
   var pend=suggestions.filter(function(s){return s.status==='pending'}).reverse();
   var items=pend.length?pend.map(function(s){
     var ytId=extractYT(s.yt||''),yt=ytId?'<a href="https://youtu.be/'+esc(ytId)+'" target="_blank" rel="noopener">видео</a>':'';
@@ -347,7 +368,7 @@ async function handleSaveLevel(form){
     editingRank=null;prefill=null;await Promise.all([loadLevels(),loadPasses(),loadSuggestions()]);render();
   }catch(err){
     console.error('[SSL Admin] error:',err);showToast('Ошибка: '+(err.message||err),'err');
-    if(msgEl){msgEl.style.color='#ff7a7a';msgEl.textContent='Ошибка: '+(err.message||err)}
+    if(msgEl){msgEl.style.color='var(--bad)';msgEl.textContent='Ошибка: '+(err.message||err)}
   }finally{
     var b2=document.getElementById('lvl-submit');if(b2){b2.disabled=false;b2.textContent=(oldRank!==null?'Сохранить изменения':'Добавить уровень')}
   }
@@ -409,6 +430,29 @@ async function boot(){
   render();await initData();
 }
 boot();
+})();
+</script>
+<script>
+(function(){
+  var KEY='ssl_theme',root=document.documentElement,btn=document.getElementById('menu-btn'),pop=document.getElementById('menu-pop'),list=document.getElementById('theme-list');
+  var T=[['dark','Тёмная','#17120f','#ff8a3d'],['light','Светлая','#efe9e1','#c4570f'],['night','Ночь','#0f141c','#5aa9ff'],['forest','Лес','#101510','#7ddb6a'],['violet','Фиолет','#15111c','#b58cff'],['auto','Как в системе',null,null]];
+  var mql=window.matchMedia('(prefers-color-scheme: light)');
+  function saved(){try{return localStorage.getItem(KEY)||'dark'}catch(e){return 'dark'}}
+  function effective(t){return t==='auto'?(mql.matches?'light':'dark'):t}
+  function mark(t){var bs=list.querySelectorAll('.theme-opt');for(var i=0;i<bs.length;i++)bs[i].setAttribute('aria-checked',String(bs[i].dataset.theme===t))}
+  function apply(t,persist){root.setAttribute('data-theme',effective(t));mark(t);if(persist){try{localStorage.setItem(KEY,t)}catch(e){}}}
+  list.innerHTML=T.map(function(x){
+    var sw=x[2]?'background:linear-gradient(135deg,'+x[2]+' 55%,'+x[3]+' 55%)':'background:linear-gradient(135deg,#efe9e1 50%,#17120f 50%)';
+    return '<button class="theme-opt" type="button" role="menuitemradio" aria-checked="false" data-theme="'+x[0]+'"><span class="sw" style="'+sw+'"></span><span>'+x[1]+'</span><span class="tick" aria-hidden="true">✓</span></button>';
+  }).join('');
+  function open(v){pop.hidden=!v;btn.setAttribute('aria-expanded',String(v))}
+  btn.addEventListener('click',function(e){e.stopPropagation();open(pop.hidden)});
+  list.addEventListener('click',function(e){var b=e.target.closest('.theme-opt');if(b){apply(b.dataset.theme,true)}});
+  document.addEventListener('click',function(e){if(!pop.hidden&&!pop.contains(e.target)&&e.target!==btn)open(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden){open(false);btn.focus()}});
+  var onSys=function(){if(saved()==='auto')apply('auto',false)};
+  if(mql.addEventListener)mql.addEventListener('change',onSys);else if(mql.addListener)mql.addListener(onSys);
+  apply(saved(),false);
 })();
 </script>
 </body></html>
