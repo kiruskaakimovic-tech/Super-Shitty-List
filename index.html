@@ -182,4 +182,185 @@ function viewControlPanel(){
   else if(roleKey==='rate_advisor')canList=['Оценивать новые предложенные уровни','Предлагать место в топе с обоснованием','Отклонять с причиной'];
   var roleInfo='<div class="cp-role-info"><div class="rlabel">Ваша роль</div><div class="rvalue">'+esc(roleName)+'</div><ul>'+canList.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul></div>';
   var appsHtml='';
-  if(roleKey==='owner'){if(!allApps.length)appsHtml='<div class="cp-section"><h3>Анкеты на рассмотрении</h3><div class="empty">Нет активных анкет.</div></div>';else appsHtml='<div class="cp-section"><h3>Анкеты ('+allApps.length+')</h3>'+allApps.map(function(a){var qs=APPLY_QUESTIONS[a.role]||[],ans=a.answers||{};var answersHtml=qs.map(function(q,i){return '<li><b>'+esc(q)+'</b><span>'+esc(ans[i]||ans[String(i)]||'—')+'</span></li>'}).join('');return '<div class="app-item" data-app-id="'+a.id+'"><div class="app-role
+  if(roleKey==='owner'){if(!allApps.length)appsHtml='<div class="cp-section"><h3>Анкеты на рассмотрении</h3><div class="empty">Нет активных анкет.</div></div>';else appsHtml='<div class="cp-section"><h3>Анкеты ('+allApps.length+')</h3>'+allApps.map(function(a){var qs=APPLY_QUESTIONS[a.role]||[],ans=a.answers||{};var answersHtml=qs.map(function(q,i){return '<li><b>'+esc(q)+'</b><span>'+esc(ans[i]||ans[String(i)]||'—')+'</span></li>'}).join('');return '<div class="app-item" data-app-id="'+a.id+'"><div class="app-role">'+esc(ROLE_NAMES[a.role])+'</div><h4>'+esc(a.username||'—')+'</h4><ol class="app-answers">'+answersHtml+'</ol><div class="app-actions"><button class="btn ok small" data-approve="'+a.id+'">Одобрить</button><button class="btn danger small" data-reject="'+a.id+'">Отклонить</button></div></div>'}).join('')+'</div>'}
+  var propHtml='';
+  if(roleKey==='rate_advisor'){if(!allProposals.length)propHtml='<div class="cp-section"><h3>Предложенные уровни</h3><div class="empty">Нет новых предложений.</div></div>';else propHtml='<div class="cp-section"><h3>Предложенные уровни ('+allProposals.length+')</h3>'+allProposals.map(function(p){return proposalItemHtml(p,'ra')}).join('')+'</div>'}
+  if(roleKey==='owner'){if(!allProposals.length)propHtml='<div class="cp-section"><h3>Уровни от Rate Advisor</h3><div class="empty">Нет уровней на утверждении.</div></div>';else propHtml='<div class="cp-section"><h3>Уровни от Rate Advisor ('+allProposals.length+')</h3>'+allProposals.map(function(p){return proposalItemHtml(p,'owner')}).join('')+'</div>'}
+  var recHtml='';
+  if(roleKey==='checker'||roleKey==='owner'){if(!checkerQueue.length)recHtml+='<div class="cp-section"><h3>Рекорды на проверке</h3><div class="empty">Очередь пуста.</div></div>';else recHtml+='<div class="cp-section"><h3>Рекорды на проверке ('+checkerQueue.length+')</h3>'+checkerQueue.map(function(r){return recordItemHtml(r,'checker')}).join('')+'</div>'}
+  if(roleKey==='exposer'||roleKey==='owner'){if(!exposerQueue.length)recHtml+='<div class="cp-section"><h3>Спорные рекорды</h3><div class="empty">Очередь пуста.</div></div>';else recHtml+='<div class="cp-section"><h3>Спорные рекорды ('+exposerQueue.length+')</h3>'+exposerQueue.map(function(r){return recordItemHtml(r,'exposer')}).join('')+'</div>'}
+  return '<section class="page-head"><a class="back" href="#home">← Главная</a><h1>Панель управления</h1></section>'+roleInfo+appsHtml+propHtml+recHtml;
+}
+function viewChangelog(){var items=[{v:'v1.0.0',title:'Рекорды + роли + предложения',changes:['Роли и анкеты','Панель управления','Уведомления','Предложения уровней','Правила рекордов','Отправка рекордов: Checker → Exposer → вердикт','Очки начисляются по формуле (1000×0.96^(rank−1) × коэффициент процента)','Кликабельный лидерборд и профили других игроков','Меню ⋮','Сортировка Classic от сложного к лёгкому','Убрана буква с баннера','Фанатский текст']},{v:'v0.1.5',title:'Админка',changes:['Редактирование уровня','Кнопка отмены']},{v:'v0.1.0',title:'Первая версия',changes:['Discord OAuth2','Player ID','Рейтинг','YouTube-плеер','Админка']}];return '<section class="page-head"><a class="back" href="#home">← Главная</a><h1>Изменения SSL</h1></section>'+'<div class="admin-box">'+items.map(function(it){return '<div class="changelog-item"><div class="cv">'+esc(it.v)+'</div><h3>'+esc(it.title)+'</h3><ul>'+it.changes.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul></div>'}).join('')+'</div>'}
+
+function filtered(){var q=state.q.trim().toLowerCase(),num=/^#?\d+$/.test(q)?+q.replace('#',''):null,t=TABS.filter(function(x){return x[0]===state.tab})[0]||TABS[0];var out=data.filter(function(d){if(d.rank<t[2]||d.rank>t[3])return false;if(!q)return true;if(num!==null)return d.rank===num;return d.nameL.indexOf(q)>-1||d.creatorL.indexOf(q)>-1||d.verifierL.indexOf(q)>-1});return state.desc?out.slice().reverse():out.slice()}
+function updateSelectionUI(){var wide=mq.matches,rows=app.querySelectorAll('.row'),cur=null;for(var i=0;i<rows.length;i++){var rnk=Number(rows[i].dataset.rank);if(!rnk)continue;var isOn=(rnk===state.sel);rows[i].classList.toggle('on',isOn);rows[i].setAttribute('aria-pressed',isOn?'true':'false');if(isOn)cur=rows[i]}var inls=app.querySelectorAll('.detail.inline');for(var j=0;j<inls.length;j++)if(inls[j].parentNode)inls[j].parentNode.removeChild(inls[j]);var asideEl=document.getElementById('aside');if(wide){var d=cur?data.filter(function(x){return x.rank===state.sel})[0]:null;if(!d){var firstBtn=(document.getElementById('list')||{querySelector:function(){return null}}).querySelector('.row');if(firstBtn){state.sel=Number(firstBtn.dataset.rank);firstBtn.classList.add('on');firstBtn.setAttribute('aria-pressed','true');d=data.filter(function(x){return x.rank===state.sel})[0];cur=firstBtn}}if(asideEl){asideEl.dataset.rank=d?String(d.rank):'';asideEl.innerHTML=d?'<div class="detail">'+detailHTML(d)+'</div>':''}}else{if(asideEl){asideEl.innerHTML='';asideEl.dataset.rank=''}if(cur){var li=cur.closest('li'),d2=data.filter(function(x){return x.rank===state.sel})[0];if(li&&d2){var div=document.createElement('div');div.className='detail inline';div.innerHTML=detailHTML(d2);li.appendChild(div)}}}}
+function renderList(){var list=document.getElementById('list');if(!list)return;var countEl=document.getElementById('count'),asideEl=document.getElementById('aside');if(loading&&!data.length){list.innerHTML='<li class="loading">Загружаем…</li>';if(countEl)countEl.textContent='';if(asideEl){asideEl.innerHTML='';asideEl.dataset.rank=''}return}if(failed&&!data.length){list.innerHTML='<li class="empty">Ошибка. <button class="btn ghost small" type="button" data-retry="1">Повторить</button></li>';if(countEl)countEl.textContent='';if(asideEl){asideEl.innerHTML='';asideEl.dataset.rank=''}return}var all=filtered(),items=all.slice(0,state.limit),wide=mq.matches,cur=null;items.forEach(function(d){if(d.rank===state.sel)cur=d});if(wide&&!cur)cur=items[0]||null;if(cur)state.sel=cur.rank;else if(!wide)state.sel=null;if(countEl)countEl.textContent='Показано '+items.length+' из '+all.length;if(!items.length)list.innerHTML='<li class="empty">Ничего не найдено.</li>';else{var html=items.map(function(d){var on=cur&&cur.rank===d.rank,passed=isPassed(d.rank);return '<li><button class="row'+(d.rank<=3?' top3':'')+(on?' on':'')+'" type="button" data-rank="'+d.rank+'" aria-pressed="'+!!on+'"><span class="rk">#'+d.rank+'</span><span class="thumb">'+thumbInner(d)+'</span><span class="nm"><b>'+esc(d.name)+(passed?'<span class="passed-mark">✓</span>':'')+'</b><small>'+esc(d.creator)+'</small></span><span class="pts"><b>'+pointsLabel(d.points)+'</b><small>очков</small></span></button>'+(!wide&&on?'<div class="detail inline">'+detailHTML(d)+'</div>':'')+'</li>'}).join('');if(all.length>items.length)html+='<li class="more"><button class="btn ghost small" type="button" data-more="1">Показать ещё '+Math.min(50,all.length-items.length)+'</button></li>';list.innerHTML=html}if(asideEl){asideEl.dataset.rank=(wide&&cur)?String(cur.rank):'';asideEl.innerHTML=(wide&&cur)?'<div class="detail">'+detailHTML(cur)+'</div>':''}}
+function syncTabs(){app.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.tab===state.tab))})}
+function copy(btn){var id=btn.dataset.id;function done(ok){btn.textContent=ok?'Скопировано':'Выделите';setTimeout(function(){btn.textContent='Копировать ID'},1500)}try{navigator.clipboard.writeText(id).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}}
+
+async function handleSaveLevel(form){var fd=new FormData(form),name=String(fd.get('name')||'').trim();if(!name){showToast('Введите название','err');return}var oldRankRaw=String(fd.get('old_rank')||'').trim(),oldRank=oldRankRaw?Number(oldRankRaw):null;var rankRaw=String(fd.get('rank')||'').trim(),rank=rankRaw?Number(rankRaw):null;if(rank!==null&&(!isFinite(rank)||rank<=0))rank=null;var pointsRaw=String(fd.get('points')||'').trim(),points=pointsRaw?Number(pointsRaw):0;var btn=document.getElementById('lvl-submit'),msgEl=document.getElementById('form-msg');if(btn){btn.disabled=true;btn.textContent='Сохранение…'}try{if(oldRank!==null){var resU=await sb.rpc('update_level',{p_old_rank:oldRank,p_name:name,p_creator:String(fd.get('creator')||'').trim(),p_verifier:String(fd.get('verifier')||'').trim(),p_diff:String(fd.get('diff')||'Easy Demon'),p_points:points,p_gd_id:parseGdId(fd.get('id')||''),p_yt:extractYT(fd.get('yt')||''),p_banner:String(fd.get('banner')||'').trim(),p_desc:String(fd.get('desc')||'').trim(),p_new_rank:rank});if(resU.error)throw resU.error;showToast('Обновлено: '+name,'ok')}else{var res=await sb.rpc('add_level',{p_name:name,p_creator:String(fd.get('creator')||'').trim(),p_verifier:String(fd.get('verifier')||'').trim(),p_diff:String(fd.get('diff')||'Easy Demon'),p_points:points,p_gd_id:parseGdId(fd.get('id')||''),p_yt:extractYT(fd.get('yt')||''),p_banner:String(fd.get('banner')||'').trim(),p_desc:String(fd.get('desc')||'').trim(),p_rank:rank});if(res.error)throw res.error;showToast('Сохранено','ok')}editingRank=null;await Promise.all([loadLevels(),loadPasses()]);afterDataLoad();render()}catch(err){console.error('[Admin] error:',err);showToast('Ошибка: '+(err.message||err),'err');if(msgEl){msgEl.style.color='#ff7a7a';msgEl.textContent='Ошибка: '+(err.message||err)}}finally{var b2=document.getElementById('lvl-submit');if(b2){b2.disabled=false;b2.textContent=(oldRank!==null?'Сохранить':'Добавить')}}}
+async function handleDeleteLevel(rank){if(!confirm('Удалить #'+rank+'?'))return;try{var res=await sb.rpc('delete_level',{p_rank:rank});if(res.error)throw res.error;showToast('Удалено','ok');state.sel=null;await Promise.all([loadLevels(),loadPasses(),loadPlayers()]);afterDataLoad();render()}catch(err){showToast('Ошибка: '+(err.message||err),'err')}}
+function bindAdminForm(){var form=document.getElementById('lvl-form');if(!form)return;form.onsubmit=function(e){e.preventDefault();e.stopPropagation();handleSaveLevel(form);return false}}
+async function handleApply(form){var fd=new FormData(form),role=String(fd.get('role')||'');if(!role||!APPLY_QUESTIONS[role]){showToast('Неверная роль','err');return}var qs=APPLY_QUESTIONS[role],answers={};for(var i=0;i<qs.length;i++){answers[i]=String(fd.get('q'+i)||'').trim();if(!answers[i]){showToast('Ответьте на все','err');return}}var btn=document.getElementById('apply-submit');if(btn){btn.disabled=true;btn.textContent='Отправка…'}try{checkErr(await sb.from('role_applications').insert({discord_id:profile.id,username:profile.globalName||profile.username||'',avatar:profile.avatar||'',role:role,answers:answers,status:'pending'}),'insert app');await sendNotification(OWNER_ID,'new_application','Новая анкета: '+ROLE_NAMES[role],(profile.globalName||profile.username||'—')+' подал(а) анкету','#control-panel');showToast('Отправлено!','ok');APPLY_ROLE=null;location.hash='#apply'}catch(err){showToast('Ошибка: '+(err.message||err),'err')}finally{var b2=document.getElementById('apply-submit');if(b2){b2.disabled=false;b2.textContent='Отправить'}}}
+async function handleApprove(appId){try{var appRes=checkErr(await sb.from('role_applications').select('*').eq('id',appId).maybeSingle(),'select app');if(!appRes.data)throw new Error('Анкета не найдена');var a=appRes.data;checkErr(await sb.from('player_roles').upsert({discord_id:a.discord_id,role:a.role,granted_by:OWNER_ID},{onConflict:'discord_id'}),'upsert role');checkErr(await sb.from('role_applications').update({status:'approved',reviewed_at:new Date().toISOString(),reviewed_by:OWNER_ID}).eq('id',appId),'update app');await sendNotification(a.discord_id,'role_approved','Вас приняли на роль '+ROLE_NAMES[a.role],'Откройте панель управления.','#control-panel');showToast('Роль выдана','ok');await loadApps();render()}catch(err){showToast('Ошибка: '+(err.message||err),'err')}}
+async function handleReject(appId){var reason=prompt('Причина отказа:');if(reason===null)return;try{var appRes=checkErr(await sb.from('role_applications').select('*').eq('id',appId).maybeSingle(),'select app');if(!appRes.data)throw new Error('Не найдена');var a=appRes.data;checkErr(await sb.from('role_applications').update({status:'rejected',reject_reason:reason||'',reviewed_at:new Date().toISOString(),reviewed_by:OWNER_ID}).eq('id',appId),'update app');await sendNotification(a.discord_id,'role_rejected','Анкета на роль '+ROLE_NAMES[a.role]+' отклонена',reason||'—','#apply');showToast('Отклонено','ok');await loadApps();render()}catch(err){showToast('Ошибка: '+(err.message||err),'err')}}
+
+async function handlePropose(form){var fd=new FormData(form),name=String(fd.get('name')||'').trim(),gdId=String(fd.get('gd_id')||'').trim(),ytV=extractYT(fd.get('yt_verify')||''),ytS=extractYT(fd.get('yt_showcase')||'');if(!name){showToast('Введите название','err');return}if(!ytV){showToast('Нужно видео верификации','err');return}if(!ytS){showToast('Нужно видео шоукейса','err');return}var canC=canPropose();if(!canC.ok){showToast(canC.reason,'err');return}var cd=checkCooldown(name,gdId);if(cd.blocked){showToast('Уровень отклонён. Повторно через '+cd.daysLeft+' дн.','err');return}var btn=document.getElementById('prop-submit');if(btn){btn.disabled=true;btn.textContent='Отправка…'}try{var ins=await sb.from('level_proposals').insert({discord_id:profile.id,username:profile.globalName||profile.username||'',avatar:profile.avatar||'',name:name,creator:String(fd.get('creator')||'').trim(),verifier:String(fd.get('verifier')||'').trim(),diff:String(fd.get('diff')||'Extreme Demon'),gd_id:gdId,yt_verify:ytV,yt_showcase:ytS,banner:String(fd.get('banner')||'').trim(),description:String(fd.get('description')||'').trim(),status:'pending_ra'}).select().single();if(ins.error)throw ins.error;await notifyRole('rate_advisor','new_proposal','Новое предложение уровня: '+name,(profile.globalName||profile.username||'—')+' предлагает уровень','#control-panel');showToast('Предложение отправлено!','ok');await loadMyProposals();location.hash='#profile'}catch(err){console.error('propose err',err);showToast('Ошибка: '+(err.message||err),'err')}finally{var b2=document.getElementById('prop-submit');if(b2){b2.disabled=false;b2.textContent='Отправить'}}}
+async function handleRAEvaluate(propId){var rank=prompt('Предложенное место в топе (число):');if(rank===null)return;rank=Number(rank);if(!isFinite(rank)||rank<=0){showToast('Некорректное место','err');return}var reason=prompt('Обоснование:')||'';try{var r=await sb.from('level_proposals').update({status:'pending_owner',ra_suggested_rank:rank,ra_reason:reason,reviewed_by_ra:profile.id}).eq('id',propId);if(r.error)throw r.error;var pRes=await sb.from('level_proposals').select('*').eq('id',propId).maybeSingle();var p=pRes.data;await sendNotification(OWNER_ID,'ra_evaluated','Оценка от Rate Advisor: '+p.name,'Предложено место: #'+rank,'#control-panel');showToast('Отправлено Owner\'у','ok');await loadProposals();render()}catch(err){showToast('Ошибка: '+(err.message||err),'err')}}
+async function handleRAReject(propId){var reason=prompt('Причина отклонения:');if(reason===null)return;try{var pRes=await sb.from('level_proposals').select('*').eq('id',propId).maybeSingle();var p=pRes.data;var r=await sb.from('level_proposals').update({status:'rejected',reject_reason:reason,rejected_at:new Date().toISOString(),reviewed_by_ra:profile.id}).eq('id',propId);if(r.error)throw r.error;await sendNotification(p.discord_id,'proposal_rejected','Предложение уровня отклонено: '+p.name,reason||'—','#profile');showToast('Отклонено','ok');await loadProposals();render()}catch(err){showToast('Ошибка: '+(err.message||err),'err')}}
+async function handleOwnerApprove(propId){try{var pRes=await sb.from('level_proposals').select('*').eq('id',propId).maybeSingle();var p=pRes.data;if(!p||!p.ra_suggested_rank){showToast('Нет предложенного места','err');return}var addRes=await sb.rpc('add_level',{p_name:p.name,p_creator:p.creator,p_verifier:p.verifier,p_diff:p.diff,p_points:0,p_gd_id:p.gd_id||'—',p_yt:p.yt_verify,p_banner:p.banner||'',p_desc:p.description||'',p_rank:p.ra_suggested_rank});if(addRes.error)throw addRes.error;await sb.from('level_proposals').update({status:'approved',reviewed_by_owner:profile.id}).eq('id',propId);await sendNotification(p.discord_id,'proposal_approved','Ваш уровень добавлен: '+p.name,'Место в топе: #'+p.ra_suggested_rank,'#profile');await notifyRole('rate_advisor','level_added','Уровень добавлен: '+p.name,'Место #'+p.ra_suggested_rank,'#classic');showToast('Уровень добавлен','ok');await Promise.all([loadLevels(),loadPasses(),loadProposals(),loadPlayers()]);await loadMyProposals();afterDataLoad();render()}catch(err){showToast('Ошибка: '+(err.message||err),'err')}}
+async function handleOwnerReject(propId){var reason=prompt('Причина отклонения:');if(reason===null)return;try{var pRes=await sb.from('level_proposals').select('*').eq('id',propId).maybeSingle();var p=pRes.data;await sb.from('level_proposals').update({status:'rejected',reject_reason:reason,rejected_at:new Date().toISOString(),reviewed_by_owner:profile.id}).eq('id',propId);await sendNotification(p.discord_id,'proposal_rejected','Предложение уровня отклонено: '+p.name,reason||'—','#profile');await notifyRole('rate_advisor','owner_rejected','Owner отклонил предложение: '+p.name,reason||'','#control-panel');showToast('Отклонено','ok');await loadProposals();render()}catch(err){showToast('Ошибка: '+(err.message||err),'err')}}
+
+async function handleSubmitRecord(form){
+  var fd=new FormData(form),rank=Number(fd.get('rank')),percent=Number(fd.get('percent')),url=String(fd.get('video_url')||'').trim(),comment=String(fd.get('comment')||'').trim();
+  if(!rank||!isFinite(percent)||percent<=0||percent>100){showToast('Проверьте процент','err');return}
+  if(!url){showToast('Нужна ссылка на видео','err');return}
+  var lvl=data.filter(function(x){return x.rank===rank})[0];
+  if(!lvl){showToast('Уровень не найден','err');return}
+  var btn=document.getElementById('rec-submit');if(btn){btn.disabled=true;btn.textContent='Отправка…'}
+  try{
+    var ins=await sb.from('record_submissions').insert({discord_id:profile.id,username:profile.globalName||profile.username||'',avatar:profile.avatar||'',rank:rank,level_name:lvl.name,percent:percent,video_url:url,comment:comment,status:'pending_checker'}).select().single();
+    if(ins.error)throw ins.error;
+    await notifyRole('checker','new_record','Новый рекорд: #'+rank+' '+lvl.name,(profile.globalName||profile.username||'—')+' — '+percent+'%','#control-panel');
+    showToast('Рекорд отправлен!','ok');SELECTED_RECORD_RANK=null;await loadRecords();location.hash='#profile';
+  }catch(err){showToast('Ошибка: '+(err.message||err),'err')}
+  finally{var b2=document.getElementById('rec-submit');if(b2){b2.disabled=false;b2.textContent='Отправить'}}
+}
+function openRejectModal(templates,onConfirm,title){
+  var html='<div class="modal-back" id="modal-back"><div class="modal"><h3>'+esc(title||'Причина отклонения')+'</h3><div class="quick-replies">'+templates.map(function(t,i){return '<button type="button" data-qr="'+i+'">'+esc(t)+'</button>'}).join('')+'</div><textarea id="modal-reason" placeholder="Причина (или выбери из шаблонов)"></textarea><div class="modal-actions"><button class="btn ghost" type="button" id="modal-cancel">Отмена</button><button class="btn danger" type="button" id="modal-confirm">Подтвердить</button></div></div></div>';
+  modalRoot.innerHTML=html;
+  var back=document.getElementById('modal-back'),ta=document.getElementById('modal-reason');
+  back.addEventListener('click',function(e){if(e.target===back){modalRoot.innerHTML='';return}var qr=e.target.closest('[data-qr]');if(qr){var t=templates[Number(qr.dataset.qr)];ta.value=(ta.value?ta.value+'; ':'')+t;ta.focus();return}if(e.target.closest('#modal-cancel')){modalRoot.innerHTML='';return}if(e.target.closest('#modal-confirm')){var reason=ta.value.trim();if(!reason){showToast('Укажите причину','err');return}modalRoot.innerHTML='';onConfirm(reason)}});
+}
+async function handleRecordAccept(id){
+  try{
+    var rRes=await sb.from('record_submissions').select('*').eq('id',id).maybeSingle();
+    var r=rRes.data;if(!r)return;
+    var plRes=await sb.from('players').select('player_id,username,global_name').eq('discord_id',r.discord_id).maybeSingle();
+    var pl=plRes.data;
+    var pid=pl?pl.player_id:null;
+    var uname=pl?(pl.global_name||pl.username):(r.username||'');
+    var ups=await sb.from('passes').upsert({discord_id:r.discord_id,rank:r.rank,player_id:pid,username:uname,percent:r.percent},{onConflict:'discord_id,rank'});
+    if(ups.error)throw ups.error;
+    var upd=await sb.from('record_submissions').update({status:'approved',reviewed_at:new Date().toISOString()}).eq('id',id);
+    if(upd.error)throw upd.error;
+    var gained=calcPassPoints(r.rank,r.percent);
+    await sendNotification(r.discord_id,'record_approved','Рекорд принят: #'+r.rank+' '+(r.level_name||''),'Процент: '+r.percent+'% · +'+gained+' очк.','#profile');
+    showToast('Рекорд принят (+'+gained+' очк.)','ok');
+    await Promise.all([loadRecords(),loadPasses(),loadPlayers()]);
+    afterDataLoad();
+    render();
+  }catch(err){console.error(err);showToast('Ошибка: '+(err.message||err),'err')}
+}
+async function handleRecordEscalate(id){
+  var note=prompt('Подозрения (что передать Exposer\'у):');
+  if(note===null)return;
+  try{
+    var rRes=await sb.from('record_submissions').select('*').eq('id',id).maybeSingle();var r=rRes.data;if(!r)return;
+    var upd=await sb.from('record_submissions').update({status:'pending_exposer',checker_id:profile.id,checker_note:note||''}).eq('id',id);if(upd.error)throw upd.error;
+    await notifyRole('exposer','record_escalated','Спорный рекорд: #'+r.rank+' '+(r.level_name||''),(r.username||'—')+' — '+r.percent+'%'+(note?' · '+note:''),'#control-panel');
+    showToast('Передано Exposer\'у','ok');await loadRecords();render();
+  }catch(err){showToast('Ошибка: '+(err.message||err),'err')}
+}
+async function handleRecordReject(id,role){
+  var tpl=(role==='exposer'?templatesExposer:templatesChecker);
+  openRejectModal(tpl,async function(reason){
+    try{
+      var rRes=await sb.from('record_submissions').select('*').eq('id',id).maybeSingle();var r=rRes.data;if(!r)return;
+      var upd=await sb.from('record_submissions').update({status:'rejected',reject_reason:reason,reviewed_at:new Date().toISOString(),checker_id:(role==='checker'?profile.id:r.checker_id),exposer_id:(role==='exposer'?profile.id:r.exposer_id)}).eq('id',id);if(upd.error)throw upd.error;
+      await sendNotification(r.discord_id,'record_rejected','Рекорд отклонён: #'+r.rank+' '+(r.level_name||''),'Причина: '+reason,'#profile');
+      showToast('Рекорд отклонён','ok');await loadRecords();render();
+    }catch(err){showToast('Ошибка: '+(err.message||err),'err')}
+  },'Причина отклонения рекорда');
+}
+
+app.addEventListener('click',async function(e){
+  var tab=e.target.closest('.tab');if(tab){state.tab=tab.dataset.tab;state.limit=50;state.sel=null;syncTabs();renderList();return}
+  var sortBtn=e.target.closest('#sort');if(sortBtn){state.desc=!state.desc;state.limit=50;state.sel=null;sortBtn.textContent=(state.desc?'Порядок: от сложного к лёгкому':'Порядок: от лёгкого к сложному');renderList();return}
+  if(e.target.closest('[data-more]')){state.limit+=50;renderList();return}
+  if(e.target.closest('[data-retry]')){failed=false;loading=true;render();initData();return}
+  var pick=e.target.closest('[data-pick-rank]');if(pick){SELECTED_RECORD_RANK=Number(pick.dataset.pickRank);location.hash='#submit-record';return}
+  var row=e.target.closest('.row');if(row&&row.dataset.rank){var rk=Number(row.dataset.rank);if(mq.matches&&state.sel===rk)return;state.sel=(!mq.matches&&state.sel===rk)?null:rk;updateSelectionUI();var again=app.querySelector('.row[data-rank="'+rk+'"]');if(again&&mq.matches)again.focus();return}
+  var cp=e.target.closest('.copy');if(cp){copy(cp);return}
+  var edBtn=e.target.closest('[data-edit]');if(edBtn){if(!isOwner())return;editingRank=Number(edBtn.dataset.edit);render();window.scrollTo(0,0);bindAdminForm();return}
+  if(e.target.closest('#cancel-edit')){editingRank=null;render();bindAdminForm();return}
+  var del=e.target.closest('[data-del]');if(del){if(!isOwner())return;handleDeleteLevel(Number(del.dataset.del));return}
+  var apBtn=e.target.closest('[data-approve]');if(apBtn){if(!isOwner())return;handleApprove(Number(apBtn.dataset.approve));return}
+  var rjBtn=e.target.closest('[data-reject]');if(rjBtn){if(!isOwner())return;handleReject(Number(rjBtn.dataset.reject));return}
+  var raEvalBtn=e.target.closest('[data-ra-eval]');if(raEvalBtn){if(myRole!=='rate_advisor'&&!isOwner())return;handleRAEvaluate(Number(raEvalBtn.dataset.raEval));return}
+  var raRejBtn=e.target.closest('[data-ra-reject]');if(raRejBtn){if(myRole!=='rate_advisor'&&!isOwner())return;handleRAReject(Number(raRejBtn.dataset.raReject));return}
+  var owAppBtn=e.target.closest('[data-owner-approve]');if(owAppBtn){if(!isOwner())return;handleOwnerApprove(Number(owAppBtn.dataset.ownerApprove));return}
+  var owRejBtn=e.target.closest('[data-owner-reject]');if(owRejBtn){if(!isOwner())return;handleOwnerReject(Number(owRejBtn.dataset.ownerReject));return}
+  var recAcc=e.target.closest('[data-rec-accept]');if(recAcc){if(!(isOwner()||myRole==='checker'||myRole==='exposer'))return;handleRecordAccept(Number(recAcc.dataset.recAccept));return}
+  var recEsc=e.target.closest('[data-rec-escalate]');if(recEsc){if(!(isOwner()||myRole==='checker'))return;handleRecordEscalate(Number(recEsc.dataset.recEscalate));return}
+  var recRejC=e.target.closest('[data-rec-reject-checker]');if(recRejC){if(!(isOwner()||myRole==='checker'))return;handleRecordReject(Number(recRejC.dataset.recRejectChecker),'checker');return}
+  var recRejE=e.target.closest('[data-rec-reject-exposer]');if(recRejE){if(!(isOwner()||myRole==='exposer'))return;handleRecordReject(Number(recRejE.dataset.recRejectExposer),'exposer');return}
+  if(e.target.closest('#discord-login')){startDiscordLogin();return}
+  if(e.target.closest('#logout-btn')){logout();return}
+});
+app.addEventListener('input',function(e){if(e.target.id==='q'){var val=e.target.value;if(searchTimer)clearTimeout(searchTimer);searchTimer=setTimeout(function(){state.q=val;state.limit=50;state.sel=null;renderList()},150)}});
+app.addEventListener('submit',function(e){
+  if(e.target.id==='apply-form'){e.preventDefault();handleApply(e.target);return}
+  if(e.target.id==='prop-form'){e.preventDefault();handlePropose(e.target);return}
+  if(e.target.id==='rec-form'){e.preventDefault();handleSubmitRecord(e.target);return}
+});
+
+menuBtn.addEventListener('click',function(e){e.stopPropagation();menuPop.hidden=!menuPop.hidden;bellPop.hidden=true});
+bellBtn.addEventListener('click',function(e){e.stopPropagation();bellPop.hidden=!bellPop.hidden;menuPop.hidden=true});
+document.addEventListener('click',function(e){if(menuPop.hidden&&bellPop.hidden)return;if(!menuPop.contains(e.target)&&!menuBtn.contains(e.target))menuPop.hidden=true;if(!bellPop.contains(e.target)&&!bellBtn.contains(e.target))bellPop.hidden=true});
+bellList.addEventListener('click',function(e){var item=e.target.closest('[data-notif-id]');if(item&&!item.querySelector('a')){markNotifRead(Number(item.dataset.notifId)).then(function(){loadNotifications().then(renderBell)})}});
+menuPop.addEventListener('click',function(){menuPop.hidden=true});
+
+function render(){
+  renderAuthBox();renderBell();
+  var hash=location.hash||'#home',m;
+  if(m=hash.match(/^#apply-(checker|exposer|rate_advisor)$/)){APPLY_ROLE=m[1];app.innerHTML=viewApply();window.scrollTo(0,0);return}
+  if(m=hash.match(/^#player\/(.+)$/)){
+    if(loading){app.innerHTML='<section class="page-head"><a class="back" href="#leaderboard">← Рейтинг</a><h1>Загрузка…</h1></section>'}
+    else {app.innerHTML=viewPlayerProfile(decodeURIComponent(m[1]))}
+    window.scrollTo(0,0);return;
+  }
+  var r=(hash.indexOf('access_token=')>-1)?'profile':(hash==='#classic')?'classic':(hash==='#leaderboard')?'leaderboard':(hash==='#control-panel')?'control-panel':(hash==='#admin')?'admin':(hash==='#login')?'login':(hash==='#profile')?'profile':(hash==='#apply')?'apply':(hash==='#changelog')?'changelog':(hash==='#propose')?'propose':(hash==='#rules')?'rules':(hash==='#submit-record')?'submit-record':'home';
+  navClassic.classList.toggle('active',r==='classic');
+  navLeaderboard.classList.toggle('active',r==='leaderboard');
+  navRules.classList.toggle('active',r==='rules');
+  navCP.classList.toggle('active',r==='control-panel');
+  navAdmin.classList.toggle('active',r==='admin');
+  if(r==='classic'){app.innerHTML=classicShell();renderList()}
+  else if(r==='leaderboard')app.innerHTML=viewLeaderboard();
+  else if(r==='control-panel')app.innerHTML=viewControlPanel();
+  else if(r==='admin'){app.innerHTML=adminShell();bindAdminForm()}
+  else if(r==='login')app.innerHTML=viewLogin();
+  else if(r==='profile')app.innerHTML=viewProfile();
+  else if(r==='apply'){APPLY_ROLE=null;app.innerHTML=viewApply()}
+  else if(r==='changelog')app.innerHTML=viewChangelog();
+  else if(r==='propose')app.innerHTML=viewProposeLevel();
+  else if(r==='rules')app.innerHTML=viewRules();
+  else if(r==='submit-record')app.innerHTML=viewSubmitRecord();
+  else app.innerHTML=home();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',function(){editingRank=null;if(!location.hash.startsWith('#apply-'))APPLY_ROLE=null;render()});
+
+async function initData(){
+  loading=true;failed=false;
+  try{
+    await Promise.all([loadLevels(),loadPasses(),loadPlayers(),loadNotifications(),loadProposals(),loadMyProposals(),loadTemplates(),loadRecords()]);
+    await loadApps();await loadMyRole();
+    afterDataLoad();
+    loading=false;
+  }catch(e){console.error('DB init error',e);loading=false;failed=true;showToast('Ошибка загрузки: '+e.message,'err')}
+  render();
+}
+async function boot(){
+  profile=loadProfileLocal();
+  if(location.hash&&location.hash.indexOf('access_token=')>-1){var ok=await handleOAuthCallback();if(ok){loading=true;render();await initData();return}}
+  await loadMyRole();
+  render();
+  await initData();
+}
+boot();
+})();
+</script>
+</body></html>
