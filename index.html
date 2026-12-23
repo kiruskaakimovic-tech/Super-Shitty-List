@@ -428,6 +428,27 @@ button:focus-visible, a.btn:focus-visible, input:focus-visible, select:focus-vis
 .app-actions,.record-actions,.form-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
 .app-actions .btn,.record-actions .btn,.form-actions .btn { flex:0 1 auto; }
 @media(max-width:600px) { .app-actions .btn,.record-actions .btn,.form-actions .btn { flex:1 1 120px; } .btn { max-width:100%; } }
+
+.top{view-transition-name:ssl-header}
+@media(prefers-reduced-motion:no-preference){
+@keyframes sslPageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes sslRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#app.page-in>*{animation:sslPageIn .34s cubic-bezier(.2,.7,.2,1) both}
+#app.page-in .list>li,#app.page-in .cards>*,#app.page-in .cp-stats>*,#app.page-in .upcoming-card{animation:sslRise .4s cubic-bezier(.2,.7,.2,1) both}
+#app.page-in .list>li:nth-child(2),#app.page-in .cards>*:nth-child(2){animation-delay:.04s}
+#app.page-in .list>li:nth-child(3),#app.page-in .cards>*:nth-child(3){animation-delay:.08s}
+#app.page-in .list>li:nth-child(4),#app.page-in .cards>*:nth-child(4){animation-delay:.12s}
+#app.page-in .list>li:nth-child(5){animation-delay:.16s}
+#app.page-in .list>li:nth-child(6){animation-delay:.2s}
+#app.page-in .list>li:nth-child(7){animation-delay:.24s}
+#app.page-in .list>li:nth-child(n+8){animation-delay:.28s}
+::view-transition-old(root){animation:sslVtOut .16s ease-in both}
+::view-transition-new(root){animation:sslVtIn .28s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sslVtOut{to{opacity:0;transform:translateY(-6px)}}
+@keyframes sslVtIn{from{opacity:0;transform:translateY(12px)}}
+::view-transition-group(ssl-header){animation-duration:0s}
+}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style></head><body>
 
 <div class="wrap">
@@ -540,7 +561,9 @@ function httpUrl(u){u=String(u||'').trim();return /^https?:\/\/[^\s"'<>]+$/i.tes
 function statTile(label,val,sub){return '<div><dt>'+label+'</dt><dd>'+val+(sub?'<small style="display:block;font:500 .7rem var(--font-body);color:var(--muted);margin-top:2px;overflow-wrap:anywhere">'+sub+'</small>':'')+'</dd></div>'}
 function statsHTML(discordId,extra){var ps=passesOf(discordId),place=placeOf(discordId),best=bestLevelOf(ps);return '<dl class="profile-stats">'+statTile('Очки',pointsLabel(pointsForDiscord(discordId)))+statTile('Место в рейтинге',place?('#'+place):'—',place?('из '+allPlayers.length):'')+statTile('Пройдено',ps.length)+statTile('Лучший уровень',best?('#'+best.rank):'—',best?esc(best.name):'')+(extra||'')+'</dl>'}
 function h3(t){return '<h3 style="font:600 .72rem var(--font-mono);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:6px 0 0">'+t+'</h3>'}
-function publicProfileHTML(discordId){var p=allPlayers.find(function(x){return String(x.discord_id)===String(discordId)});if(!p)return '<section class="page-head"><a class="back" href="#leaderboard">← Рейтинг</a><h1>Профиль игрока</h1></section><div class="empty">Игрок не найден.</div>';var passes=passesOf(discordId);var name=p.global_name||p.username||('Player '+p.player_id);var av=p.avatar?'<img src="'+esc(p.avatar)+'" alt="">':'';var role=null;for(var i=0;i<allRoleAssignments.length;i++)if(String(allRoleAssignments[i].discord_id)===String(discordId))role=allRoleAssignments[i].role;if(String(discordId)===OWNER_ID)role='owner';var items=passes.length?passes.map(function(x){var lvl=levelOf(x.rank);return '<li class="ver"><span>#'+x.rank+' '+esc(lvl?lvl.name:'—')+'</span><span>'+pointsLabel(lvl?lvl.points:0)+' очк.</span></li>'}).join(''):'<li><span>Пока нет подтверждённых прохождений</span><span>—</span></li>';return '<section class="page-head"><a class="back" href="#leaderboard">← Рейтинг</a><h1>Профиль игрока</h1></section><div class="profile-card"><div class="profile-head">'+av+'<div><div class="ph-name">'+esc(name)+(role?roleBadge(role):'')+'</div><div class="ph-id">Player ID: '+esc(p.player_id)+'</div></div></div>'+statsHTML(discordId)+h3('Пройденные уровни')+'<ol class="vics">'+items+'</ol></div>'}
+function createdLevelsFor(discordId){var p=allPlayers.find(function(x){return String(x.discord_id)===String(discordId)});var names=[];if(p){names.push(p.username,p.global_name)}if(profile&&String(profile.id)===String(discordId)){names.push(profile.username,profile.globalName)}names=names.filter(Boolean).map(function(x){return String(x).trim().toLowerCase()});if(!names.length)return [];return data.filter(function(l){var c=String(l.creator||'').trim().toLowerCase();return c&&names.indexOf(c)>-1}).sort(function(a,b){return Number(a.rank)-Number(b.rank)})}
+function createdLevelsHTML(discordId){var mine=createdLevelsFor(discordId);if(!mine.length)return '';return h3('Мои уровни ('+mine.length+')')+'<ol class="vics">'+mine.map(function(l){return '<li class="ver"><span><a href="#classic" data-open-level="'+l.rank+'" style="color:var(--text);text-decoration:none">#'+l.rank+' '+esc(l.name)+'</a><br><small style="color:var(--muted)">'+esc(l.diff)+' · Creator: '+esc(l.creator)+'</small></span><span>'+pointsLabel(l.points)+' очк.</span></li>'}).join('')+'</ol>'}
+function publicProfileHTML(discordId){var p=allPlayers.find(function(x){return String(x.discord_id)===String(discordId)});if(!p)return '<section class="page-head"><a class="back" href="#leaderboard">← Рейтинг</a><h1>Профиль игрока</h1></section><div class="empty">Игрок не найден.</div>';var passes=passesOf(discordId);var name=p.global_name||p.username||('Player '+p.player_id);var av=p.avatar?'<img src="'+esc(p.avatar)+'" alt="">':'';var role=null;for(var i=0;i<allRoleAssignments.length;i++)if(String(allRoleAssignments[i].discord_id)===String(discordId))role=allRoleAssignments[i].role;if(String(discordId)===OWNER_ID)role='owner';var items=passes.length?passes.map(function(x){var lvl=levelOf(x.rank);return '<li class="ver"><span>#'+x.rank+' '+esc(lvl?lvl.name:'—')+'</span><span>'+pointsLabel(lvl?lvl.points:0)+' очк.</span></li>'}).join(''):'<li><span>Пока нет подтверждённых прохождений</span><span>—</span></li>';return '<section class="page-head"><a class="back" href="#leaderboard">← Рейтинг</a><h1>Профиль игрока</h1></section><div class="profile-card"><div class="profile-head">'+av+'<div><div class="ph-name">'+esc(name)+(role?roleBadge(role):'')+'</div><div class="ph-id">Player ID: '+esc(p.player_id)+'</div></div></div>'+statsHTML(discordId)+createdLevelsHTML(discordId)+h3('Пройденные уровни')+'<ol class="vics">'+items+'</ol></div>'}
 async function loadApps(){if(!isOwner()){allApps=[];return}try{var res=await sb.from('role_applications').select('*').eq('status','pending').order('created_at',{ascending:false});allApps=res.data||[]}catch(e){allApps=[]}}
 async function loadOwnerRoles(){if(!isOwner()){allRoleAssignments=[];return}try{var r=checkErr(await sb.from('player_roles').select('discord_id,role'),'load player roles');allRoleAssignments=r.data||[]}catch(e){allRoleAssignments=[];console.error('[SSL] Не удалось загрузить роли игроков:',e)}}
 async function loadProposals(){proposalLoadError='';if(!profile){allProposals=[];return}try{var res;if(isOwner()){res=await sb.from('level_proposals').select('*').in('status',['pending_ra','pending_owner']).order('created_at',{ascending:false})}else if(myRole==='rate_advisor'||myRole==='moderator'){res=await sb.from('level_proposals').select('*').eq('status','pending_ra').order('created_at',{ascending:false})}else{allProposals=[];return}if(res.error)throw res.error;allProposals=res.data||[]}catch(e){allProposals=[];proposalLoadError=e&&e.message?e.message:String(e);console.error('[SSL] Не удалось загрузить предложения уровней:',e)}}
@@ -600,6 +623,11 @@ function histItemHTML(e){
 }
 function profileTabBody(){
   var myPasses=passesOf(profile.id);
+  if(PROFILE_TAB==='created'){
+    var created=createdLevelsFor(profile.id);
+    if(!created.length)return '<div class="empty">У вас пока нет уровней в Classic List, где вы указаны создателем.</div>';
+    return '<ol class="vics">'+created.map(function(l){return '<li class="ver"><span><a href="#classic" data-open-level="'+l.rank+'" style="color:var(--text);text-decoration:none">#'+l.rank+' '+esc(l.name)+'</a><br><small style="color:var(--muted)">'+esc(l.diff)+' · Creator: '+esc(l.creator)+'</small></span><span>'+pointsLabel(l.points)+' очк.</span></li>'}).join('')+'</ol>';
+  }
   if(PROFILE_TAB==='passed'){
     if(!myPasses.length)return '<ol class="vics"><li><span>Пока нет подтверждённых прохождений</span><span>—</span></li></ol>';
     return '<ol class="vics">'+myPasses.map(function(x){var l=levelOf(x.rank),rec=myRecords.filter(function(r){return r.status==='approved'&&Number(r.rank)===Number(x.rank)&&Number(r.percent)>=100})[0],u=rec?httpUrl(rec.video_url):'';return '<li class="ver"><span>#'+x.rank+' '+esc(l?l.name:'—')+(rec?'<br><small style="color:var(--muted)">Принят: '+fmtDT(rec.reviewed_at)+(u?' · <a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">видео</a>':'')+'</small>':'')+'</span><span>'+pointsLabel(l?l.points:0)+' очк.</span></li>'}).join('')+'</ol>';
@@ -621,7 +649,7 @@ function viewProfile(){
   if(!profile)return '<section class="page-head"><a class="back" href="#home">← Главная</a><h1>Профиль</h1><div class="login-box"><p class="note">Вы не вошли.</p><a class="btn" href="#login">Войти</a></div></section>';
   var roleText=isOwner()?'Owner':(myRole||'Игрок'),nPassed=passesOf(profile.id).length,nHist=myRecords.length+myProposals.length;
   var accepted=myRecords.filter(function(r){return r.status==='approved'}).length;
-  var tabs=[['overview','Обзор'],['passed','Пройденные ('+nPassed+')'],['history','История ('+nHist+')']].map(function(t){return '<button class="tab" type="button" data-ptab="'+t[0]+'" aria-pressed="'+(PROFILE_TAB===t[0])+'">'+t[1]+'</button>'}).join('');
+  var createdCount=createdLevelsFor(profile.id).length;var tabs=[['overview','Обзор'],['passed','Пройденные ('+nPassed+')']].concat(createdCount?[['created','Мои уровни ('+createdCount+')']]:[]).concat([['history','История ('+nHist+')']]).map(function(t){return '<button class="tab" type="button" data-ptab="'+t[0]+'" aria-pressed="'+(PROFILE_TAB===t[0])+'">'+t[1]+'</button>'}).join('');
   var extra=(PROFILE_TAB==='overview')?statTile('Рекордов отправлено',myRecords.length)+statTile('Принято',accepted):'';
   return '<section class="page-head"><a class="back" href="#home">← Главная</a><h1>Профиль</h1></section>'+'<div class="profile-card"><div class="profile-head">'+(profile.avatar?'<img src="'+esc(profile.avatar)+'" alt="">':'')+'<div><div class="ph-name">'+esc(profile.globalName||profile.username)+(isOwner()?roleBadge('owner'):(myRole?roleBadge(myRole):''))+'</div><div class="ph-id">Player ID: '+profile.playerId+' · '+esc(roleText)+'</div></div></div>'+statsHTML(profile.id,extra)+'<div class="tabs" role="group" aria-label="Разделы профиля">'+tabs+'</div>'+profileTabBody()+'<div class="form-actions">'+(canManageClassic()?'<a class="btn ghost small" href="#admin">Админ-панель</a>':'')+(isOwner()||myRole?'<a class="btn ghost small" href="#control-panel">Панель управления</a>':'')+'<a class="btn ghost small" href="#submit-record">Отправить рекорд</a><a class="btn ghost small" href="#propose">Предложить уровень</a><button class="btn danger small" type="button" id="logout-btn">Выйти</button></div></div>';
 }
@@ -725,7 +753,7 @@ async function viewTeam(){
     app.innerHTML='<section class="page-head"><a class="back" href="#home">← Главная</a><h1>Команда SSL</h1><p class="lead">Состав администрации и модерации проекта.</p></section><div class="team-empty">Не удалось загрузить состав команды. Возможно, для публичного просмотра ролей ещё не настроен доступ в Supabase.</div>';
   }
 }
-function viewChangelog(){var items=[{v:'v1.0.4',title:'Новые разделы, профили и оформление',changes:['Видео подтверждённых прохождений и переходы в профили игроков','Раздел Upcoming Levels со статусами Verification, Unfinished и Pending List Addition','Suggest an Idea для отправки предложений Owner','Выбор страны и отображение флага игрока','Счётчик уведомлений и отметка просмотренных уведомлений','Новая тема BLACK OLED','Анимации','Фильтр по сложности в Classic List','Редактирование Upcoming Levels и просмотр входящих идей Owner','Переключатель English / Русский (базовый перевод интерфейса)']},{v:'v1.0.3 FIX UPDATE',title:'Мобильная оптимизация и исправления',changes:['Улучшено управление на телефонах: увеличены удобные зоны нажатия, формы и кнопки лучше адаптируются под узкий экран','Исправлена загрузка баннеров уровней: при ошибке основного изображения автоматически проверяются резервные источники, вместо пустой миниатюры остаётся цветной фон','Добавлена отдельная страница «Для чего создан лист» с объяснением целей и принципов доступности SSL','Снижена лишняя нагрузка на изображения: включены отложенная загрузка и асинхронное декодирование миниатюр','Сохранены существующие данные, роли, рекорды, прохождения и логика Supabase']},{v:'v1.0.2',title:'Очки только за 100% и новые профили',changes:['Очки и место среди прошедших теперь даются только за рекорды на 100%; прогресс меньше 100% сохраняется в истории','Профиль разделён на вкладки: обзор, пройденные уровни, полная история','В истории видны все рекорды и предложения уровней: статус, процент, видео, причина отказа и даты','В профилях добавлены место в рейтинге, лучший уровень, прогресс по незавершённым уровням','Исправлено «Player» без номера в списке прошедших уровень']},{v:'v1.0.1',title:'Правила предложения уровней',changes:['Добавлена страница «Правила уровней» в меню ⋮','В форме предложения уровня появилась ссылка на правила и обязательная галочка согласия']},{v:'v1.0.0',title:'Полная версия Super Shitty List',changes:['Добавлена публичная вкладка «Команда SSL» с ролями и никами стаффа','Запущен Classic List и рейтинг игроков','Добавлены Discord OAuth2, профили игроков и Player ID','Добавлены роли Checker, Exposer, Rate Advisor и полные права Owner','Создана панель управления с отдельной категорией предложенных уровней от игроков','Добавлена цепочка проверки предложений Rate Advisor → Owner','Добавлена отправка рекордов и проверка Checker → Exposer → вердикт','Исправлен пересчёт очков по подтверждённым прохождениям и обновление рейтинга','Добавлены публичные профили игроков, открываемые из рейтинга','Добавлены уведомления для игроков и администрации','Добавлены правила рекордов, быстрые ответы при отклонении и набор в команду','Добавлены меню ⋮ и раздел «Изменения SSL»','Добавлен раздел Gild List в новом дизайне со статусом SOON до отдельного запуска','Полностью обновлён визуальный стиль панели управления и Owner-раздела','Добавлены карточки статистики очередей модерации, игроков и уровней','Добавлено управление ролями игроков из Owner-панели с уведомлениями','Усилены проверки прав и статусов при обработке предложений и рекордов','Добавлен поиск уровней в Owner-панели по названию и данным строки','Добавлено переключение между пятью темами оформления с сохранением выбора','Добавлены редактирование уровней, отмена действий, YouTube-плеер и сортировка Classic от сложного к лёгкому']},{v:'v0.1.5',title:'Админка',changes:['Редактирование уровня','Кнопка отмены']},{v:'v0.1.0',title:'Первая версия',changes:['Discord OAuth2','Player ID','Рейтинг','YouTube-плеер','Админка']}];return '<section class="page-head"><a class="back" href="#home">← Главная</a><h1>Изменения SSL</h1></section>'+'<div class="admin-box">'+items.map(function(it){return '<div class="changelog-item"><div class="cv">'+esc(it.v)+'</div><h3>'+esc(it.title)+'</h3><ul>'+it.changes.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul></div>'}).join('')+'</div>'}
+function viewChangelog(){var items=[{v:'v1.0.5',title:'Роль Moderator, мои уровни и анимации',changes:['Роль Moderator: управление Classic List и оценка предложенных уровней','Вкладка «Мои уровни» в профиле со ссылками на уровни в Classic List','Плавные анимации переходов между страницами и списками']},{v:'v1.0.4',title:'Новые разделы, профили и оформление',changes:['Видео подтверждённых прохождений и переходы в профили игроков','Раздел Upcoming Levels со статусами Verification, Unfinished и Pending List Addition','Suggest an Idea для отправки предложений Owner','Выбор страны и отображение флага игрока','Счётчик уведомлений и отметка просмотренных уведомлений','Новая тема BLACK OLED','Анимации','Фильтр по сложности в Classic List','Редактирование Upcoming Levels и просмотр входящих идей Owner','Переключатель English / Русский (базовый перевод интерфейса)']},{v:'v1.0.3 FIX UPDATE',title:'Мобильная оптимизация и исправления',changes:['Улучшено управление на телефонах: увеличены удобные зоны нажатия, формы и кнопки лучше адаптируются под узкий экран','Исправлена загрузка баннеров уровней: при ошибке основного изображения автоматически проверяются резервные источники, вместо пустой миниатюры остаётся цветной фон','Добавлена отдельная страница «Для чего создан лист» с объяснением целей и принципов доступности SSL','Снижена лишняя нагрузка на изображения: включены отложенная загрузка и асинхронное декодирование миниатюр','Сохранены существующие данные, роли, рекорды, прохождения и логика Supabase']},{v:'v1.0.2',title:'Очки только за 100% и новые профили',changes:['Очки и место среди прошедших теперь даются только за рекорды на 100%; прогресс меньше 100% сохраняется в истории','Профиль разделён на вкладки: обзор, пройденные уровни, полная история','В истории видны все рекорды и предложения уровней: статус, процент, видео, причина отказа и даты','В профилях добавлены место в рейтинге, лучший уровень, прогресс по незавершённым уровням','Исправлено «Player» без номера в списке прошедших уровень']},{v:'v1.0.1',title:'Правила предложения уровней',changes:['Добавлена страница «Правила уровней» в меню ⋮','В форме предложения уровня появилась ссылка на правила и обязательная галочка согласия']},{v:'v1.0.0',title:'Полная версия Super Shitty List',changes:['Добавлена публичная вкладка «Команда SSL» с ролями и никами стаффа','Запущен Classic List и рейтинг игроков','Добавлены Discord OAuth2, профили игроков и Player ID','Добавлены роли Checker, Exposer, Rate Advisor и полные права Owner','Создана панель управления с отдельной категорией предложенных уровней от игроков','Добавлена цепочка проверки предложений Rate Advisor → Owner','Добавлена отправка рекордов и проверка Checker → Exposer → вердикт','Исправлен пересчёт очков по подтверждённым прохождениям и обновление рейтинга','Добавлены публичные профили игроков, открываемые из рейтинга','Добавлены уведомления для игроков и администрации','Добавлены правила рекордов, быстрые ответы при отклонении и набор в команду','Добавлены меню ⋮ и раздел «Изменения SSL»','Добавлен раздел Gild List в новом дизайне со статусом SOON до отдельного запуска','Полностью обновлён визуальный стиль панели управления и Owner-раздела','Добавлены карточки статистики очередей модерации, игроков и уровней','Добавлено управление ролями игроков из Owner-панели с уведомлениями','Усилены проверки прав и статусов при обработке предложений и рекордов','Добавлен поиск уровней в Owner-панели по названию и данным строки','Добавлено переключение между пятью темами оформления с сохранением выбора','Добавлены редактирование уровней, отмена действий, YouTube-плеер и сортировка Classic от сложного к лёгкому']},{v:'v0.1.5',title:'Админка',changes:['Редактирование уровня','Кнопка отмены']},{v:'v0.1.0',title:'Первая версия',changes:['Discord OAuth2','Player ID','Рейтинг','YouTube-плеер','Админка']}];return '<section class="page-head"><a class="back" href="#home">← Главная</a><h1>Изменения SSL</h1></section>'+'<div class="admin-box">'+items.map(function(it){return '<div class="changelog-item"><div class="cv">'+esc(it.v)+'</div><h3>'+esc(it.title)+'</h3><ul>'+it.changes.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul></div>'}).join('')+'</div>'}
 function filtered(){var q=state.q.trim().toLowerCase(),num=/^#?\d+$/.test(q)?+q.replace('#',''):null,t=TABS.filter(function(x){return x[0]===state.tab})[0]||TABS[0];var out=data.filter(function(d){if(d.rank<t[2]||d.rank>t[3])return false;if(state.diff!=='all'&&String(d.diff||'').trim().toLowerCase()!==state.diff)return false;if(!q)return true;if(num!==null)return d.rank===num;return d.nameL.indexOf(q)>-1||d.creatorL.indexOf(q)>-1||d.verifierL.indexOf(q)>-1});return state.desc?out.slice().reverse():out.slice()}
 function updateSelectionUI(){var wide=mq.matches,rows=app.querySelectorAll('.row'),cur=null;for(var i=0;i<rows.length;i++){var rnk=Number(rows[i].dataset.rank);if(!rnk)continue;var isOn=(rnk===state.sel);rows[i].classList.toggle('on',isOn);rows[i].setAttribute('aria-pressed',isOn?'true':'false');if(isOn)cur=rows[i]}var inls=app.querySelectorAll('.detail.inline');for(var j=0;j<inls.length;j++)if(inls[j].parentNode)inls[j].parentNode.removeChild(inls[j]);var asideEl=document.getElementById('aside');if(wide){var d=cur?data.filter(function(x){return x.rank===state.sel})[0]:null;if(!d){var firstBtn=(document.getElementById('list')||{querySelector:function(){return null}}).querySelector('.row');if(firstBtn){state.sel=Number(firstBtn.dataset.rank);firstBtn.classList.add('on');firstBtn.setAttribute('aria-pressed','true');d=data.filter(function(x){return x.rank===state.sel})[0];cur=firstBtn}}if(asideEl){asideEl.dataset.rank=d?String(d.rank):'';asideEl.innerHTML=d?'<div class="detail">'+detailHTML(d)+'</div>':''}}else{if(asideEl){asideEl.innerHTML='';asideEl.dataset.rank=''}if(cur){var li=cur.closest('li'),d2=data.filter(function(x){return x.rank===state.sel})[0];if(li&&d2){var div=document.createElement('div');div.className='detail inline';div.innerHTML=detailHTML(d2);li.appendChild(div)}}}}
 function renderList(){var list=document.getElementById('list');if(!list)return;var countEl=document.getElementById('count'),asideEl=document.getElementById('aside');if(loading&&!data.length){list.innerHTML='<li class="loading">Загружаем…</li>';if(countEl)countEl.textContent='';if(asideEl){asideEl.innerHTML='';asideEl.dataset.rank=''}return}if(failed&&!data.length){list.innerHTML='<li class="empty">Ошибка. <button class="btn ghost small" type="button" data-retry="1">Повторить</button></li>';if(countEl)countEl.textContent='';if(asideEl){asideEl.innerHTML='';asideEl.dataset.rank=''}return}var all=filtered(),items=all.slice(0,state.limit),wide=mq.matches,cur=null;items.forEach(function(d){if(d.rank===state.sel)cur=d});if(wide&&!cur)cur=items[0]||null;if(cur)state.sel=cur.rank;else if(!wide)state.sel=null;if(countEl)countEl.textContent='Показано '+items.length+' из '+all.length;if(!items.length)list.innerHTML='<li class="empty">Ничего не найдено.</li>';else{var html=items.map(function(d){var on=cur&&cur.rank===d.rank,passed=isPassed(d.rank);return '<li><button class="row'+(d.rank<=3?' top3':'')+(on?' on':'')+'" type="button" data-rank="'+d.rank+'" aria-pressed="'+!!on+'"><span class="rk">#'+d.rank+'</span><span class="thumb">'+thumbInner(d)+'</span><span class="nm"><b>'+esc(d.name)+(passed?'<span class="passed-mark">✓</span>':'')+'</b><small>'+esc(d.creator)+'</small></span><span class="pts"><b>'+pointsLabel(d.points)+'</b><small>очков</small></span></button>'+(!wide&&on?'<div class="detail inline">'+detailHTML(d)+'</div>':'')+'</li>'}).join('');if(all.length>items.length)html+='<li class="more"><button class="btn ghost small" type="button" data-more="1">Показать ещё '+Math.min(50,all.length-items.length)+'</button></li>';list.innerHTML=html}if(asideEl){asideEl.dataset.rank=(wide&&cur)?String(cur.rank):'';asideEl.innerHTML=(wide&&cur)?'<div class="detail">'+detailHTML(cur)+'</div>':''}}
@@ -811,7 +839,7 @@ app.addEventListener('click',async function(e){
   var udel=e.target.closest('[data-upcoming-del]');if(udel&&isOwner()){if(!confirm('Удалить Upcoming Level?'))return;var ur=await sb.from('upcoming_levels').delete().eq('id',udel.dataset.upcomingDel);if(ur.error)showToast(ur.error.message,'err');else{await loadUpcoming();render()}return}
   var idel=e.target.closest('[data-idea-del]');if(idel&&isOwner()){if(!confirm('Удалить идею?'))return;var ir=await sb.from('idea_suggestions').delete().eq('id',idel.dataset.ideaDel);if(ir.error)showToast(ir.error.message,'err');else{await loadIdeas();render()}return}
 
-  var pTab=e.target.closest('[data-ptab]');if(pTab){PROFILE_TAB=pTab.dataset.ptab;HIST_LIMIT=15;app.innerHTML=viewProfile();return}
+  var pTab=e.target.closest('[data-ptab]');if(pTab){PROFILE_TAB=pTab.dataset.ptab;HIST_LIMIT=15;app.innerHTML=viewProfile();return}var ownLevel=e.target.closest('[data-open-level]');if(ownLevel){state.sel=Number(ownLevel.dataset.openLevel);location.hash='#classic';render();return}
   var hFil=e.target.closest('[data-hfilter]');if(hFil){HIST_FILTER=hFil.dataset.hfilter;HIST_LIMIT=15;app.innerHTML=viewProfile();return}
   if(e.target.closest('[data-hmore]')){HIST_LIMIT+=15;app.innerHTML=viewProfile();return}
   var roleSave=e.target.closest('[data-role-save]');if(roleSave){var roleRow=roleSave.closest('[data-role-row]');handleOwnerRoleSave(roleSave.getAttribute('data-role-save'),roleRow);return}
@@ -920,7 +948,13 @@ function render(){
   else app.innerHTML=home();
   window.scrollTo(0,0);
 }
-window.addEventListener('hashchange',function(){editingRank=null;if(!location.hash.startsWith('#apply-'))APPLY_ROLE=null;render()});
+var pageInTimer=null;
+function playPageIn(){if(!app)return;app.classList.remove('page-in');void app.offsetWidth;app.classList.add('page-in');clearTimeout(pageInTimer);pageInTimer=setTimeout(function(){app.classList.remove('page-in')},1000)}
+function transitionRender(){var reduce=false;try{reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){}
+  if(reduce){render();return}
+  if(document.startViewTransition){try{document.startViewTransition(function(){render();playPageIn()});return}catch(e){}}
+  render();playPageIn()}
+window.addEventListener('hashchange',function(){editingRank=null;if(!location.hash.startsWith('#apply-'))APPLY_ROLE=null;transitionRender()});
 
 async function initData(){loading=true;failed=false;try{await loadMyRole();await Promise.all([loadLevels(),loadGildLevels(),loadPasses(),loadNotifications(),loadProposals(),loadMyProposals(),loadTemplates(),loadRecords(),loadApps(),loadUpcoming()]);await loadPlayers();await loadOwnerRoles();await loadIdeas();applyComputedPlayerStats();loading=false}catch(e){console.error('DB init error',e);loading=false;failed=true;showToast('Ошибка загрузки: '+e.message,'err')}render()}
 async function boot(){profile=loadProfileLocal();if(location.hash&&location.hash.indexOf('access_token=')>-1){var ok=await handleOAuthCallback();if(ok){loading=true;render();await initData();return}}await loadMyRole();render();await initData()}
@@ -1092,6 +1126,10 @@ Object.assign(SSL_TRANSLATIONS,{
 'Suggest an Idea для отправки предложений Owner':'Suggest an Idea feature for sending suggestions to the Owner',
 'Выбор страны и отображение флага игрока':'Country selection and player flag display',
 'Счётчик уведомлений и отметка просмотренных уведомлений':'Notification counter and read-notification status',
+'Роль Moderator, мои уровни и анимации':'Moderator role, my levels, and animations',
+'Роль Moderator: управление Classic List и оценка предложенных уровней':'The Moderator role: managing the Classic List and evaluating suggested levels',
+'Вкладка «Мои уровни» в профиле со ссылками на уровни в Classic List':'“My Levels” tab in the profile with links to levels in the Classic List',
+'Плавные анимации переходов между страницами и списками':'Smooth animations when navigating between pages and lists',
 'Новая тема BLACK OLED':'New BLACK OLED theme',
 'Фильтр по сложности в Classic List':'Difficulty filter in the Classic List',
 'Редактирование Upcoming Levels и просмотр входящих идей Owner':'Upcoming Levels editing and incoming ideas for the Owner',
@@ -1443,7 +1481,92 @@ Object.assign(SSL_TRANSLATIONS,{
 "Игроков пока нет.":"No players yet.",
 "Нет активных анкет.":"No active applications.",
 "Пока нет подтверждённых прохождений":"No verified completions yet",
-"Пока нет Upcoming Levels.":"No Upcoming Levels yet."
+"Пока нет Upcoming Levels.":"No Upcoming Levels yet.",
+'Единые правила отправки рекордов для всех листов Super Shitty List.':'Unified record submission rules for all Super Shitty List boards.',
+'Что нужно для отправки':'Submission Requirements',
+'Видео-доказательство':'Video Proof',
+' (YouTube или ссылка, доступная без входа) — обязательно.':' (YouTube or a link that can be viewed without signing in) is required.',
+'На видео должно быть видно: ':'The video must show: ',
+'ID уровня':'Level ID',
+'имя игрока':'player name',
+'прохождение':'completion',
+' (или его финальный процент).':' (or its final percentage).',
+'Указывай ':'Enter the ',
+'процент':'percentage',
+' прохождения — он должен совпадать с тем, что на видео.':' of completion; it must match the video.',
+'Очки и место среди прошедших дают только рекорды на ':'Only records at ',
+'100%':'100%',
+' попадает в историю профиля, но очков не приносит.':' appears in the player profile history but earns no points.',
+'Видео не должно быть ':'The video must not be ',
+'обрезано':'cut',
+' в ключевых моментах.':' during key moments.',
+'Рекорд должен быть ':'The record must be ',
+'твоим':'your own',
+' (не монтаж, не чужое видео, не фейк).':' (no edits, someone else’s video, or fakes).',
+'Сложные случаи (подозрение на хак) передаются ':'Complex cases (suspected hacks) are forwarded to an ',
+' для детальной проверки.':' for detailed review.',
+'Что не принимается':'What Is Not Accepted',
+'Нет видео или видео недоступно.':'No video, or the video is unavailable.',
+'Процент не совпадает с видео.':'The percentage does not match the video.',
+'Не видно ID / имени.':'The level ID or player name is not visible.',
+'Обрезанное или смонтированное видео.':'Cut or edited footage.',
+'Speedhack, hitbox hack, noclip, читы, моды.':'Speedhack, hitbox hack, noclip, cheats, or mods.',
+'Чужой прогресс / заимствование.':'Someone else’s progress or a borrowed completion.',
+'Как проходит проверка':'Review Process',
+'Игрок отправляет рекорд → ':'The player submits a record → ',
+' проверяет: принимает, отклоняет с причиной или передаёт ':' reviews it: accepts it, rejects it with a reason, or forwards it to ',
+' (если есть подозрения). ':' if there are suspicions). ',
+' делает детальный разбор и выносит вердикт (принят / отклонён с причинами). О результате игрок получает ':' performs a detailed investigation and makes a decision (accepted or rejected with reasons). The player receives the result as a ',
+' в колокольчике.':' in the bell menu.',
+'Правила уровней':'Level Submission Rules',
+'← Главная':'← Home',
+'Как предложить уровень в Classic List и что с ним происходит дальше.':'How to submit a level to the Classic List and what happens next.',
+'Обязательные поля: ':'Required fields: ',
+'название':'level name',
+'верификатор':'verifier',
+', ':' and ',
+',':' , ',
+'ID уровня (GD)':'level ID (GD)',
+'Видео верификации':'Verification video',
+' — ссылка на YouTube, доступная без входа. На видео должны быть видны ':' — a YouTube link that can be viewed without signing in. The video must show the ',
+' и ':' and the ',
+'имя верификатора':'verifier’s name',
+'а прохождение идёт ':' and the completion must be shown ',
+'целиком':'in full',
+', от начала до конца.':', from beginning to end.',
+'Видео шоукейса':'Showcase video',
+' — тоже ссылка на YouTube. Оно показывает весь уровень без вырезанных кусков.':' — also a YouTube link. It must show the entire level without cuts.',
+'Баннер (ссылка на картинку) и описание — по желанию.':'A banner (image link) and description are optional.',
+'Одно предложение — один уровень.':'One submission must contain one level only.',
+'Какие уровни подходят':'Eligible Levels',
+'Уровень существует в Geometry Dash и открывается по указанному ID.':'The level must exist in Geometry Dash and open using the provided ID.',
+'Верификация ':'Verification must be ',
+'честная':'legitimate',
+': без читов, ботов и макросов.':': no cheats, bots, or macros.',
+'Уровня ещё нет в листе (проверьте поиск в ':'The level must not already be on the list (check the search in ',
+' ).':').',
+'Автор и верификатор указаны ':'The creator and verifier must be listed ',
+'правильно':'correctly',
+'. Чужой уровень или чужую верификацию выдавать за свои нельзя.':'. You may not claim someone else’s level or verification as your own.',
+'Ограничения':'Restrictions',
+'Количество предложений в день не ограничено.':'There is no daily limit on submissions.',
+'Если уровень отклонили, тот же уровень (по названию или по ID) можно отправить снова только через ':'If a level is rejected, the same level (by name or ID) may only be resubmitted after ',
+'3 дня':'3 days',
+'Нет видео верификации или шоукейса, либо видео недоступно.':'Missing verification or showcase video, or an inaccessible video.',
+'На видео не видно ID уровня или имени верификатора.':'The level ID or verifier’s name is not visible in the video.',
+'Speedhack, hitbox hack, noclip, читы, боты, макросы.':'Speedhack, hitbox hack, noclip, cheats, bots, or macros.',
+'Дубликат уровня, который уже есть в листе или на рассмотрении.':'A duplicate level that is already on the list or under review.',
+'Неверный ID или ложные данные об авторе и верификаторе.':'An incorrect ID or false creator/verifier information.',
+'Как проходит рассмотрение':'Review Process',
+'Вы отправляете предложение → ':'You submit a level → ',
+' оценивает уровень, предлагает место в топе и пишет обоснование (или сразу отклоняет) → ':' evaluates it, suggests a position in the ranking, and provides a justification (or rejects it immediately) → ',
+' утверждает уровень, и он появляется в Classic List на предложенном месте, либо отклоняет с причиной. Очки за уровень выставляет команда после добавления. Результат приходит ':' approves the level, which then appears in the Classic List at the suggested position, or rejects it with a reason. The team assigns points after the level is added. You receive the result as a ',
+'уведомлением':'notification',
+' в колокольчике, а статус всех ваших предложений виден в ':' in the bell menu, and the status of all your submissions is available in your ',
+'профиле':'profile',
+'Предложить уровень':'Submit a Level',
+'Правила рекордов':'Record Rules',
+'Отправить рекорд':'Submit a Record',
 });
 function sslTranslate(){var lang='en';try{lang=localStorage.getItem('ssl_language')||'en'}catch(e){}document.documentElement.lang=lang;var sel=document.getElementById('ssl-language');if(sel)sel.value=lang;var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),node;while(node=walker.nextNode()){if(!node.parentElement||/^(SCRIPT|STYLE|NOSCRIPT)$/.test(node.parentElement.tagName))continue;if(!node.hasOwnProperty('__sslOriginal'))node.__sslOriginal=node.nodeValue;var original=node.__sslOriginal,trim=original.trim(),translated=original;if(lang==='en'){if(SSL_TRANSLATIONS[trim])translated=original.replace(trim,SSL_TRANSLATIONS[trim]);else{var keys=Object.keys(SSL_TRANSLATIONS).sort(function(a,b){return b.length-a.length});keys.forEach(function(k){if(k.length>3&&translated.indexOf(k)!==-1)translated=translated.split(k).join(SSL_TRANSLATIONS[k])})}}if(node.nodeValue!==translated)node.nodeValue=translated}document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(function(el){['placeholder','aria-label','title'].forEach(function(a){var v=el.getAttribute(a);if(v){var key='__ssl_'+a;if(!el.hasAttribute('data-ssl-'+a))el.setAttribute('data-ssl-'+a,v);var original=el.getAttribute('data-ssl-'+a),next=original;if(lang==='en'&&SSL_TRANSLATIONS[original])next=SSL_TRANSLATIONS[original];el.setAttribute(a,next)}})})}
 var sslTranslationObserver=new MutationObserver(function(){if(window.__sslTranslating)return;window.__sslTranslating=true;sslTranslate();window.__sslTranslating=false});
