@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 .role-manager-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
 .role-manager-head h3{margin-bottom:5px!important}.role-manager-head .note{margin:0;max-width:560px}
 #role-search{min-width:min(100%,230px);padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}
@@ -25,10 +25,7 @@
 [data-theme="black-oled"] .card,[data-theme="black-oled"] .panel,[data-theme="black-oled"] .detail,[data-theme="black-oled"] .modal,[data-theme="black-oled"] .admin-box{background:#050505!important;border-color:#242424!important}
 [data-theme="black-oled"] input,[data-theme="black-oled"] textarea,[data-theme="black-oled"] select{background:#090909!important;color:#fff!important;border-color:#333!important}
 @media(prefers-reduced-motion:no-preference){.upcoming-card,.admin-box{animation:sslFade .22s ease-out}@keyframes sslFade{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:none}}}
-</style></head><body>
-<title>Super Shitty List</title><meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Unbounded:wght@600;800&display=swap">
-<style>
+</style><title>Super Shitty List</title><meta name="claude:viewport-fit-sides" content="cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Unbounded:wght@600;800&display=swap"><style>
 :root{--bg:#17120f;--surface:#211a16;--surface-2:#2b221c;--line:#3a2f27;--fg:#f2e9de;--muted:#a8978a;--accent:#ff8a3d;--accent-ink:#1b120b;--focus:#ffb37d;--font-display:"Unbounded",system-ui,sans-serif;--font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;color-scheme:dark}
 :root[data-theme="purple"]{--bg:#15101f;--surface:#20182e;--surface-2:#2d2140;--line:#45345f;--fg:#f2eaff;--muted:#b5a4cb;--accent:#b58aff;--accent-ink:#1a1028;--focus:#d0b6ff;color-scheme:dark}
 :root[data-theme="ocean"]{--bg:#0d1822;--surface:#142534;--surface-2:#1d3447;--line:#2b4a60;--fg:#e8f5ff;--muted:#9bb8ca;--accent:#55c7e8;--accent-ink:#09202a;--focus:#9be7fa;color-scheme:dark}
@@ -395,7 +392,44 @@ button,a{ -webkit-tap-highlight-color:transparent }
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-</style>
+
+/* v1.0.5 visual consistency repair: unify controls with the active theme */
+button, input, select, textarea { font: inherit; }
+button { -webkit-appearance: none; appearance: none; }
+.btn, button.btn, a.btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-height:42px; max-width:100%; padding:10px 16px;
+  border:1px solid var(--accent); border-radius:10px;
+  background:var(--accent); color:var(--accent-ink);
+  font:600 .9rem var(--font-body); line-height:1.25; text-align:center;
+  text-decoration:none; white-space:normal; overflow-wrap:anywhere;
+  cursor:pointer; box-shadow:0 1px 2px rgba(0,0,0,.12);
+  transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease,filter .16s ease;
+}
+.btn:hover, button.btn:hover, a.btn:hover { filter:brightness(1.08); transform:translateY(-1px); }
+.btn:active, button.btn:active, a.btn:active { transform:translateY(0); }
+.btn.ghost { background:var(--surface); color:var(--fg); border-color:var(--line); }
+.btn.ghost:hover { background:var(--surface-2); border-color:var(--accent); filter:none; }
+.btn.small { min-height:36px; padding:7px 11px; font-size:.8rem; border-radius:9px; }
+.btn.danger { background:rgba(239,68,68,.10); color:#ff8585; border-color:rgba(239,68,68,.42); }
+.btn.danger:hover { background:rgba(239,68,68,.18); filter:none; }
+.btn.ok { background:#4ade80; color:#102b19; border-color:#4ade80; }
+.btn.warn { background:#f5c453; color:#352707; border-color:#f5c453; }
+button:disabled, .btn:disabled { opacity:.55; cursor:not-allowed; transform:none; }
+button:focus-visible, a.btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid var(--focus); outline-offset:3px; }
+.tab { display:inline-flex; align-items:center; justify-content:center; min-height:38px; border:1px solid transparent; background:transparent; color:var(--muted); padding:7px 12px; border-radius:9px; font:600 .84rem var(--font-body); cursor:pointer; }
+.tab[aria-pressed="true"] { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+.theme-card { min-width:0; min-height:72px; justify-content:center; background:var(--surface); color:var(--muted); border:1px solid var(--line); }
+.theme-card[aria-pressed="true"] { background:var(--surface-2); color:var(--fg); border-color:var(--accent); }
+.menu-btn,.bell-btn,.drawer-close { display:inline-flex; align-items:center; justify-content:center; min-width:42px; min-height:42px; background:var(--surface); color:var(--fg); border:1px solid var(--line); border-radius:10px; cursor:pointer; }
+.menu-btn:hover,.bell-btn:hover,.drawer-close:hover { border-color:var(--accent); color:var(--accent); }
+.quick-replies button,.theme-options button { min-height:36px; background:var(--surface-2); color:var(--fg); border:1px solid var(--line); border-radius:9px; padding:7px 11px; cursor:pointer; }
+.quick-replies button:hover,.theme-options button:hover { border-color:var(--accent); color:var(--accent); }
+.app-actions,.record-actions,.form-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.app-actions .btn,.record-actions .btn,.form-actions .btn { flex:0 1 auto; }
+@media(max-width:600px) { .app-actions .btn,.record-actions .btn,.form-actions .btn { flex:1 1 120px; } .btn { max-width:100%; } }
+</style></head><body>
+
 <div class="wrap">
   <header class="top">
     <div class="top-left">
@@ -439,12 +473,12 @@ button,a{ -webkit-tap-highlight-color:transparent }
         </div>
       </section>
     </div>
-    <div class="drawer-foot"><label>Language <select id="ssl-language"><option value="ru">Русский</option><option value="en">English</option></select></label><a href="https://discord.gg/ZG5nbvW5" target="_blank" rel="noopener noreferrer">Discord-сервер →</a><span id="drawer-ver"></span></div>
+    <div class="drawer-foot"><label>Language <select id="ssl-language"><option value="en">English</option><option value="ru">Русский</option></select></label><a href="https://discord.gg/ZG5nbvW5" target="_blank" rel="noopener noreferrer">Discord Server →</a><span id="drawer-ver"></span></div>
   </aside>
   <main id="app"></main>
   <footer>
-    <span>Super Shitty List — фанатский проект. Не связан с RobTop Games и Global Demon List.</span>
-    <a class="ds-link" href="https://discord.gg/ZG5nbvW5" target="_blank" rel="noopener">Discord-сервер →</a>
+    <span>Super Shitty List — a fan-made project. Not affiliated with RobTop Games or the Global Demon List.</span>
+    <a class="ds-link" href="https://discord.gg/ZG5nbvW5" target="_blank" rel="noopener">Discord Server →</a>
   </footer>
 </div>
 <div id="toast" class="toast" hidden></div>
@@ -455,7 +489,7 @@ button,a{ -webkit-tap-highlight-color:transparent }
 var OWNER_ID="1230077748240846901";
 var DISCORD_CLIENT_ID="1584657285580587224";
 var DISCORD_REDIRECT_URI=(location.protocol==='https:')?(location.origin+location.pathname.replace(/index\.html$/,'')):'';
-var APP_VERSION="v1.0.4";
+var APP_VERSION="v1.0.5";
 var SUPABASE_URL="https://ynuifvcnywqlpamcnejx.supabase.co";
 var SUPABASE_KEY="sb_publishable__G77YyHx56IJG4QDw9-3lA_Rb0yKCnu";
 var sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -509,7 +543,7 @@ function h3(t){return '<h3 style="font:600 .72rem var(--font-mono);text-transfor
 function publicProfileHTML(discordId){var p=allPlayers.find(function(x){return String(x.discord_id)===String(discordId)});if(!p)return '<section class="page-head"><a class="back" href="#leaderboard">← Рейтинг</a><h1>Профиль игрока</h1></section><div class="empty">Игрок не найден.</div>';var passes=passesOf(discordId);var name=p.global_name||p.username||('Player '+p.player_id);var av=p.avatar?'<img src="'+esc(p.avatar)+'" alt="">':'';var role=null;for(var i=0;i<allRoleAssignments.length;i++)if(String(allRoleAssignments[i].discord_id)===String(discordId))role=allRoleAssignments[i].role;if(String(discordId)===OWNER_ID)role='owner';var items=passes.length?passes.map(function(x){var lvl=levelOf(x.rank);return '<li class="ver"><span>#'+x.rank+' '+esc(lvl?lvl.name:'—')+'</span><span>'+pointsLabel(lvl?lvl.points:0)+' очк.</span></li>'}).join(''):'<li><span>Пока нет подтверждённых прохождений</span><span>—</span></li>';return '<section class="page-head"><a class="back" href="#leaderboard">← Рейтинг</a><h1>Профиль игрока</h1></section><div class="profile-card"><div class="profile-head">'+av+'<div><div class="ph-name">'+esc(name)+(role?roleBadge(role):'')+'</div><div class="ph-id">Player ID: '+esc(p.player_id)+'</div></div></div>'+statsHTML(discordId)+h3('Пройденные уровни')+'<ol class="vics">'+items+'</ol></div>'}
 async function loadApps(){if(!isOwner()){allApps=[];return}try{var res=await sb.from('role_applications').select('*').eq('status','pending').order('created_at',{ascending:false});allApps=res.data||[]}catch(e){allApps=[]}}
 async function loadOwnerRoles(){if(!isOwner()){allRoleAssignments=[];return}try{var r=checkErr(await sb.from('player_roles').select('discord_id,role'),'load player roles');allRoleAssignments=r.data||[]}catch(e){allRoleAssignments=[];console.error('[SSL] Не удалось загрузить роли игроков:',e)}}
-async function loadProposals(){proposalLoadError='';if(!profile){allProposals=[];return}try{var res;if(isOwner()){res=await sb.from('level_proposals').select('*').in('status',['pending_ra','pending_owner']).order('created_at',{ascending:false})}else if(myRole==='rate_advisor'){res=await sb.from('level_proposals').select('*').eq('status','pending_ra').order('created_at',{ascending:false})}else{allProposals=[];return}if(res.error)throw res.error;allProposals=res.data||[]}catch(e){allProposals=[];proposalLoadError=e&&e.message?e.message:String(e);console.error('[SSL] Не удалось загрузить предложения уровней:',e)}}
+async function loadProposals(){proposalLoadError='';if(!profile){allProposals=[];return}try{var res;if(isOwner()){res=await sb.from('level_proposals').select('*').in('status',['pending_ra','pending_owner']).order('created_at',{ascending:false})}else if(myRole==='rate_advisor'||myRole==='moderator'){res=await sb.from('level_proposals').select('*').eq('status','pending_ra').order('created_at',{ascending:false})}else{allProposals=[];return}if(res.error)throw res.error;allProposals=res.data||[]}catch(e){allProposals=[];proposalLoadError=e&&e.message?e.message:String(e);console.error('[SSL] Не удалось загрузить предложения уровней:',e)}}
 async function loadMyProposals(){if(!profile){myProposals=[];myOwnedLevels=[];return}try{var r=await sb.from('level_proposals').select('*').eq('discord_id',profile.id).order('created_at',{ascending:false});myProposals=r.data||[];myOwnedLevels=myProposals.filter(function(p){return p.status==='approved'})}catch(e){myProposals=[];myOwnedLevels=[]}}
 async function loadNotifications(){if(!profile){allNotifications=[];return}try{var res=await sb.from('notifications').select('*').eq('discord_id',profile.id).order('created_at',{ascending:false}).limit(50);allNotifications=res.data||[]}catch(e){allNotifications=[]}}
 async function loadTemplates(){try{var r1=await sb.from('rejection_templates').select('text').eq('role','checker');templatesChecker=(r1.data||[]).map(function(x){return x.text});var r2=await sb.from('rejection_templates').select('text').eq('role','exposer');templatesExposer=(r2.data||[]).map(function(x){return x.text})}catch(e){}}
@@ -526,9 +560,9 @@ window.sslThumbFallback=function(img){try{var next=JSON.parse(img.getAttribute('
 function pointsLabel(p){return (p===''||p==null||isNaN(p))?'—':(Math.round(p*100)/100).toString()}
 function isPassed(r){return !!(profile&&profile.passed&&profile.passed.indexOf(r)>-1)}
 function passersHtmlFor(d){var ps=passersOf(d.rank),html=ps.map(function(p){var pc=p.percent!=null?(' · '+p.percent+'%'):'';var pl=allPlayers.find(function(x){return String(x.discord_id)===String(p.discord_id)}),flag=pl&&pl.country_code?countryFlag(pl.country_code)+' ':'',nick='<a href="#player-'+esc(p.discord_id)+'">'+flag+esc(p.username||('Player '+playerIdOf(p)))+'</a>',vid=p.video_url&&/^https?:\/\//i.test(p.video_url)?'<a class="btn ghost small" target="_blank" rel="noopener" href="'+esc(p.video_url)+'">Видео</a>':'';return '<li><span>'+nick+'</span><span>Player '+esc(playerIdOf(p))+pc+' '+vid+'</span></li>'}).join('');if(d.verifier&&d.verifier!=='—')html='<li class="ver"><span>'+esc(d.verifier)+' · верификация</span><span>—</span></li>'+html;return html||'<li><span>Пока никто не прошёл</span><span>—</span></li>'}
-function roleBadge(role){if(!role)return '';var map={owner:'Owner',checker:'Checker',exposer:'Exposer',rate_advisor:'Rate Advisor'};return '<span class="role-badge '+role+'">'+esc(map[role]||role)+'</span>'}
+function roleBadge(role){if(!role)return '';var map={owner:'Owner',checker:'Checker',exposer:'Exposer',rate_advisor:'Rate Advisor',moderator:'Moderator'};return '<span class="role-badge '+role+'">'+esc(map[role]||role)+'</span>'}
 function detailHTML(d){var videoBlock=d.yt?'<div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(d.yt)+'?rel=0" title="Verification video" allowfullscreen loading="lazy"></iframe></div>':'';var desc=d.desc?'<p class="d-by" style="margin-top:6px">'+esc(d.desc)+'</p>':'';var passed=isPassed(d.rank);var recordBtn=profile?'<a class="btn ghost small'+(passed?' pass-on':'')+'" href="#submit-record" data-pick-rank="'+d.rank+'">'+(passed?'Отправить рекорд ✓':'Отправить рекорд')+'</a>':'<a class="btn ghost small" href="#login">Войти, чтобы отправить рекорд</a>';return videoBlock+'<div><h2 class="d-name">'+esc(d.name)+'</h2><p class="d-by">Автор: <b>'+esc(d.creator)+'</b></p>'+desc+'</div>'+'<dl class="stats"><div><dt>Место</dt><dd>#'+d.rank+'</dd></div><div><dt>Очки</dt><dd>'+pointsLabel(d.points)+'</dd></div><div><dt>Прошли</dt><dd data-victors>'+totalVictors(d)+'</dd></div><div><dt>Верифер</dt><dd style="font-size:.95rem">'+esc(d.verifier)+'</dd></div></dl>'+'<div class="meta"><span class="chip">'+esc(d.diff)+'</span><span class="idv">ID '+esc(d.id)+'</span><button class="btn ghost small copy" type="button" data-id="'+esc(d.id)+'">Копировать ID</button></div>'+'<div class="meta">'+recordBtn+'</div><h3>Прошли уровень</h3><ol class="vics" data-vics>'+passersHtmlFor(d)+'</ol>'}
-function renderAuthBox(){authBox.innerHTML=profile?'<a href="#profile" title="Профиль">'+(profile.avatar?'<img src="'+esc(profile.avatar)+'" alt="">':'')+'<span>'+esc(profile.globalName||profile.username)+'</span>'+(isOwner()?roleBadge('owner'):(myRole?roleBadge(myRole):''))+'</a>':'<a href="#login">Войти</a>';navAdmin.style.display=isOwner()?'':'none';navCP.style.display=(isOwner()||myRole)?'':'none';navRules.style.display=profile?'':'none';bellBtn.style.display=profile?'':'none'}
+function renderAuthBox(){authBox.innerHTML=profile?'<a href="#profile" title="Профиль">'+(profile.avatar?'<img src="'+esc(profile.avatar)+'" alt="">':'')+'<span>'+esc(profile.globalName||profile.username)+'</span>'+(isOwner()?roleBadge('owner'):(myRole?roleBadge(myRole):''))+'</a>':'<a href="#login">Войти</a>';navAdmin.style.display=canManageClassic()?'':'none';navCP.style.display=(isOwner()||myRole)?'':'none';navRules.style.display=profile?'':'none';bellBtn.style.display=profile?'':'none'}
 function renderBell(){if(!profile){bellBtn.style.display='none';return}bellBtn.style.display='';var unread=allNotifications.filter(function(n){return !n.is_read}).length;if(unread>0){bellCount.textContent=unread;bellCount.hidden=false}else bellCount.hidden=true;if(!allNotifications.length){bellList.innerHTML='<div class="bell-empty">Пока нет уведомлений</div>';return}bellList.innerHTML=allNotifications.map(function(n){return '<div class="bell-item'+(n.is_read?'':' unread')+'" data-notif-id="'+n.id+'">'+(n.link?'<a href="'+esc(n.link)+'" style="text-decoration:none;color:inherit;display:block">':'<div>')+'<b>'+esc(n.title)+'</b>'+(n.body?'<small>'+esc(n.body)+'</small>':'')+'<span class="bi-date">'+esc(new Date(n.created_at).toLocaleString('ru-RU'))+'</span>'+(n.link?'</a>':'</div>')+'</div>'}).join('')}
 function classicChipsHTML(){return '<span class="chip">'+data.length+' уровней</span>'+(profile?'<span class="chip">Player ID: <b>'+profile.playerId+'</b></span><span class="chip">Очки: <b>'+profile.points+'</b></span>':'<span class="chip">Войдите, чтобы зачесть очки</span>')}
 
@@ -597,9 +631,9 @@ var ROLE_NAMES={checker:'Checker',exposer:'Exposer',rate_advisor:'Rate Advisor',
 
 function viewApply(){if(!profile)return '<section class="page-head"><a class="back" href="#home">← Главная</a><h1>Набор в команду SSL</h1><div class="login-box"><p class="note">Войдите.</p><a class="btn" href="#login">Войти</a></div></section>';if(APPLY_ROLE){var qs=APPLY_QUESTIONS[APPLY_ROLE]||[];var inputs=qs.map(function(q,i){return '<div class="field full"><label>'+esc(q)+'</label><textarea name="q'+i+'" rows="2" required></textarea></div>'}).join('');return '<section class="page-head"><a class="back" href="#apply">← Назад</a><h1>Анкета: '+esc(ROLE_NAMES[APPLY_ROLE])+'</h1></section>'+'<div class="admin-box"><form id="apply-form"><input type="hidden" name="role" value="'+esc(APPLY_ROLE)+'"><div class="form-grid">'+inputs+'</div><div class="form-actions"><button class="btn" id="apply-submit" type="submit">Отправить</button><span class="form-msg" id="apply-msg"></span></div></form></div>'}var roles=[['checker','Checker','Проверка рекордов'],['exposer','Exposer','Детальная проверка / вердикт'],['rate_advisor','Rate Advisor','Оценка новых уровней']];var cards=roles.map(function(r){return '<a class="card live" href="#apply-'+r[0]+'"><span class="tag">Набор</span><h3>'+esc(r[1])+'</h3><p>'+esc(r[2])+'</p><div class="foot"><span>анкета</span><span>Подать →</span></div></a>'}).join('');return '<section class="page-head"><a class="back" href="#home">← Главная</a><h1>Набор в команду SSL</h1><p class="lead" style="margin:0">Выбери роль. Рассматривает Owner.</p></section><div class="cards">'+cards+'</div>'}
 
-function canPropose(){if(!profile)return {ok:false,reason:'Войдите через Discord'};var today=new Date();today.setHours(0,0,0,0);var todayCount=0;for(var i=0;i<myProposals.length;i++){var d=new Date(myProposals[i].created_at);if(d>=today)todayCount++}if(todayCount>=5)return {ok:false,reason:'Лимит 5 предложений в день'};return {ok:true}}
+function canPropose(){return profile?{ok:true}:{ok:false,reason:'Войдите через Discord'}}
 function checkCooldown(name,gdId){for(var i=0;i<myProposals.length;i++){var p=myProposals[i];if(p.status!=='rejected')continue;if(!p.rejected_at)continue;var same=(gdId&&p.gd_id===gdId)||(p.name.toLowerCase()===name.toLowerCase());if(!same)continue;var rej=new Date(p.rejected_at);var diffDays=(Date.now()-rej.getTime())/(1000*60*60*24);if(diffDays<3)return {blocked:true,daysLeft:Math.ceil(3-diffDays)}}return {blocked:false}}
-function viewProposeLevel(){if(!profile)return '<section class="page-head"><a class="back" href="#home">← Главная</a><h1>Предложить уровень</h1><div class="login-box"><p class="note">Войдите.</p><a class="btn" href="#login">Войти</a></div></section>';var canC=canPropose();if(!canC.ok)return '<section class="page-head"><a class="back" href="#home">← Главная</a><h1>Предложить уровень</h1><div class="admin-box"><p class="note">'+esc(canC.reason)+'</p></div></section>';return '<section class="page-head"><a class="back" href="#home">← Главная</a><h1>Предложить уровень</h1><p class="lead" style="margin:0">Видео верификации и шоукейса обязательны. Лимит: 5 уровней в день. Перед отправкой прочитайте <a href="#rules-levels" style="color:var(--accent)">правила</a>.</p></section>'+'<div class="admin-box"><form id="prop-form"><div class="form-grid">'+'<div class="field"><label>Название *</label><input name="name" type="text" required></div><div class="field"><label>Автор / креатор</label><input name="creator" type="text"></div><div class="field"><label>Верификатор *</label><input name="verifier" type="text" required></div><div class="field"><label>Сложность</label><select name="diff">'+['Easy Demon','Medium Demon','Hard Demon','Insane Demon','Extreme Demon','Другая'].map(function(d){return '<option>'+d+'</option>'}).join('')+'</select></div><div class="field"><label>ID уровня (GD) *</label><input name="gd_id" type="text" required></div><div class="field"><label>Видео верификации *</label><input name="yt_verify" type="text" required placeholder="https://youtu.be/..."></div><div class="field"><label>Видео шоукейса *</label><input name="yt_showcase" type="text" required placeholder="https://youtu.be/..."></div><div class="field full"><label>Баннер (URL, опц.)</label><input name="banner" type="text"></div><div class="field full"><label>Описание</label><textarea name="description" rows="2"></textarea></div><div class="field full"><label style="display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:.9rem;font-family:var(--font-body)"><input type="checkbox" name="agree" id="prop-agree" required style="width:auto;margin-top:3px"><span>Я прочитал(а) <a href="#rules-levels" style="color:var(--accent)">правила предложения уровней</a> и согласен(на) с ними</span></label></div>'+'</div><div class="form-actions"><button class="btn" id="prop-submit" type="submit">Отправить</button><span class="form-msg" id="prop-msg"></span></div></form></div>'}
+function viewProposeLevel(){if(!profile)return '<section class="page-head"><a class="back" href="#home">← Главная</a><h1>Предложить уровень</h1><div class="login-box"><p class="note">Войдите.</p><a class="btn" href="#login">Войти</a></div></section>';return '<section class="page-head"><a class="back" href="#home">← Главная</a><h1>Предложить уровень</h1><p class="lead" style="margin:0">Видео верификации и шоукейса обязательны. Количество предложений не ограничено. Перед отправкой прочитайте <a href="#rules-levels" style="color:var(--accent)">правила</a>.</p></section>'+'<div class="admin-box"><form id="prop-form"><div class="form-grid">'+'<div class="field"><label>Название *</label><input name="name" type="text" required></div><div class="field"><label>Автор / креатор</label><input name="creator" type="text"></div><div class="field"><label>Верификатор *</label><input name="verifier" type="text" required></div><div class="field"><label>Сложность</label><select name="diff">'+['Easy Demon','Medium Demon','Hard Demon','Insane Demon','Extreme Demon','Другая'].map(function(d){return '<option>'+d+'</option>'}).join('')+'</select></div><div class="field"><label>ID уровня (GD) *</label><input name="gd_id" type="text" required></div><div class="field"><label>Видео верификации *</label><input name="yt_verify" type="text" required placeholder="https://youtu.be/..."></div><div class="field"><label>Видео шоукейса *</label><input name="yt_showcase" type="text" required placeholder="https://youtu.be/..."></div><div class="field full"><label>Баннер (URL, опц.)</label><input name="banner" type="text"></div><div class="field full"><label>Описание</label><textarea name="description" rows="2"></textarea></div><div class="field full"><label style="display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:.9rem;font-family:var(--font-body)"><input type="checkbox" name="agree" id="prop-agree" required style="width:auto;margin-top:3px"><span>Я прочитал(а) <a href="#rules-levels" style="color:var(--accent)">правила предложения уровней</a> и согласен(на) с ними</span></label></div>'+'</div><div class="form-actions"><button class="btn" id="prop-submit" type="submit">Отправить</button><span class="form-msg" id="prop-msg"></span></div></form></div>'}
 
 function viewRules(){return '<section class="page-head"><a class="back" href="#home">← Главная</a><h1>Правила рекордов</h1><p class="lead" style="margin:0">Единые правила отправки рекордов для всех листов Super Shitty List.</p></section>'+'<div class="admin-box"><h2 class="sec" style="margin-top:0">Что нужно для отправки</h2><ol class="rules-list"><li><b>Видео-доказательство</b> (YouTube или ссылка, доступная без входа) — обязательно.</li><li>На видео должно быть видно: <b>ID уровня</b>, <b>имя игрока</b>, <b>прохождение</b> (или его финальный процент).</li><li>Указывай <b>процент</b> прохождения — он должен совпадать с тем, что на видео.</li><li>Очки и место среди прошедших дают только рекорды на <b>100%</b>. Прогресс меньше 100% попадает в историю профиля, но очков не приносит.</li><li>Видео не должно быть <b>обрезано</b> в ключевых моментах.</li><li>Рекорд должен быть <b>твоим</b> (не монтаж, не чужое видео, не фейк).</li><li>Сложные случаи (подозрение на хак) передаются <b>Exposer\'у</b> для детальной проверки.</li></ol><h2 class="sec">Что не принимается</h2><ul class="rules-list"><li>Нет видео или видео недоступно.</li><li>Процент не совпадает с видео.</li><li>Не видно ID / имени.</li><li>Обрезанное или смонтированное видео.</li><li>Speedhack, hitbox hack, noclip, читы, моды.</li><li>Чужой прогресс / заимствование.</li></ul><h2 class="sec">Как проходит проверка</h2><p class="note">Игрок отправляет рекорд → <b>Checker</b> проверяет: принимает, отклоняет с причиной или передаёт <b>Exposer\'у</b> (если есть подозрения). Exposer делает детальный разбор и выносит вердикт (принят / отклонён с причинами). О результате игрок получает <b>уведомление</b> в колокольчике.</p><div class="form-actions"><a class="btn" href="#submit-record">Отправить рекорд</a><a class="btn ghost" href="#rules-levels">Правила уровней</a></div></div>'}
 
@@ -616,7 +650,7 @@ function viewLevelRules(){return '<section class="page-head"><a class="back" hre
 '<li>Уровня ещё нет в листе (проверьте поиск в <a href="#classic" style="color:var(--accent)">Classic List</a>).</li>'+
 '<li>Автор и верификатор указаны <b>правильно</b>. Чужой уровень или чужую верификацию выдавать за свои нельзя.</li></ul>'+
 '<h2 class="sec">Ограничения</h2><ul class="rules-list">'+
-'<li>Не больше <b>5 предложений в день</b>.</li>'+
+'<li>Количество предложений в день не ограничено.</li>'+
 '<li>Если уровень отклонили, тот же уровень (по названию или по ID) можно отправить снова только через <b>3 дня</b>.</li></ul>'+
 '<h2 class="sec">Что не принимается</h2><ul class="rules-list">'+
 '<li>Нет видео верификации или шоукейса, либо видео недоступно.</li>'+
@@ -652,7 +686,7 @@ function viewControlPanel(){
   if(roleKey==='owner'){if(!allApps.length)appsHtml='<div class="cp-section"><h3>Анкеты на рассмотрении</h3><div class="empty">Нет активных анкет.</div></div>';else appsHtml='<div class="cp-section"><h3>Анкеты ('+allApps.length+')</h3>'+allApps.map(function(a){var qs=APPLY_QUESTIONS[a.role]||[],ans=a.answers||{};var answersHtml=qs.map(function(q,i){return '<li><b>'+esc(q)+'</b><span>'+esc(ans[i]||ans[String(i)]||'—')+'</span></li>'}).join('');return '<div class="app-item" data-app-id="'+a.id+'"><div class="app-role">'+esc(ROLE_NAMES[a.role])+'</div><h4>'+esc(a.username||'—')+'</h4><ol class="app-answers">'+answersHtml+'</ol><div class="app-actions"><button class="btn ok small" data-approve="'+a.id+'">Одобрить</button><button class="btn danger small" data-reject="'+a.id+'">Отклонить</button></div></div>'}).join('')+'</div>'}
   var roleManageHtml='';
   if(roleKey==='owner'){
-    var roleRows=allPlayers.slice().sort(function(a,b){return String(a.global_name||a.username||'').localeCompare(String(b.global_name||b.username||''))}).map(function(p){var assigned=allRoleAssignments.find(function(x){return String(x.discord_id)===String(p.discord_id)}),cur=assigned?assigned.role:'';return '<div class=\"role-manage-row\" data-role-row=\"'+esc(p.discord_id)+'\"><div class=\"role-player\"><b>'+esc(p.global_name||p.username||('Player '+p.player_id))+'</b><small>Player ID: '+esc(p.player_id)+' · Discord: '+esc(p.discord_id)+'</small></div><select aria-label=\"Роль игрока\" data-role-select><option value=\"\"'+(!cur?' selected':'')+'>Без роли</option><option value=\"checker\"'+(cur==='checker'?' selected':'')+'>Checker</option><option value=\"exposer\"'+(cur==='exposer'?' selected':'')+'>Exposer</option><option value=\"rate_advisor\"'+(cur==='rate_advisor'?' selected':'')+'>Rate Advisor</option></select><button class=\"btn ghost small\" type=\"button\" data-role-save=\"'+esc(p.discord_id)+'\">Сохранить</button></div>'}).join('');
+    var roleRows=allPlayers.slice().sort(function(a,b){return String(a.global_name||a.username||'').localeCompare(String(b.global_name||b.username||''))}).map(function(p){var assigned=allRoleAssignments.find(function(x){return String(x.discord_id)===String(p.discord_id)}),cur=assigned?assigned.role:'';return '<div class=\"role-manage-row\" data-role-row=\"'+esc(p.discord_id)+'\"><div class=\"role-player\"><b>'+esc(p.global_name||p.username||('Player '+p.player_id))+'</b><small>Player ID: '+esc(p.player_id)+' · Discord: '+esc(p.discord_id)+'</small></div><select aria-label=\"Роль игрока\" data-role-select><option value=\"\"'+(!cur?' selected':'')+'>Без роли</option><option value=\"checker\"'+(cur==='checker'?' selected':'')+'>Checker</option><option value=\"exposer\"'+(cur==='exposer'?' selected':'')+'>Exposer</option><option value=\"rate_advisor\"'+(cur==='rate_advisor'?' selected':'')+'>Rate Advisor</option><option value=\"moderator\"'+(cur==='moderator'?' selected':'')+'>Moderator</option></select><button class=\"btn ghost small\" type=\"button\" data-role-save=\"'+esc(p.discord_id)+'\">Сохранить</button></div>'}).join('');
     roleManageHtml='<section class=\"cp-section role-manager\"><div class=\"role-manager-head\"><div><h3>Управление ролями</h3><p class=\"note\">Назначайте и снимайте роли команды вручную. Owner закреплён отдельно и не меняется здесь.</p></div><input id=\"role-search\" type=\"search\" placeholder=\"Найти игрока…\"></div><div id=\"role-manager-list\">'+(roleRows||'<div class=\"empty\">Игроков пока нет.</div>')+'</div></section>';
   }
   var propHtml='';
@@ -660,7 +694,7 @@ function viewControlPanel(){
   var recHtml='';
   if(roleKey==='checker'||roleKey==='owner'){if(!checkerQueue.length)recHtml+='<div class="cp-section"><h3>Рекорды на проверке</h3><div class="empty">Очередь пуста.</div></div>';else recHtml+='<div class="cp-section"><h3>Рекорды на проверке ('+checkerQueue.length+')</h3>'+checkerQueue.map(function(r){return recordItemHtml(r,'checker')}).join('')+'</div>'}
   if(roleKey==='exposer'||roleKey==='owner'){if(!exposerQueue.length)recHtml+='<div class="cp-section"><h3>Спорные рекорды (от Checker\'ов)</h3><div class="empty">Очередь пуста.</div></div>';else recHtml+='<div class="cp-section"><h3>Спорные рекорды ('+exposerQueue.length+')</h3>'+exposerQueue.map(function(r){return recordItemHtml(r,'exposer')}).join('')+'</div>'}
-  var statCards='<div class="cp-stats"><div class="cp-stat"><span>Предложения</span><b>'+((roleKey==='owner'||roleKey==='rate_advisor')?allProposals.length:'—')+'</b><small>в очереди</small></div><div class="cp-stat"><span>Рекорды Checker</span><b>'+((roleKey==='owner'||roleKey==='checker')?checkerQueue.length:'—')+'</b><small>ожидают проверки</small></div><div class="cp-stat"><span>Рекорды Exposer</span><b>'+((roleKey==='owner'||roleKey==='exposer')?exposerQueue.length:'—')+'</b><small>спорные случаи</small></div><div class="cp-stat"><span>Анкеты</span><b>'+(roleKey==='owner'?allApps.length:'—')+'</b><small>на рассмотрении</small></div></div>';
+  var statCards='<div class="cp-stats"><div class="cp-stat"><span>Предложения</span><b>'+((roleKey==='owner'||roleKey==='rate_advisor'||roleKey==='moderator')?allProposals.length:'—')+'</b><small>в очереди</small></div><div class="cp-stat"><span>Рекорды Checker</span><b>'+((roleKey==='owner'||roleKey==='checker')?checkerQueue.length:'—')+'</b><small>ожидают проверки</small></div><div class="cp-stat"><span>Рекорды Exposer</span><b>'+((roleKey==='owner'||roleKey==='exposer')?exposerQueue.length:'—')+'</b><small>спорные случаи</small></div><div class="cp-stat"><span>Анкеты</span><b>'+(roleKey==='owner'?allApps.length:'—')+'</b><small>на рассмотрении</small></div></div>';
   return '<div class="cp-dashboard"><section class="cp-hero"><div><div class="eyebrow">SSL MANAGEMENT</div><h1>Панель управления</h1><p>Рабочее пространство модерации Super Shitty List.</p></div><span class="cp-live"><i></i> Доступ подтверждён</span></section>'+statCards+roleInfo+'<div class="cp-workspace">'+appsHtml+roleManageHtml+propHtml+recHtml+'</div></div>';
 }
 async function viewTeam(){
@@ -668,7 +702,7 @@ async function viewTeam(){
   try{
     var rolesRes=await sb.from('player_roles').select('discord_id,role');
     if(rolesRes.error)throw rolesRes.error;
-    var roleRows=(rolesRes.data||[]).filter(function(x){return ['owner','checker','exposer','rate_advisor'].indexOf(x.role)>=0});
+    var roleRows=(rolesRes.data||[]).filter(function(x){return ['owner','checker','exposer','rate_advisor','moderator'].indexOf(x.role)>=0});
     if(String(OWNER_ID||'').trim())roleRows.unshift({discord_id:OWNER_ID,role:'owner'});
     var ids=Array.from(new Set(roleRows.map(function(x){return String(x.discord_id)})));
     var people=[];
@@ -706,7 +740,7 @@ async function handleOwnerRoleSave(discordId,row){if(!isOwner()){showToast('То
 async function handleApprove(appId){try{var appRes=checkErr(await sb.from('role_applications').select('*').eq('id',appId).maybeSingle(),'select app');if(!appRes.data)throw new Error('Анкета не найдена');var a=appRes.data;checkErr(await sb.from('player_roles').upsert({discord_id:a.discord_id,role:a.role,granted_by:OWNER_ID},{onConflict:'discord_id'}),'upsert role');checkErr(await sb.from('role_applications').update({status:'approved',reviewed_at:new Date().toISOString(),reviewed_by:OWNER_ID}).eq('id',appId),'update app');await sendNotification(a.discord_id,'role_approved','Вас приняли на роль '+ROLE_NAMES[a.role],'Откройте панель управления.','#control-panel');showToast('Роль выдана','ok');await loadApps();render()}catch(err){showToast('Ошибка: '+(err.message||err),'err')}}
 async function handleReject(appId){var reason=prompt('Причина отказа:');if(reason===null)return;try{var appRes=checkErr(await sb.from('role_applications').select('*').eq('id',appId).maybeSingle(),'select app');if(!appRes.data)throw new Error('Не найдена');var a=appRes.data;checkErr(await sb.from('role_applications').update({status:'rejected',reject_reason:reason||'',reviewed_at:new Date().toISOString(),reviewed_by:OWNER_ID}).eq('id',appId),'update app');await sendNotification(a.discord_id,'role_rejected','Анкета на роль '+ROLE_NAMES[a.role]+' отклонена',reason||'—','#apply');showToast('Отклонено','ok');await loadApps();render()}catch(err){showToast('Ошибка: '+(err.message||err),'err')}}
 
-async function handlePropose(form){var fd=new FormData(form),name=String(fd.get('name')||'').trim(),gdId=String(fd.get('gd_id')||'').trim(),ytV=extractYT(fd.get('yt_verify')||''),ytS=extractYT(fd.get('yt_showcase')||'');if(!name){showToast('Введите название','err');return}if(!fd.get('agree')){showToast('Подтвердите, что прочитали правила','err');return}if(!ytV){showToast('Нужно видео верификации','err');return}if(!ytS){showToast('Нужно видео шоукейса','err');return}var canC=canPropose();if(!canC.ok){showToast(canC.reason,'err');return}var cd=checkCooldown(name,gdId);if(cd.blocked){showToast('Уровень отклонён. Повторно через '+cd.daysLeft+' дн.','err');return}var btn=document.getElementById('prop-submit');if(btn){btn.disabled=true;btn.textContent='Отправка…'}try{var ins=await sb.from('level_proposals').insert({discord_id:profile.id,username:profile.globalName||profile.username||'',avatar:profile.avatar||'',name:name,creator:String(fd.get('creator')||'').trim(),verifier:String(fd.get('verifier')||'').trim(),diff:String(fd.get('diff')||'Extreme Demon'),gd_id:gdId,yt_verify:ytV,yt_showcase:ytS,banner:String(fd.get('banner')||'').trim(),description:String(fd.get('description')||'').trim(),status:'pending_ra'}).select().single();if(ins.error)throw ins.error;await notifyRole('rate_advisor','new_proposal','Новое предложение уровня: '+name,(profile.globalName||profile.username||'—')+' предлагает уровень','#control-panel');showToast('Предложение отправлено!','ok');await loadMyProposals();location.hash='#profile'}catch(err){console.error('propose err',err);showToast('Ошибка: '+(err.message||err),'err')}finally{var b2=document.getElementById('prop-submit');if(b2){b2.disabled=false;b2.textContent='Отправить'}}}
+async function handlePropose(form){var fd=new FormData(form),name=String(fd.get('name')||'').trim(),gdId=String(fd.get('gd_id')||'').trim(),ytV=extractYT(fd.get('yt_verify')||''),ytS=extractYT(fd.get('yt_showcase')||'');if(!name){showToast('Введите название','err');return}if(!fd.get('agree')){showToast('Подтвердите, что прочитали правила','err');return}if(!ytV){showToast('Нужно видео верификации','err');return}if(!ytS){showToast('Нужно видео шоукейса','err');return}if(!canPropose().ok){showToast('Войдите через Discord','err');return}var cd=checkCooldown(name,gdId);if(cd.blocked){showToast('Уровень отклонён. Повторно через '+cd.daysLeft+' дн.','err');return}var btn=document.getElementById('prop-submit');if(btn){btn.disabled=true;btn.textContent='Отправка…'}try{var ins=await sb.from('level_proposals').insert({discord_id:profile.id,username:profile.globalName||profile.username||'',avatar:profile.avatar||'',name:name,creator:String(fd.get('creator')||'').trim(),verifier:String(fd.get('verifier')||'').trim(),diff:String(fd.get('diff')||'Extreme Demon'),gd_id:gdId,yt_verify:ytV,yt_showcase:ytS,banner:String(fd.get('banner')||'').trim(),description:String(fd.get('description')||'').trim(),status:'pending_ra'}).select().single();if(ins.error)throw ins.error;await notifyRole('rate_advisor','new_proposal','Новое предложение уровня: '+name,(profile.globalName||profile.username||'—')+' предлагает уровень','#control-panel');showToast('Предложение отправлено!','ok');await loadMyProposals();location.hash='#profile'}catch(err){console.error('propose err',err);showToast('Ошибка: '+(err.message||err),'err')}finally{var b2=document.getElementById('prop-submit');if(b2){b2.disabled=false;b2.textContent='Отправить'}}}
 async function handleRAEvaluate(propId){if(!profile||(!isOwner()&&myRole!=='rate_advisor'&&myRole!=='moderator')){showToast('Недостаточно прав','err');return}var rank=prompt('Предложенное место в топе (число):');if(rank===null)return;rank=Number(rank);if(!Number.isInteger(rank)||rank<=0){showToast('Укажите целое место больше нуля','err');return}var reason=prompt('Обоснование:')||'';try{var pRes=checkErr(await sb.from('level_proposals').select('*').eq('id',propId).maybeSingle(),'загрузка предложения'),p=pRes.data;if(!p||p.status!=='pending_ra')throw new Error('Предложение уже обработано или не найдено');checkErr(await sb.from('level_proposals').update({status:'pending_owner',ra_suggested_rank:rank,ra_reason:reason,reviewed_by_ra:profile.id}).eq('id',propId),'сохранение оценки');await sendNotification(OWNER_ID,'ra_evaluated','Оценка от Rate Advisor: '+p.name,'Предложено место: #'+rank,'#control-panel');showToast('Оценка отправлена Owner’у','ok');await loadProposals();render()}catch(err){showToast('Ошибка: '+(err.message||err),'err')}}
 async function handleRAReject(propId){if(!profile||(!isOwner()&&myRole!=='rate_advisor'&&myRole!=='moderator')){showToast('Недостаточно прав','err');return}var reason=prompt('Причина отклонения:');if(reason===null)return;try{var pRes=checkErr(await sb.from('level_proposals').select('*').eq('id',propId).maybeSingle(),'загрузка предложения'),p=pRes.data;if(!p||p.status!=='pending_ra')throw new Error('Предложение уже обработано или не найдено');checkErr(await sb.from('level_proposals').update({status:'rejected',reject_reason:reason,rejected_at:new Date().toISOString(),reviewed_by_ra:profile.id}).eq('id',propId),'отклонение предложения');await sendNotification(p.discord_id,'proposal_rejected','Предложение уровня отклонено: '+p.name,reason||'—','#profile');showToast('Отклонено','ok');await loadProposals();render()}catch(err){showToast('Ошибка: '+(err.message||err),'err')}}
 async function handleOwnerApprove(propId){if(!isOwner()){showToast('Только Owner может выполнить это действие','err');return}try{var pRes=checkErr(await sb.from('level_proposals').select('*').eq('id',propId).maybeSingle(),'загрузка предложения'),p=pRes.data;if(!p||p.status!=='pending_owner'||!Number.isInteger(Number(p.ra_suggested_rank))||Number(p.ra_suggested_rank)<=0){showToast('Предложение не готово к утверждению','err');return}var addRes=await sb.rpc('add_level',{p_name:p.name,p_creator:p.creator,p_verifier:p.verifier,p_diff:p.diff,p_points:0,p_gd_id:p.gd_id||'—',p_yt:p.yt_verify,p_banner:p.banner||'',p_desc:p.description||'',p_rank:Number(p.ra_suggested_rank)});if(addRes.error)throw addRes.error;checkErr(await sb.from('level_proposals').update({status:'approved',reviewed_by_owner:profile.id}).eq('id',propId),'отметка предложения как принятого');await sendNotification(p.discord_id,'proposal_approved','Ваш уровень добавлен: '+p.name,'Место в топе: #'+p.ra_suggested_rank,'#profile');await notifyRole('rate_advisor','level_added','Уровень добавлен: '+p.name,'Место #'+p.ra_suggested_rank,'#classic');showToast('Уровень добавлен','ok');await Promise.all([loadLevels(),loadProposals()]);await loadMyProposals();render()}catch(err){showToast('Ошибка: '+(err.message||err),'err')}}
@@ -831,7 +865,7 @@ function renderDrawer(){
   var cur=location.hash||'#home';
   nav.innerHTML=groups.map(function(g){return '<div class="dg">'+(g[0]?'<h2>'+g[0]+'</h2>':'')+g[1].map(dItem).join('')+'</div>'}).join('');
   nav.querySelectorAll('a').forEach(function(a){if(a.getAttribute('href')===cur)a.setAttribute('aria-current','page')});
-  document.getElementById('drawer-ver').textContent=APP_VERSION;var ls=document.getElementById('ssl-language');if(ls){try{ls.value=localStorage.getItem('ssl_language')||'ru'}catch(e){}}
+  document.getElementById('drawer-ver').textContent=APP_VERSION;var ls=document.getElementById('ssl-language');if(ls){try{ls.value=localStorage.getItem('ssl_language')||'en'}catch(e){}}
 }
 function openMenu(){if(menuIsOpen())return;menuLastFocus=document.activeElement;renderDrawer();bellPop.hidden=true;clearTimeout(menuTimer);menuPop.hidden=false;menuBack.hidden=false;void menuPop.offsetWidth;menuPop.classList.add('open');menuBack.classList.add('open');document.body.classList.add('menu-open');menuBtn.setAttribute('aria-expanded','true');setTimeout(function(){menuClose.focus()},60)}
 function closeMenu(refocus){if(!menuIsOpen())return;menuPop.classList.remove('open');menuBack.classList.remove('open');document.body.classList.remove('menu-open');menuBtn.setAttribute('aria-expanded','false');var d=window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:280;clearTimeout(menuTimer);menuTimer=setTimeout(function(){menuPop.hidden=true;menuBack.hidden=true},d);if(refocus&&menuLastFocus&&menuLastFocus.focus)menuLastFocus.focus()}
@@ -844,7 +878,7 @@ bellBtn.addEventListener('click',function(e){e.stopPropagation();bellPop.hidden=
 document.addEventListener('click',function(e){if(bellPop.hidden)return;if(!bellPop.contains(e.target)&&!bellBtn.contains(e.target))bellPop.hidden=true});
 bellList.addEventListener('click',function(e){var item=e.target.closest('[data-notif-id]');if(item&&!item.querySelector('a')){markNotifRead(Number(item.dataset.notifId)).then(function(){loadNotifications().then(renderBell)})}});
 app.addEventListener('change',async function(e){if(e.target.id==='difficulty-filter'){state.diff=e.target.value;renderList();return}if(e.target.id==='country-code'&&profile){var cc=e.target.value||null;var up=await sb.from('players').update({country_code:cc}).eq('discord_id',profile.id);if(up.error)showToast(up.error.message,'err');else{profile.countryCode=cc||'';saveProfileLocal();await loadPlayers();render();showToast('Страна обновлена','ok')}}});
-menuPop.addEventListener('change',function(e){if(e.target.id==='ssl-language'){try{localStorage.setItem('ssl_language',e.target.value)}catch(x){}document.documentElement.lang=e.target.value;render();showToast(e.target.value==='en'?'Language preference saved':'Язык сохранён','ok')}});
+menuPop.addEventListener('change',function(e){if(e.target.id==='ssl-language'){try{localStorage.setItem('ssl_language',e.target.value)}catch(x){}document.documentElement.lang=e.target.value;render();sslTranslate();showToast(e.target.value==='en'?'Language preference saved':'Язык сохранён','ok')}});
 menuPop.addEventListener('click',function(e){var choice=e.target.closest('[data-theme-choice]');if(choice){applyTheme(choice.getAttribute('data-theme-choice'));showToast('Тема изменена','ok');return}if(e.target.closest('a[href^="#"]'))closeMenu(false)});
 
 
@@ -894,7 +928,524 @@ async function boot(){profile=loadProfileLocal();if(location.hash&&location.hash
 var SSL_TRANSLATIONS={
 'Главная':'Home','Участие':'Community','Информация':'Information','Команда':'Team','Управление':'Management','Админ-панель':'Admin Panel','Панель управления':'Control Panel','Правила рекордов':'Record Rules','Правила уровней':'Level Rules','Изменения SSL':'SSL Changelog','Команда SSL':'SSL Team','Войти':'Log in','Вы не вошли':'You are not logged in','Войдите, чтобы отправлять рекорды и уровни':'Log in to submit records and levels','Поиск':'Search','Основной рейтинг.':'Main ranking.','Название, автор или место':'Level, creator or rank','Все сложности':'All difficulties','Порядок: от сложного к лёгкому':'Order: hardest to easiest','Порядок: от лёгкого к сложному':'Order: easiest to hardest','Загружаем данные…':'Loading data…','Не удалось загрузить.':'Could not load.','Отправить рекорд':'Submit a record','Предложить уровень':'Suggest a level','Отправить идею':'Submit idea','Страна обновлена':'Country updated','Тема изменена':'Theme changed','Язык сохранён':'Language saved','Пока нет уведомлений':'No notifications yet','Пока нет Upcoming Levels.':'No upcoming levels yet.','Добавить уровень':'Add level','Сохранить изменения':'Save changes','Удалить':'Delete','Изменить':'Edit','Отмена':'Cancel','Обзор':'Overview','Пройденные':'Completed','История':'History','Рекордов отправлено':'Records submitted','Принято':'Accepted','Очки':'Points','Рейтинг самых неудобных уровней':'Ranking of the most inconvenient levels','Уровни в разработке, на проверке или ожидающие добавления в Classic List.':'Levels in development, under verification, or waiting to be added to the Classic List.','Управление Upcoming Levels':'Manage Upcoming Levels','Входящие идеи':'Submitted ideas','Новых идей пока нет.':'No new ideas yet.','Видео':'Video','Описание':'Description','Название уровня':'Level name','Автор':'Creator','Ссылка на видео':'Video link','Отправить идею':'Submit an idea','Пока нет Upcoming Levels.':'No upcoming levels yet.','Уровней нет.':'No levels yet.','Добавить':'Add','Сохранить':'Save','Уведомления':'Notifications','Профиль':'Profile','Настройки':'Settings','Вы не вошли':'You are not logged in','Сначала войди через Discord.':'Log in with Discord first.','Идея отправлена Owner':'Idea sent to the Owner','Страна':'Country','Очки:':'Points:','Уровней':'Levels','Загрузить ещё':'Load more'
 };
-function sslTranslate(){var lang='en';try{lang=localStorage.getItem('ssl_language')||'en'}catch(e){}document.documentElement.lang=lang;var sel=document.getElementById('ssl-language');if(sel)sel.value=lang;if(lang!=='en')return;var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),node;while(node=walker.nextNode()){var raw=node.nodeValue,trim=raw.trim();if(SSL_TRANSLATIONS[trim])node.nodeValue=raw.replace(trim,SSL_TRANSLATIONS[trim])}document.querySelectorAll('[placeholder],[aria-label]').forEach(function(el){['placeholder','aria-label'].forEach(function(a){var v=el.getAttribute(a);if(v&&SSL_TRANSLATIONS[v])el.setAttribute(a,SSL_TRANSLATIONS[v])})})}
+
+Object.assign(SSL_TRANSLATIONS,{
+'Главная':'Home','Участие':'Community','Информация':'Information','Команда':'Team','Управление':'Management','Админ-панель':'Admin Panel','Панель управления':'Control Panel','Правила рекордов':'Record Rules','Правила уровней':'Level Rules','Изменения SSL':'SSL Changelog','Команда SSL':'SSL Team','Войти':'Log in','Войти через Discord':'Log in with Discord','Выйти':'Log out','Профиль':'Profile','Настройки':'Settings','Уведомления':'Notifications','Меню':'Menu','Язык':'Language','Русский':'Russian','Поиск':'Search','Найти игрока…':'Find a player…','Найти уровень по названию или ID…':'Find a level by name or ID…','Обновить':'Refresh','Сохранить':'Save','Сохранить изменения':'Save changes','Удалить':'Delete','Изменить':'Edit','Отмена':'Cancel','Добавить':'Add','Добавить уровень':'Add level','Редактировать уровень':'Edit level','Название *':'Name *','Название уровня':'Level name','Автор':'Creator','Креатор':'Creator','Верифер':'Verifier','Верификатор *':'Verifier *','Место (#)':'Rank (#)','Очки':'Points','Сложность':'Difficulty','Описание':'Description','Комментарий':'Comment','Баннер (URL)':'Banner (URL)','ID уровня':'Level ID','ID уровня (GD) *':'Level ID (GD) *','Ссылка на видео':'Video link','Видео':'Video','Копировать ID':'Copy ID','Отправить':'Submit','Отправить рекорд':'Submit a record','Предложить уровень':'Suggest a level','Отправить идею':'Submit an idea','Одобрить':'Approve','Отклонить':'Reject','Оценить':'Review','Подтвердить':'Confirm','Повторить':'Retry','Загрузить ещё':'Load more','Все сложности':'All difficulties','Порядок: от сложного к лёгкому':'Sort: hardest to easiest','Порядок: от лёгкого к сложному':'Sort: easiest to hardest','Загружаем данные…':'Loading data…','Загружаем…':'Loading…','Загружаем состав команды…':'Loading team…','Не удалось загрузить.':'Failed to load.','Игрок не найден.':'Player not found.','Игроков пока нет.':'No players yet.','Пока никто не прошёл':'No one has completed this level yet','Пока нет подтверждённых прохождений':'No verified completions yet','Пока нет уведомлений':'No notifications yet','Пока нет Upcoming Levels.':'No upcoming levels yet.','Новых идей пока нет.':'No new ideas yet.','Новых предложений от игроков пока нет.':'No new player suggestions yet.','Очередь пуста.':'The queue is empty.','Нет активных анкет.':'No active applications.','Уровней нет.':'No levels yet.','Ничего не найдено.':'Nothing found.','Вы не вошли':'You are not logged in','Вы не вошли.':'You are not logged in.','Войдите.':'Please log in.','Сначала войди через Discord.':'Please log in with Discord first.','Войдите, чтобы отправлять рекорды и уровни':'Log in to submit records and levels','Войдите, чтобы зачесть очки':'Log in to earn points','Войти, чтобы отправить рекорд':'Log in to submit a record','Главная':'Home','← Главная':'← Home','← Назад':'← Back','← Рейтинг':'← Leaderboard','Рейтинг игроков':'Player Leaderboard','Профиль игрока':'Player Profile','Рейтинг самых неудобных уровней':'Ranking of the most frustrating levels','Уровни, которые невозможно любить, но очень хочется пройти.':'Levels you cannot love, but desperately want to beat.','Листы':'Lists','Открыт':'Live','Основной рейтинг.':'Main ranking.','Открыть Classic List':'Open Classic List','Для чего создан лист':'About the List','Рейтинг':'Leaderboard','Classic List':'Classic List','Gild List':'Gild List','В разработке':'In Development','Скоро':'Coming Soon','Сейчас на вершине':'Current Top Levels','Игрок':'Player','Место':'Rank','Прошли':'Completions','Верифер':'Verifier','Страна':'Country','Лучший уровень':'Best Level','Место в рейтинге':'Leaderboard Position','Пройденные уровни':'Completed Levels','История':'History','Обзор':'Overview','Пройденные':'Completed','Фильтр истории':'History Filter','Последняя активность':'Last Activity','Рекордов отправлено':'Records Submitted','Принято':'Accepted','Очки:':'Points:','уровней':'levels','Уровней':'Levels','очков':'points','Очки начислены':'Points awarded','Рекорд отправлен!':'Record submitted!','Рекорд принят, очки начислены':'Record accepted; points awarded','Рекорд отклонён':'Record rejected','Предложение отправлено!':'Suggestion submitted!','Уровень добавлен':'Level added','Уровень не найден':'Level not found','Недостаточно прав':'Insufficient permissions','Только Owner может выполнить это действие':'Only the Owner can perform this action','Только Owner может управлять ролями':'Only the Owner can manage roles','Права обновлены. Откройте панель управления.':'Permissions updated. Reopen the Control Panel.','Роль назначена':'Role assigned','Ваша роль в команде SSL снята':'Your SSL team role has been removed','Вам назначена роль ':'You have been assigned the role ','Вас приняли на роль ':'You have been accepted as ','Язык сохранён':'Language saved','Страна обновлена':'Country updated','Тема изменена':'Theme changed','Тема оформления':'Appearance Theme','Вся история':'Full History','Уровни Classic':'Classic Levels','Уровни Gild':'Gild Levels','Уровни и очки':'Levels and Points','Управление Upcoming Levels':'Manage Upcoming Levels','Входящие идеи':'Incoming Ideas','Управление ролями':'Role Management','Назначайте и снимайте роли команды вручную. Owner закреплён отдельно и не меняется здесь.':'Assign or remove team roles manually. The Owner role is fixed and cannot be changed here.','Без роли':'No role','Ваша роль':'Your Role','Проверка рекордов':'Record Review','Проверка рекордов и предложений':'Record and Suggestion Review','Предложения':'Suggestions','Рекорды Checker':'Checker Records','Рекорды Exposer':'Exposer Records','Анкеты':'Applications','в очереди':'in queue','на рассмотрении':'under review','ожидают проверки':'awaiting review','спорные случаи':'disputed cases','Анкеты на рассмотрении':'Applications Under Review','Предложенные уровни от игроков':'Level Suggestions from Players','Ожидают Rate Advisor:':'Awaiting Rate Advisor:','Ожидают Owner:':'Awaiting Owner:','Обновить':'Refresh','Оценивать новые предложенные уровни':'Review newly suggested levels','Предлагать место в топе с обоснованием':'Suggest a leaderboard rank with reasoning','Отклонять с причиной':'Reject with a reason','Изменять позиции и данные уровней Classic List':'Edit Classic List ranks and level details','Добавлять и удалять уровни Classic List':'Add and remove Classic List levels','Оценивать предложения уровней как Rate Advisor':'Review level suggestions as a Rate Advisor','Принимать или отклонять предложения уровней':'Approve or reject level suggestions','Только для Owner и Moderator.':'Owner and Moderator only.','Админ':'Admin','Админ-панель':'Admin Panel','Управление SSL':'Manage SSL','Проверка рекордов и предложений':'Review Records and Suggestions','Набор в команду SSL':'Join the SSL Team','Выбери роль. Рассматривает Owner.':'Choose a role. Applications are reviewed by the Owner.','Подать анкету →':'Apply →','Анкета: ':'Application: ','Отправить рекорд ✓':'Submit Record ✓','Отправить рекорд':'Submit Record','Новый уровень для Classic List':'A new level for the Classic List','Видео и процент прохождения':'Video proof and completion percentage','Видео верификации *':'Verification Video *','Видео шоукейса *':'Showcase Video *','Процент *':'Percentage *','Причина отклонения:':'Rejection reason:','Причина (или выбери из шаблонов выше)':'Reason (or choose one of the templates above)','Укажите причину':'Please provide a reason','Укажите целое место больше нуля':'Enter a positive whole-number rank','Проверьте процент':'Check the percentage','Нужна ссылка на видео':'A video link is required','Нужно видео верификации':'Verification video required','Нужно видео шоукейса':'Showcase video required','Подтвердите, что прочитали правила':'Confirm that you have read the rules','Правила предложения уровней':'Level Suggestion Rules','Правила рекордов':'Record Rules','Правила уровней':'Level Rules','Как проходит проверка':'How Review Works','Какие уровни подходят':'Eligible Levels','Что нужно для отправки':'Submission Requirements','Что не принимается':'What Is Not Accepted','Ограничения':'Limits','Количество предложений в день не ограничено.':'There is no daily limit on level suggestions.','Набор':'Recruiting','анкета':'Application','Подать →':'Apply →','Команда проекта':'Project Team','Люди, которые поддерживают и развивают список.':'The people who support and develop the list.','Пока состав команды не опубликован.':'The team has not been published yet.','Пока никто не зарегистрирован.':'No one has registered yet.','Доступ подтверждён':'Access granted','Уровни в разработке, на проверке или ожидающие добавления в Classic List.':'Levels in development, under verification, or awaiting addition to the Classic List.','Новый рекорд на проверке: #':'New record awaiting review: #','Новое предложение уровня: ':'New level suggestion: ','Оценка отправлена Owner’у':'Review sent to the Owner','Уровень добавлен: ':'Level added: ','Предложение уровня отклонено: ':'Level suggestion rejected: ','Ошибка загрузки: ':'Loading error: ','Ошибка: ':'Error: ','Причина отказа:':'Rejection reason:','Пока пусто':'Nothing here yet','Загрузка предложения':'Loading suggestion','загрузка предложения':'loading suggestion','загрузка рекорда':'loading record','Сохранение':'Saving','Сохранено':'Saved','Сохранение оценки':'Saving review','Пустое место = #1.':'Leave rank blank to place at #1.','Игрок отправляет рекорд':'A player submits a record','Checker проверяет':'The Checker reviews it','Rate Advisor оценивает':'The Rate Advisor reviews it','Owner утверждает уровень':'The Owner approves the level','Discord Server →':'Discord Server →','Рекорд отклонён':'Record rejected','Рекорд уже обработан или не найден':'This record has already been processed or could not be found','Предложение уже обработано или не найдено':'This suggestion has already been processed or could not be found','Предложение не готово к утверждению':'This suggestion is not ready for approval','Вход через Discord':'Log in with Discord','Отправить идею':'Submit an Idea','Suggest an Idea':'Suggest an Idea','Открыть →':'Open →','Открыть':'Open','Скоро':'Coming Soon','В разработке':'In Development','Другая':'Other','Easy Demon':'Easy Demon','Medium Demon':'Medium Demon','Hard Demon':'Hard Demon','Insane Demon':'Insane Demon','Extreme Demon':'Extreme Demon',
+'История пока пуста. Здесь появятся ваши рекорды и предложения уровней.':'Your history is empty. Your records and level suggestions will appear here.',
+'Показать ещё':'Show more',
+'В процессе':'In progress',
+'Последняя активность':'Last activity',
+'Уровни в списке':'Levels on the list',
+'Сколько времени готов уделять сайту?':'How much time can you dedicate to the website?',
+'Опиши свой опыт в листах — и есть ли он вообще.':'Describe your experience with lists, if any.',
+'Как ты отличаешь легитимный рекорд от фейка/хака? Приведи 2–3 примера признаков.':'How do you distinguish a legitimate record from a fake or hacked one? Give 2–3 examples of warning signs.',
+'Что будешь делать, если рекорд выглядит спорным?':'What would you do if a record looked suspicious?',
+'Как поступишь, если игрок прислал рекорд с обрезанным видео?':'What would you do if a player submitted a record with an edited or trimmed video?',
+'Почему хочешь стать именно Checker’ом?':'Why do you want to become a Checker?',
+'Готов ли передавать сложные случаи Exposer’у и писать возможные причины?':'Are you willing to escalate difficult cases to an Exposer and explain your suspicions?',
+'Опиши свой опыт (кратко).':'Briefly describe your experience.',
+'Какие признаки хаков ты знаешь?':'What signs of hacking are you familiar with?',
+'Приведи пример спорного рекорда и как бы ты его разобрал.':'Give an example of a questionable record and explain how you would investigate it.',
+'Как формулируешь вердикт: что обязательно должно быть в отклонении?':'How would you write a verdict? What must a rejection include?',
+'Готов ли работать с заявками от Checker’ов?':'Are you willing to review cases escalated by Checkers?',
+'Почему хочешь стать Exposer’ом?':'Why do you want to become an Exposer?',
+'Насколько хорошо ты знаешь уровни шитти-листа и уровни GD в целом?':'How well do you know Shitty List levels and Geometry Dash levels in general?',
+'Как бы ты оценил сложность нового уровня, чтобы поставить его на нужное место?':'How would you rate a new level’s difficulty to place it correctly?',
+'Приведи пример: уровень похож на #10 и #30 — как решишь, куда его поставить?':'Example: a level seems comparable to #10 and #30. How would you decide where to place it?',
+'Что делать, если не уверен в оценке?':'What would you do if you were unsure about your rating?',
+'Почему хочешь стать Rate Advisor’ом?':'Why do you want to become a Rate Advisor?',
+'Готов ли не вмешиваться в приём/отклонение рекордов?':'Are you willing to stay out of record approval and rejection decisions?',
+'Детальная проверка / вердикт':'Detailed review / verdict',
+'Оценка новых уровней':'Reviewing new levels',
+'Проверка рекордов':'Record verification',
+'Войдите через Discord':'Log in with Discord',
+'Выбери роль. Рассматривает Owner.':'Choose a role. Applications are reviewed by the Owner.',
+'Видео верификации и шоукейса обязательны. Количество предложений не ограничено. Перед отправкой прочитайте':'Verification and showcase videos are required. There is no limit on the number of suggestions. Before submitting, read the',
+'правила':'rules',
+'Уровень':'Level',
+'Процент':'Percentage',
+'Видео-доказательство':'Video proof',
+'Укажи уровень, процент и видео-доказательство. Очки дают только рекорды на 100%. Перед отправкой прочитай':'Enter the level, completion percentage, and video proof. Points are awarded only for 100% records. Before submitting, read the',
+'единые правила отправки рекордов для всех листов Super Shitty List.':'The unified record submission rules for all Super Shitty List rankings.',
+'Что нужно для отправки':'Submission requirements',
+'Видео-доказательство (YouTube или ссылка, доступная без входа) — обязательно.':'Video proof (YouTube or a link that can be viewed without signing in) is required.',
+'На видео должно быть видно:':'The video must clearly show:',
+'имя игрока':'the player’s name',
+'прохождение':'the completion',
+'Указывай процент':'Enter the completion percentage',
+'Как предложить уровень в Classic List и что с ним происходит дальше.':'How to suggest a level for the Classic List and what happens next.',
+'Что нужно для предложения':'Suggestion requirements',
+'Обязательные поля:':'Required fields:',
+'название':'name',
+'верификатор':'verifier',
+'Видео верификации':'Verification video',
+'ссылка на YouTube, доступная без входа. На видео должны быть видны':'a YouTube link that can be viewed without signing in. The video must show',
+'и':'and',
+'имя верификатора':'the verifier’s name',
+'а прохождение идёт':'and the completion must be shown',
+'целиком':'in full',
+'от начала до конца':'from beginning to end',
+'Видео шоукейса':'Showcase video',
+'тоже ссылка на YouTube. Оно показывает весь уровень без вырезанных кусков.':'must also be a YouTube link. It must show the entire level without cuts.',
+'Баннер (ссылка на картинку) и описание — по желанию.':'A banner (image URL) and description are optional.',
+'Одно предложение — один уровень.':'One suggestion per level.',
+'Какие уровни подходят':'Eligible levels',
+'Уровень существует в Geometry Dash и открывается по указанному ID.':'The level exists in Geometry Dash and can be opened using the provided ID.',
+'Верификация честная: без читов, ботов и макросов.':'The verification must be legitimate: no cheats, bots, or macros.',
+'Уровня ещё нет в листе (проверьте поиск в':'The level is not already on the list (check the search in',
+'Автор и верификатор указаны правильно. Чужой уровень или чужую верификацию выдавать за свои нельзя.':'The creator and verifier must be listed accurately. Do not claim someone else’s level or verification as your own.',
+'Ограничения':'Limits',
+'Количество предложений в день не ограничено.':'There is no daily limit on level suggestions.',
+'Если уровень отклонили, тот же уровень (по названию или по ID) можно отправить снова только через 3 дня.':'If a level is rejected, the same level (by name or ID) can only be resubmitted after 3 days.',
+'Что не принимается':'What is not accepted',
+'Нет видео верификации или шоукейса, либо видео недоступно.':'Missing verification or showcase video, or an inaccessible video.',
+'На видео не видно ID уровня или имени верификатора.':'The level ID or verifier’s name is not visible in the video.',
+'Обрезанное или смонтированное видео.':'Trimmed or edited video.',
+'Speedhack, hitbox hack, noclip, читы, боты, макросы.':'Speedhacks, hitbox hacks, noclip, cheats, bots, or macros.',
+'Дубликат уровня, который уже есть в листе или на рассмотрении.':'A duplicate level that is already on the list or under review.',
+'Неверный ID или ложные данные об авторе и верификаторе.':'An incorrect ID or false creator/verifier information.',
+'Как проходит рассмотрение':'How the review process works',
+'Вы отправляете предложение':'You submit a suggestion',
+'оценивает уровень, предлагает место в топе и пишет обоснование (или сразу отклоняет)':'reviews the level, suggests a leaderboard position, and provides reasoning (or rejects it immediately)',
+'утверждает уровень, и он появляется в Classic List на предложенном месте, либо отклоняет с причиной.':'approves the level, which is then added to the Classic List at the suggested position, or rejects it with a reason.',
+'Очки за уровень выставляет команда после добавления.':'The team assigns points after the level is added.',
+'Результат приходит уведомлением.':'You will receive the result in a notification.',
+'Сначала войди через Discord.':'Please log in with Discord first.',
+'Новый рекорд на проверке: #':'New record awaiting review: #',
+'Спорные рекорды':'Disputed records',
+'Причина':'Reason',
+'Подозрения Checker’а:':'Checker’s concerns:',
+'Комментарий':'Comment',
+'Отправлен':'Submitted',
+'Отправлено':'Submitted',
+'Решение':'Decision',
+'Отклонено':'Rejected',
+'Принят':'Accepted',
+'Принята':'Accepted',
+'Предложенное место':'Suggested rank',
+'Оценка от Rate Advisor:':'Rate Advisor review:',
+'Предложено место':'Suggested rank',
+'Обоснование':'Reasoning',
+'Отметить как принятое':'Mark as approved',
+'Рекорд принят':'Record approved',
+'Прогресс принят':'Progress approved',
+'Прохождение на 100% засчитано, очки начислены':'100% completion approved; points awarded',
+'Процент:':'Percentage:',
+'Очки и место среди прошедших даются только за 100%':'Points and leaderboard placement are awarded only for 100% completions',
+'Прогресс принят (меньше 100%, очки не начисляются)':'Progress approved (below 100%; no points awarded)',
+'Подозрения (что передать Exposer’у):':'Concerns (what to send to the Exposer):',
+'Передано Exposer’у':'Escalated to the Exposer',
+'Причина отклонения рекорда':'Record rejection reason',
+'Удалить Upcoming Level?':'Delete this Upcoming Level?',
+'Удалить идею?':'Delete this idea?',
+'Показано':'Showing',
+'из':'of',
+'Скопировано':'Copied',
+'Выделите':'Select',
+'Введите название':'Enter a name',
+'Сохранение…':'Saving…',
+'Обновлено:':'Updated:',
+'Удалено':'Deleted',
+'Неверная роль':'Invalid role',
+'Ответьте на все':'Please answer all questions',
+'Отправка…':'Submitting…',
+'Новая анкета:':'New application:',
+'подал(а) анкету':'submitted an application',
+'Отправлено!':'Submitted!',
+'назначение роли':'role assignment',
+'снятие роли':'role removal',
+'Если это ошибка, свяжитесь с Owner.':'If this is an error, contact the Owner.',
+'Роль снята':'Role removed',
+'Анкета не найдена':'Application not found',
+'Откройте панель управления.':'Open the Control Panel.',
+'Роль выдана':'Role granted',
+'Не найдена':'Not found',
+'Анкета на роль':'Role application',
+'отклонена':'rejected',
+'Уровень отклонён. Повторно через':'Level rejected. You may resubmit in',
+'дн.':'days.',
+'предлагает уровень':'suggested a level',
+'Предложенное место в топе (число):':'Suggested leaderboard rank (number):',
+'Оценка отправлена Owner’у':'Review sent to the Owner',
+'Отклонение предложения':'Reject suggestion',
+'Ваш уровень добавлен:':'Your level has been added:',
+'Место в топе: #':'Leaderboard rank: #',
+'Место #':'Rank #',
+'Owner отклонил предложение:':'The Owner rejected your suggestion:',
+'Идея отправлена Owner':'Idea sent to the Owner',
+'Пока нет подтверждённых прохождений':'No verified completions yet',
+'Пока нет уведомлений':'No notifications yet',
+'Пока пусто':'Nothing here yet',
+'Ничего не найдено.':'Nothing found.',
+'Очередь пуста.':'The queue is empty.',
+'Новых предложений от игроков пока нет.':'No new player suggestions yet.',
+'Новых идей пока нет.':'No new ideas yet.',
+'Пока состав команды не опубликован.':'The team has not been published yet.',
+'Пока никто не зарегистрирован.':'No one has registered yet.',
+'Не удалось загрузить состав команды. Возможно, для публичного просмотра ролей ещё не настроен доступ в Supabase.':'Could not load the team. Public access to team roles may not be configured in Supabase yet.',
+'Рабочее пространство модерации Super Shitty List.':'The Super Shitty List moderation workspace.',
+'Состав администрации и модерации проекта.':'The project administration and moderation team.',
+'Люди, которые поддерживают и развивают список.':'The people who maintain and develop the list.',
+'Новые разделы, профили и оформление':'New sections, profiles, and design',
+'Видео подтверждённых прохождений и переходы в профили игроков':'Videos of verified completions and links to player profiles',
+'Раздел Upcoming Levels со статусами Verification, Unfinished и Pending List Addition':'Upcoming Levels section with Verification, Unfinished, and Pending List Addition statuses',
+'Suggest an Idea для отправки предложений Owner':'Suggest an Idea feature for sending suggestions to the Owner',
+'Выбор страны и отображение флага игрока':'Country selection and player flag display',
+'Счётчик уведомлений и отметка просмотренных уведомлений':'Notification counter and read-notification status',
+'Новая тема BLACK OLED':'New BLACK OLED theme',
+'Фильтр по сложности в Classic List':'Difficulty filter in the Classic List',
+'Редактирование Upcoming Levels и просмотр входящих идей Owner':'Upcoming Levels editing and incoming ideas for the Owner',
+'Переключатель English / Русский (базовый перевод интерфейса)':'English / Russian language switch (basic interface translation)',
+'Мобильная оптимизация и исправления':'Mobile optimizations and fixes',
+'Улучшено управление на телефонах: увеличены удобные зоны нажатия, формы и кнопки лучше адаптируются под узкий экран':'Improved mobile controls: larger tap targets and forms and buttons adapted for narrow screens',
+'Исправлена загрузка баннеров уровней: при ошибке основного изображения автоматически проверяются резервные источники, вместо пустой миниатюры остаётся цветной фон':'Fixed level banner loading: fallback sources are checked automatically if the primary image fails, and a colored background is shown instead of an empty thumbnail',
+'Добавлена отдельная страница «Для чего создан лист» с объяснением целей и принципов доступности SSL':'Added a dedicated “About the List” page explaining SSL’s goals and accessibility principles',
+'Снижена лишняя нагрузка на изображения: включены отложенная загрузка и асинхронное декодирование миниатюр':'Reduced image overhead with lazy loading and asynchronous thumbnail decoding',
+'Сохранены существующие данные, роли, рекорды, прохождения и логика Supabase':'Existing data, roles, records, completions, and Supabase logic have been preserved',
+'Очки только за 100% и новые профили':'Points only for 100% completions and new profiles',
+'Очки и место среди прошедших теперь даются только за рекорды на 100%; прогресс меньше 100% сохраняется в истории':'Points and completion leaderboard placement are now awarded only for 100% records; progress below 100% is kept in history',
+'Профиль разделён на вкладки: обзор, пройденные уровни, полная история':'The profile is split into tabs: overview, completed levels, and full history',
+'В истории видны все рекорды и предложения уровней: статус, процент, видео, причина отказа и даты':'History shows all records and level suggestions, including status, percentage, video, rejection reason, and dates',
+'В профилях добавлены место в рейтинге, лучший уровень, прогресс по незавершённым уровням':'Profiles now show leaderboard position, best level, and progress on unfinished levels',
+'Исправлено «Player» без номера в списке прошедших уровень':'Fixed “Player” entries missing their number in the level completion list',
+'Добавлена страница «Правила уровней» в меню ⋮':'Added a “Level Rules” page to the ⋮ menu',
+'В форме предложения уровня появилась ссылка на правила и обязательная галочка согласия':'Added a rules link and mandatory agreement checkbox to the level suggestion form',
+'Полная версия Super Shitty List':'Full version of Super Shitty List',
+'Добавлена публичная вкладка «Команда SSL» с ролями и никами стаффа':'Added a public “SSL Team” tab with staff roles and usernames',
+'Запущен Classic List и рейтинг игроков':'Launched the Classic List and player leaderboard',
+'Добавлены Discord OAuth2, профили игроков и Player ID':'Added Discord OAuth2, player profiles, and Player IDs',
+'Добавлены роли Checker, Exposer, Rate Advisor и полные права Owner':'Added Checker, Exposer, and Rate Advisor roles, plus full Owner permissions',
+'Создана панель управления с отдельной категорией предложенных уровней от игроков':'Created a Control Panel with a separate category for player-submitted level suggestions',
+'Добавлена цепочка проверки предложений Rate Advisor → Owner':'Added the Rate Advisor → Owner suggestion review workflow',
+'Добавлена отправка рекордов и проверка Checker → Exposer → вердикт':'Added record submissions and the Checker → Exposer → verdict review workflow',
+'Исправлен пересчёт очков по подтверждённым прохождениям и обновление рейтинга':'Fixed point recalculation for verified completions and leaderboard updates',
+'Добавлены публичные профили игроков, открываемые из рейтинга':'Added public player profiles accessible from the leaderboard',
+'Добавлены уведомления для игроков и администрации':'Added notifications for players and administrators',
+'Добавлены правила рекордов, быстрые ответы при отклонении и набор в команду':'Added record rules, quick rejection responses, and team applications',
+'Добавлены меню ⋮ и раздел «Изменения SSL»':'Added the ⋮ menu and “SSL Changelog” section',
+'Добавлен раздел Gild List в новом дизайне со статусом SOON до отдельного запуска':'Added the redesigned Gild List section with a SOON status until its separate launch',
+'Полностью обновлён визуальный стиль панели управления и Owner-раздела':'Completely redesigned the Control Panel and Owner section',
+'Добавлены карточки статистики очередей модерации, игроков и уровней':'Added statistics cards for moderation queues, players, and levels',
+'Добавлено управление ролями игроков из Owner-панели с уведомлениями':'Added player role management with notifications in the Owner panel',
+'Усилены проверки прав и статусов при обработке предложений и рекордов':'Strengthened permission and status checks when processing suggestions and records',
+'Добавлен поиск уровней в Owner-панели по названию и данным строки':'Added level search by name and row data in the Owner panel',
+'Добавлено переключение между пятью темами оформления с сохранением выбора':'Added five selectable themes with saved preferences',
+'Добавлены редактирование уровней, отмена действий, YouTube-плеер и сортировка Classic от сложного к лёгкому':'Added level editing, action cancellation, a YouTube player, and hardest-to-easiest sorting for Classic',
+'Админка':'Admin Panel',
+'Редактирование уровня':'Edit Level',
+'Кнопка отмены':'Undo Button',
+'Первая версия':'Initial Version',
+'Рейтинг':'Leaderboard',
+'YouTube-плеер':'YouTube Player',
+'Правила':'Rules',
+'Для чего создан лист':'About the List',
+'Сейчас на вершине':'Currently at the top',
+'Рейтинг самых неудобных уровней':'Ranking of the most frustrating levels',
+'Уровни, которые невозможно любить, но очень хочется пройти.':'Levels you cannot love, but desperately want to beat.',
+'Пока никто не прошёл':'No one has completed this level yet',
+'Пока нет Upcoming Levels.':'No Upcoming Levels yet.',
+'Загружаем состав команды…':'Loading team…',
+'Уровни в разработке, на проверке или ожидающие добавления в Classic List.':'Levels in development, under verification, or awaiting addition to the Classic List.',
+"Рейтинг":"Leaderboard",
+"Правила":"Rules",
+"Панель":"Control Panel",
+"Админ":"Admin",
+"Меню":"Menu",
+"Тема оформления":"Appearance theme",
+"Все":"All",
+"Профиль":"Profile",
+"Название, автор или место":"Level name, creator, or rank",
+"Фильтр сложности":"Difficulty filter",
+"авто":"Automatic",
+"Игрок":"Player",
+"Обзор":"Overview",
+"Пройденные":"Completed",
+"История":"History",
+"Рекордов отправлено":"Records submitted",
+"Принято":"Accepted",
+"Проверка рекордов":"Record review",
+"Детальная проверка / вердикт":"Detailed review / verdict",
+"Оценка новых уровней":"Review new levels",
+"Набор":"Recruiting",
+"анкета":"Application",
+"Подать →":"Apply →",
+"Войдите.":"Please log in.",
+"Войдите через Discord":"Log in with Discord",
+"Выбери роль. Рассматривает Owner.":"Choose a role. Applications are reviewed by the Owner.",
+"Количество предложений в день не ограничено.":"There is no daily limit on level suggestions.",
+"Новый уровень для Classic List":"New level for the Classic List",
+"Видео и процент прохождения":"Video proof and completion percentage",
+"Видео верификации *":"Verification video *",
+"Видео шоукейса *":"Showcase video *",
+"Процент *":"Percentage *",
+"Название *":"Name *",
+"Автор / креатор":"Creator",
+"Верификатор *":"Verifier *",
+"Сложность":"Difficulty",
+"Другая":"Other",
+"ID уровня (GD) *":"Level ID (GD) *",
+"Ссылка на видео *":"Video link *",
+"Отправить рекорд":"Submit a record",
+"Предложить уровень":"Suggest a level",
+"Отправить":"Submit",
+"Отмена":"Cancel",
+"Назад":"Back",
+"Главная":"Home",
+"← Главная":"← Home",
+"← Назад":"← Back",
+"Панель управления":"Control Panel",
+"У вас нет роли.":"You do not have a role.",
+"Полные права всех ролей: Checker, Exposer и Rate Advisor":"All Checker, Exposer, and Rate Advisor permissions",
+"Управление уровнями: добавление, изменение и удаление":"Level management: add, edit, and delete",
+"Приём/отклонение анкет и управление ролями":"Approve/reject applications and manage roles",
+"Самостоятельная оценка, принятие и отклонение предложенных уровней":"Independently review, approve, and reject suggested levels",
+"Проверка, принятие, отклонение и передача любых рекордов":"Review, approve, reject, and escalate any records",
+"Доступ ко всем очередям и разделам панели управления":"Access to all queues and Control Panel sections",
+"Проверять рекорды игроков":"Review player records",
+"Принимать / отклонять с причиной":"Approve / reject with a reason",
+"Передавать спорные случаи Exposer’у с подозрениями":"Escalate questionable cases to an Exposer with concerns",
+"Детально проверять спорные рекорды от Checker’ов":"Investigate disputed records escalated by Checkers",
+"Выносить вердикт с причинами хаков":"Issue a verdict with reasons for suspected hacks",
+"Отклонять с выбором шаблона причины":"Reject using a reason template",
+"Оценивать новые предложенные уровни":"Review newly suggested levels",
+"Предлагать место в топе с обоснованием":"Suggest a leaderboard position with reasoning",
+"Изменять позиции и данные уровней Classic List":"Edit Classic List ranks and level details",
+"Добавлять и удалять уровни Classic List":"Add and remove Classic List levels",
+"Оценивать предложения уровней как Rate Advisor":"Review level suggestions as a Rate Advisor",
+"Принимать или отклонять предложения уровней":"Approve or reject level suggestions",
+"Ваша роль":"Your role",
+"Нет активных анкет.":"No active applications.",
+"Игроков пока нет.":"No players yet.",
+"Предложенные уровни от игроков":"Player-submitted level suggestions",
+"Не удалось загрузить предложения:":"Could not load suggestions:",
+"Ожидают Rate Advisor:":"Awaiting Rate Advisor:",
+"Ожидают Owner:":"Awaiting Owner:",
+"Рекорды на проверке":"Records under review",
+"Спорные рекорды (от Checker’ов)":"Disputed records (from Checkers)",
+"Рекорды Checker":"Checker records",
+"Рекорды Exposer":"Exposer records",
+"Анкеты":"Applications",
+"в очереди":"in queue",
+"ожидают проверки":"awaiting review",
+"спорные случаи":"disputed cases",
+"на рассмотрении":"under review",
+"Рабочее пространство модерации Super Shitty List.":"The Super Shitty List moderation workspace.",
+"Доступ подтверждён":"Access granted",
+"Команда SSL":"SSL Team",
+"Состав администрации и модерации Super Shitty List.":"Super Shitty List administration and moderation team.",
+"Состав администрации и модерации проекта.":"Project administration and moderation team.",
+"Загружаем состав команды…":"Loading team…",
+"Не удалось загрузить состав команды.":"Could not load the team.",
+"Верифер":"Verifier",
+"Привяжите Discord, чтобы отправлять рекорды.":"Link your Discord account to submit records.",
+"Войти →":"Log in →",
+"Уровень":"Level",
+"Название":"Name",
+"Автор":"Creator",
+"Креатор":"Creator",
+"Видео":"Video",
+"Описание":"Description",
+"Комментарий":"Comment",
+"Место":"Rank",
+"Очки":"Points",
+"Прошли":"Completions",
+"Пока нет подтверждённых прохождений":"No verified completions yet",
+"Пока никто не прошёл":"No one has completed this level yet",
+"Очередь пуста.":"The queue is empty.",
+"Пока пусто":"Nothing here yet",
+"Ничего не найдено.":"Nothing found.",
+"Ошибка.":"Error.",
+"Загружаем…":"Loading…",
+"Показать ещё":"Show more",
+"Сохранение…":"Saving…",
+"Сохранено":"Saved",
+"Сохранить":"Save",
+"Добавить":"Add",
+"Удалить":"Delete",
+"Удалить #":"Delete #",
+"Удалено":"Deleted",
+"Скопировано":"Copied",
+"Выделите":"Select",
+"Копировать ID":"Copy ID",
+"Недостаточно прав":"Insufficient permissions",
+"Введите название":"Enter a name",
+"Обновлено:":"Updated:",
+"Ошибка:":"Error:",
+"Повторить":"Retry",
+"Сохранить изменения":"Save changes",
+"Уровень не найден":"Level not found",
+"Новые разделы, профили и оформление":"New sections, profiles, and design",
+"Анимации":"Animations",
+"Набор в команду SSL":"Join the SSL Team",
+"Пока состав команды не опубликован.":"The team has not been published yet.",
+"Пока никто не зарегистрирован.":"No one has registered yet.",
+"Пока нет уведомлений":"No notifications yet",
+"Пока нет Upcoming Levels.":"No Upcoming Levels yet.",
+"Загружаем данные…":"Loading data…",
+"Не удалось загрузить.":"Failed to load.",
+"Ошибка загрузки: ":"Loading error: ",
+"Профиль игрока":"Player Profile",
+"Рейтинг игроков":"Player Leaderboard",
+"Лучший уровень":"Best Level",
+"Место в рейтинге":"Leaderboard Position",
+"Пройденные уровни":"Completed Levels",
+"Вся история":"Full History",
+"Фильтр истории":"History Filter",
+"Последняя активность":"Last Activity",
+"Очки начислены":"Points awarded",
+"Рекорд отправлен!":"Record submitted!",
+"Рекорд принят, очки начислены":"Record accepted; points awarded",
+"Рекорд отклонён":"Record rejected",
+"Предложение отправлено!":"Suggestion submitted!",
+"Уровень добавлен":"Level added",
+"Роль назначена":"Role assigned",
+"Роль снята":"Role removed",
+"Только Owner может управлять ролями":"Only the Owner can manage roles",
+"Только Owner может выполнить это действие":"Only the Owner can perform this action",
+"Набор в команду":"Team applications",
+"Команда проекта":"Project Team",
+"Управление":"Management",
+"Информация":"Information",
+"Участие":"Community",
+"Suggest an Idea":"Suggest an Idea",
+"Правила рекордов":"Record Rules",
+"Правила предложения уровней":"Level Suggestion Rules",
+"Единые правила отправки рекордов для всех листов Super Shitty List.":"Unified record submission rules for all Super Shitty List rankings.",
+"Как предложить уровень в Classic List и что с ним происходит дальше.":"How to suggest a level for the Classic List and what happens next.",
+"На видео должно быть видно:":"The video must clearly show:",
+"ID уровня":"Level ID",
+"имя игрока":"the player’s name",
+"прохождение":"the completion",
+"Указывай процент":"Enter the completion percentage",
+"Обязательные поля:":"Required fields:",
+"название":"name",
+"верификатор":"verifier",
+"имя верификатора":"the verifier’s name",
+"Баннер (ссылка на картинку) и описание — по желанию.":"A banner (image URL) and description are optional.",
+"Одно предложение — один уровень.":"One suggestion per level.",
+"Верификация честная: без читов, ботов и макросов.":"Verification must be legitimate: no cheats, bots, or macros.",
+"Автор и верификатор указаны правильно.":"The creator and verifier must be listed accurately.",
+"Количество предложений в день не ограничено.":"There is no daily limit on level suggestions.",
+"Обрезанное или смонтированное видео.":"Trimmed or edited video.",
+"Дубликат уровня, который уже есть в листе или на рассмотрении.":"A duplicate level already on the list or under review.",
+"Неверный ID или ложные данные об авторе и верификаторе.":"An incorrect ID or false creator/verifier information.",
+"Вы отправляете предложение":"You submit a suggestion",
+"Очки за уровень выставляет команда после добавления.":"The team assigns points after the level is added.",
+"Результат приходит уведомлением.":"You will receive the result in a notification.",
+"Место, где каждый игрок Geometry Dash может стать частью сообщества":"A place where every Geometry Dash player can become part of the community",
+"ИДЕЯ SUPER SHITTY LIST":"THE IDEA BEHIND SUPER SHITTY LIST",
+"Открыть Classic List":"Open Classic List",
+"Для чего создан лист":"About the List",
+"Основной рейтинг.":"Main ranking.",
+"Открыт":"Live",
+"В разработке":"In Development",
+"Скоро":"Coming Soon",
+"Язык":"Language",
+"Русский":"Russian",
+"Закрыть меню":"Close menu",
+"Разделы сайта":"Site sections",
+"Навигация":"Navigation",
+"Уведомления":"Notifications",
+"Все сложности":"All difficulties",
+"Порядок: от сложного к лёгкому":"Sort: hardest to easiest",
+"Порядок: от лёгкого к сложному":"Sort: easiest to hardest",
+"Уровни, которые невозможно любить, но очень хочется пройти.":"Levels you cannot love, but desperately want to beat.",
+"Место, где каждый игрок Geometry Dash может стать частью сообщества — независимо от скилла, опыта и прогресса.":"A place where every Geometry Dash player can be part of the community — regardless of skill, experience, or progress.",
+"Мы создаём список сложных и необычных уровней, поддерживаем честную конкуренцию и даём игрокам возможность делиться достижениями.":"We curate a list of challenging and unusual levels, support fair competition, and give players a place to share their achievements.",
+"Super Shitty List — фанатский проект. Не связан с RobTop Games и Global Demon List.":"Super Shitty List is a fan-made project. It is not affiliated with RobTop Games or the Global Demon List.",
+"Уровни, которые невозможно любить, но очень хочется пройти":"Levels you cannot love, but desperately want to beat",
+"Уровни в разработке, на проверке или ожидающие добавления в Classic List.":"Levels in development, under verification, or awaiting addition to the Classic List.",
+"Новый отдельный рейтинг внутри Super Shitty List.":"A separate new ranking within Super Shitty List.",
+"Мы готовим отдельную систему рейтинга. До официального запуска уровни и очки Gild List не отображаются.":"We are preparing a separate ranking system. Gild List levels and points will not be displayed until its official launch.",
+"Отправка не гарантирует добавление.":"Submitting an idea does not guarantee it will be implemented.",
+"Правила: идея должна относиться к SSL, содержать понятное объяснение, не быть спамом или повтором и быть уважительной.":"Rules: the idea must be relevant to SSL, clearly explained, not spam or a duplicate, and respectfully worded.",
+"Уровень отклонён. Повторно через":"Level rejected. You may submit it again in",
+"Оценка отправлена Owner’у":"Review sent to the Owner",
+"Уровень добавлен: ":"Level added: ",
+"Предложение уровня отклонено: ":"Level suggestion rejected: ",
+"Ошибка загрузки: ":"Loading error: ",
+"Ошибка: ":"Error: ",
+"Причина отказа:":"Rejection reason:",
+"Новый рекорд на проверке: #":"New record awaiting review: #",
+"Новое предложение уровня: ":"New level suggestion: ",
+"Пустое место = #1.":"Leave the rank blank to place the level at #1.",
+"Игрок отправляет рекорд":"A player submits a record",
+"Checker проверяет":"The Checker reviews it",
+"Rate Advisor оценивает":"The Rate Advisor reviews it",
+"Owner утверждает уровень":"The Owner approves the level",
+"Рекорд уже обработан или не найден":"This record has already been processed or could not be found",
+"Предложение уже обработано или не найдено":"This suggestion has already been processed or could not be found",
+"Предложение не готово к утверждению":"This suggestion is not ready for approval",
+"Причина отклонения:":"Rejection reason:",
+"Проверка рекордов и предложений":"Record and Suggestion Review",
+"Управление SSL":"Manage SSL",
+"Набор в команду SSL":"Join the SSL Team",
+"Команда SSL":"SSL Team",
+"Состав администрации и модерации Super Shitty List.":"Super Shitty List administration and moderation team.",
+"Состав администрации и модерации проекта.":"Project administration and moderation team.",
+"Каждая роль отвечает за свою часть работы над списком.":"Each role is responsible for a different part of maintaining the list.",
+"Пока состав команды не опубликован.":"The team has not been published yet.",
+"Не удалось загрузить состав команды. Возможно, для публичного просмотра ролей ещё не настроен доступ в Supabase.":"Could not load the team. Public access to team roles may not yet be configured in Supabase.",
+"Добавлена страница «Правила уровней» в меню ⋮":"Added a “Level Rules” page to the ⋮ menu",
+"В форме предложения уровня появилась ссылка на правила и обязательная галочка согласия":"Added a rules link and a required agreement checkbox to the level suggestion form",
+"Очки только за 100% и новые профили":"Points only for 100% completions and new profiles",
+"Очки и место среди прошедших теперь даются только за рекорды на 100%; прогресс меньше 100% сохраняется в истории":"Points and completion leaderboard placement are now awarded only for 100% records; progress below 100% is saved in history",
+"В истории видны все рекорды и предложения уровней: статус, процент, видео, причина отказа и даты":"History displays all records and level suggestions, including status, percentage, video, rejection reason, and dates",
+"В профилях добавлены место в рейтинге, лучший уровень, прогресс по незавершённым уровням":"Player profiles now include leaderboard position, best level, and progress on unfinished levels",
+"Исправлено «Player» без номера в списке прошедших уровень":"Fixed “Player” entries without a number in the level completion list",
+"Добавлена публичная вкладка «Команда SSL» с ролями и никами стаффа":"Added a public “SSL Team” tab showing staff roles and usernames",
+"Создана панель управления с отдельной категорией предложенных уровней от игроков":"Created a Control Panel with a separate category for player-submitted level suggestions",
+"Добавлена отправка рекордов и проверка Checker → Exposer → вердикт":"Added record submissions and the Checker → Exposer → verdict review process",
+"Исправлен пересчёт очков по подтверждённым прохождениям и обновление рейтинга":"Fixed point recalculation for verified completions and leaderboard updates",
+"Добавлены публичные профили игроков, открываемые из рейтинга":"Added public player profiles accessible from the leaderboard",
+"Добавлены уведомления для игроков и администрации":"Added notifications for players and administrators",
+"Добавлены правила рекордов, быстрые ответы при отклонении и набор в команду":"Added record rules, quick rejection responses, and team applications",
+"Добавлен раздел Gild List в новом дизайне со статусом SOON до отдельного запуска":"Added the redesigned Gild List section with a SOON status until its separate launch",
+"Полностью обновлён визуальный стиль панели управления и Owner-раздела":"Completely refreshed the visual design of the Control Panel and Owner section",
+"Добавлены карточки статистики очередей модерации, игроков и уровней":"Added statistics cards for moderation queues, players, and levels",
+"Добавлено управление ролями игроков из Owner-панели с уведомлениями":"Added player role management with notifications in the Owner panel",
+"Усилены проверки прав и статусов при обработке предложений и рекордов":"Strengthened permission and status checks when processing suggestions and records",
+"Добавлен поиск уровней в Owner-панели по названию и данным строки":"Added level search by name and row data in the Owner panel",
+"Добавлено переключение между пятью темами оформления с сохранением выбора":"Added five selectable themes with saved preferences",
+"Добавлены редактирование уровней, отмена действий, YouTube-плеер и сортировка Classic от сложного к лёгкому":"Added level editing, undo actions, a YouTube player, and hardest-to-easiest sorting for Classic",
+"Первая версия":"Initial release",
+"Админка":"Admin Panel",
+"Кнопка отмены":"Undo button",
+"Показано":"Showing",
+"из":"of",
+"очк.":"pts",
+"в рейтинге":"in the leaderboard",
+"Все (":"All (",
+"Рекорды":"Records",
+"Предложения":"Suggestions",
+"История пока пуста. Здесь появятся ваши рекорды и предложения уровней.":"Your history is empty. Your records and level suggestions will appear here.",
+"Уровни в списке (":"Levels on the list (",
+"Рекорд · #":"Record · #",
+"Предложение уровня ·":"Level suggestion ·",
+"Автор:":"Creator:",
+"Верифер:":"Verifier:",
+"Предложенное место: #":"Suggested rank: #",
+"Отправлен:":"Submitted:",
+"Отправлено:":"Submitted:",
+"Принят:":"Accepted:",
+"Отклонено:":"Rejected:",
+"· засчитано, очки начислены":"· approved, points awarded",
+"· прогресс принят, очки не начисляются":"· progress approved, no points awarded",
+"Причина:":"Reason:",
+"Подозрения Checker’а:":"Checker’s concerns:",
+"Комментарий:":"Comment:",
+"Процент:":"Percentage:",
+"Решение:":"Decision:",
+"видео":"video",
+"очков":"points",
+"Очки:":"Points:",
+"Игрок не найден.":"Player not found.",
+"Игроков пока нет.":"No players yet.",
+"Нет активных анкет.":"No active applications.",
+"Пока нет подтверждённых прохождений":"No verified completions yet",
+"Пока нет Upcoming Levels.":"No Upcoming Levels yet."
+});
+function sslTranslate(){var lang='en';try{lang=localStorage.getItem('ssl_language')||'en'}catch(e){}document.documentElement.lang=lang;var sel=document.getElementById('ssl-language');if(sel)sel.value=lang;var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),node;while(node=walker.nextNode()){if(!node.parentElement||/^(SCRIPT|STYLE|NOSCRIPT)$/.test(node.parentElement.tagName))continue;if(!node.hasOwnProperty('__sslOriginal'))node.__sslOriginal=node.nodeValue;var original=node.__sslOriginal,trim=original.trim(),translated=original;if(lang==='en'){if(SSL_TRANSLATIONS[trim])translated=original.replace(trim,SSL_TRANSLATIONS[trim]);else{var keys=Object.keys(SSL_TRANSLATIONS).sort(function(a,b){return b.length-a.length});keys.forEach(function(k){if(k.length>3&&translated.indexOf(k)!==-1)translated=translated.split(k).join(SSL_TRANSLATIONS[k])})}}if(node.nodeValue!==translated)node.nodeValue=translated}document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(function(el){['placeholder','aria-label','title'].forEach(function(a){var v=el.getAttribute(a);if(v){var key='__ssl_'+a;if(!el.hasAttribute('data-ssl-'+a))el.setAttribute('data-ssl-'+a,v);var original=el.getAttribute('data-ssl-'+a),next=original;if(lang==='en'&&SSL_TRANSLATIONS[original])next=SSL_TRANSLATIONS[original];el.setAttribute(a,next)}})})}
 var sslTranslationObserver=new MutationObserver(function(){if(window.__sslTranslating)return;window.__sslTranslating=true;sslTranslate();window.__sslTranslating=false});
 sslTranslationObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
 
