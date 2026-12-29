@@ -1077,12 +1077,33 @@ function renderDrawer(){
   var groups=[[0,[['#home','home','Главная']]],['Участие',[['#upcoming','clock','Upcoming Levels'],['#suggest-idea','message-square','Suggest an Idea'],['#propose','plus','Предложить уровень','Новый уровень для Classic List'],['#submit-record','video','Отправить рекорд','Видео и процент прохождения']]],['Информация',[['#rules','book','Правила рекордов'],['#rules-levels','clip','Правила уровней'],['#changelog','clock','Изменения SSL'],['#team','shield','Команда SSL']]],['Команда',[['#apply','users','Набор в команду','Checker, Exposer, Rate Advisor']]]];
   var staff=[];if(canManageClassic())staff.push(['#admin','cog','Админ-панель','Уровни и очки']);if(isOwner()||myRole)staff.push(['#control-panel','shield','Панель управления','Проверка рекордов и предложений']);
   if(staff.length)groups.push(['Управление',staff]);
+  groups.splice(2,0,['Новости',[['#news','book','News','Новости и объявления SSL']]]);
   var cur=location.hash||'#home';
   nav.innerHTML=groups.map(function(g){return '<div class="dg">'+(g[0]?'<h2>'+g[0]+'</h2>':'')+g[1].map(dItem).join('')+'</div>'}).join('');
   nav.querySelectorAll('a').forEach(function(a){if(a.getAttribute('href')===cur)a.setAttribute('aria-current','page')});
   document.getElementById('drawer-ver').textContent=APP_VERSION;var ls=document.getElementById('ssl-language');if(ls){try{ls.value=localStorage.getItem('ssl_language')||'en'}catch(e){}}
 }
-function openMenu(){if(menuIsOpen())return;menuLastFocus=document.activeElement;renderDrawer();bellPop.hidden=true;clearTimeout(menuTimer);menuPop.hidden=false;menuBack.hidden=false;void menuPop.offsetWidth;menuPop.classList.add('open');menuBack.classList.add('open');document.body.classList.add('menu-open');menuBtn.setAttribute('aria-expanded','true');setTimeout(function(){menuClose.focus()},60)}
+function openMenu(){
+  if(menuIsOpen())return;
+  menuLastFocus=document.activeElement;
+  // Show the menu shell first so a profile/navigation rendering hiccup
+  // cannot make the three-dot button appear completely unresponsive.
+  bellPop.hidden=true;
+  clearTimeout(menuTimer);
+  menuPop.hidden=false;
+  menuBack.hidden=false;
+  void menuPop.offsetWidth;
+  menuPop.classList.add('open');
+  menuBack.classList.add('open');
+  document.body.classList.add('menu-open');
+  menuBtn.setAttribute('aria-expanded','true');
+  try{renderDrawer()}catch(err){
+    var nav=document.getElementById('drawer-nav');
+    if(nav)nav.innerHTML='<div class="dg"><a href="#home"><span class="dt"><b>Главная</b></span></a><a href="#news"><span class="dt"><b>News</b></span></a></div>';
+    console.error('SSL menu render error:',err);
+  }
+  setTimeout(function(){if(menuClose)menuClose.focus()},60);
+}
 function closeMenu(refocus){if(!menuIsOpen())return;menuPop.classList.remove('open');menuBack.classList.remove('open');document.body.classList.remove('menu-open');menuBtn.setAttribute('aria-expanded','false');var d=window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:280;clearTimeout(menuTimer);menuTimer=setTimeout(function(){menuPop.hidden=true;menuBack.hidden=true},d);if(refocus&&menuLastFocus&&menuLastFocus.focus)menuLastFocus.focus()}
 menuBtn.addEventListener('click',function(e){e.stopPropagation();if(menuIsOpen())closeMenu(true);else openMenu()});
 menuBack.addEventListener('click',function(){closeMenu(true)});
@@ -3271,12 +3292,33 @@ function renderDrawer(){
   var groups=[[0,[['#home','home','Главная']]],['Участие',[['#upcoming','clock','Upcoming Levels'],['#suggest-idea','message-square','Suggest an Idea'],['#propose','plus','Предложить уровень','Новый уровень для Classic List'],['#submit-record','video','Отправить рекорд','Видео и процент прохождения']]],['Информация',[['#rules','book','Правила рекордов'],['#rules-levels','clip','Правила уровней'],['#changelog','clock','Изменения SSL'],['#team','shield','Команда SSL']]],['Команда',[['#apply','users','Набор в команду','Checker, Exposer, Rate Advisor']]]];
   var staff=[];if(canManageClassic())staff.push(['#admin','cog','Админ-панель','Уровни и очки']);if(isOwner()||myRole)staff.push(['#control-panel','shield','Панель управления','Проверка рекордов и предложений']);
   if(staff.length)groups.push(['Управление',staff]);
+  groups.splice(2,0,['Новости',[['#news','book','News','Новости и объявления SSL']]]);
   var cur=location.hash||'#home';
   nav.innerHTML=groups.map(function(g){return '<div class="dg">'+(g[0]?'<h2>'+g[0]+'</h2>':'')+g[1].map(dItem).join('')+'</div>'}).join('');
   nav.querySelectorAll('a').forEach(function(a){if(a.getAttribute('href')===cur)a.setAttribute('aria-current','page')});
   document.getElementById('drawer-ver').textContent=APP_VERSION;var ls=document.getElementById('ssl-language');if(ls){try{ls.value=localStorage.getItem('ssl_language')||'en'}catch(e){}}
 }
-function openMenu(){if(menuIsOpen())return;menuLastFocus=document.activeElement;renderDrawer();bellPop.hidden=true;clearTimeout(menuTimer);menuPop.hidden=false;menuBack.hidden=false;void menuPop.offsetWidth;menuPop.classList.add('open');menuBack.classList.add('open');document.body.classList.add('menu-open');menuBtn.setAttribute('aria-expanded','true');setTimeout(function(){menuClose.focus()},60)}
+function openMenu(){
+  if(menuIsOpen())return;
+  menuLastFocus=document.activeElement;
+  // Show the menu shell first so a profile/navigation rendering hiccup
+  // cannot make the three-dot button appear completely unresponsive.
+  bellPop.hidden=true;
+  clearTimeout(menuTimer);
+  menuPop.hidden=false;
+  menuBack.hidden=false;
+  void menuPop.offsetWidth;
+  menuPop.classList.add('open');
+  menuBack.classList.add('open');
+  document.body.classList.add('menu-open');
+  menuBtn.setAttribute('aria-expanded','true');
+  try{renderDrawer()}catch(err){
+    var nav=document.getElementById('drawer-nav');
+    if(nav)nav.innerHTML='<div class="dg"><a href="#home"><span class="dt"><b>Главная</b></span></a><a href="#news"><span class="dt"><b>News</b></span></a></div>';
+    console.error('SSL menu render error:',err);
+  }
+  setTimeout(function(){if(menuClose)menuClose.focus()},60);
+}
 function closeMenu(refocus){if(!menuIsOpen())return;menuPop.classList.remove('open');menuBack.classList.remove('open');document.body.classList.remove('menu-open');menuBtn.setAttribute('aria-expanded','false');var d=window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:280;clearTimeout(menuTimer);menuTimer=setTimeout(function(){menuPop.hidden=true;menuBack.hidden=true},d);if(refocus&&menuLastFocus&&menuLastFocus.focus)menuLastFocus.focus()}
 menuBtn.addEventListener('click',function(e){e.stopPropagation();if(menuIsOpen())closeMenu(true);else openMenu()});
 menuBack.addEventListener('click',function(){closeMenu(true)});
@@ -4357,7 +4399,7 @@ async function ssl107LoadNews(){
   ssl107NewsCache=q.data||[];
   if(location.hash==='#news'){
     var feed=document.getElementById('ssl107-news-feed');
-    if(feed)feed.innerHTML=ssl107NewsCache.length?ssl107NewsCache.map(function(n){return ssl107NewsCard(n,false)}).join(''):'<div class="admin-box"><p class="note">Новостей пока нет.</p></div>';
+    if(feed)feed.innerHTML=ssl107NewsCache.length?ssl107NewsCache.m(function(n){return ssl107NewsCard(n,false)}).join(''):'<div class="admin-box"><p class="note">Новостей пока нет.</p></div>';
     var manage=document.getElementById('ssl107-news-manage');
     if(manage)manage.innerHTML=ssl107NewsCache.map(function(x){return '<div class="ssl-news-manage-row"><span><b>'+esc(x.title)+'</b><small>'+esc(ssl107NewsCategoryLabel(x.category))+' · '+esc(ssl107NewsDate(x.created_at))+'</small></span><span class="form-actions"><button class="btn ghost small" type="button" data-ssl107-news-edit="'+esc(x.id)+'">Изменить</button><button class="btn danger small" type="button" data-ssl107-news-delete="'+esc(x.id)+'">Удалить</button></span></div>'}).join('')||'<p class="note">Новостей пока нет.</p>';
   }else if(location.hash.indexOf('#news-')===0){app.innerHTML=ssl107NewsView()}
